@@ -1,5 +1,9 @@
-Welcome to the moac-core wiki!
-
-Here is the tech docs links
-
-[子链创建过程](https://github.com/MOACChain/moac-core/wiki/子链创建过程)
+# Home
+* 1、部署子链协议合约
+* 2、部署子链合约
+* 3、选择scs节点
+* 4、子链创建过程
+* 5、子链运行流程
+* 6、子链刷新过程
+* 7、报酬及罚金流向
+* 8、墨客版本介绍
