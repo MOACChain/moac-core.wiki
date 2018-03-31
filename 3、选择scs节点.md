@@ -10,7 +10,7 @@ _通过这样的选择方法，可以实现：_
 * 3.SCS的显示确认保证SCS的liveness
 
 _注：两个地址的距离(hash_dist)由RangeIndex[]定义的位数(index_range)来确定。_
-
+![](https://raw.githubusercontent.com/wiki/moacchain/moac-core/image/scschiose.png)
 
 
 
