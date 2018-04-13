@@ -22,6 +22,7 @@ MOAC旨在提供一种可扩展且有弹性的区块链，支持基于分层结�
 ### 其他
 [墨客版本介绍](https://github.com/MOACChain/moac-core/wiki/8、墨客版本介绍)
 
+[墨客更多文档](https://github.com/MOACChain/moac-core/wiki/9、墨客相关文档)
 
 
 
