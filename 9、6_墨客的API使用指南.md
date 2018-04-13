@@ -142,4 +142,4 @@ var getTheBlock = chain3.mc.getBlock(96190);
 console.log('get the block  :'+ JSON.stringify(getTheBlock ));
 ```
 
-......
+//TODO 稍后更新
