@@ -5,24 +5,24 @@ MOAC旨在提供一种可扩展且有弹性的区块链，支持基于分层结�
 
 # 索引
 ### 子链
-[部署子链协议合约](https://github.com/MOACChain/moac-core/wiki/1、部署子链协议合约)
+[部署子链协议合约](https://github.com/MOACChain/moac-core/wiki/ch/1、部署子链协议合约)
 
-[部署子链合约](https://github.com/MOACChain/moac-core/wiki/2、部署子链合约)
+[部署子链合约](https://github.com/MOACChain/moac-core/wiki/ch/2、部署子链合约)
 
-[选择scs节点](https://github.com/MOACChain/moac-core/wiki/3、选择scs节点)
+[选择scs节点](https://github.com/MOACChain/moac-core/wiki/ch/3、选择scs节点)
 
-[子链创建过程](https://github.com/MOACChain/moac-core/wiki/4、子链创建过程)
+[子链创建过程](https://github.com/MOACChain/moac-core/wiki/ch/4、子链创建过程)
 
-[子链运行流程](https://github.com/MOACChain/moac-core/wiki/5、子链运行流程)
+[子链运行流程](https://github.com/MOACChain/moac-core/wiki/ch/5、子链运行流程)
 
-[子链刷新过程](https://github.com/MOACChain/moac-core/wiki/6、子链刷新过程)
+[子链刷新过程](https://github.com/MOACChain/moac-core/wiki/ch/6、子链刷新过程)
 
 ### 经济系统
-[报酬及罚金流向](https://github.com/MOACChain/moac-core/wiki/7、报酬及罚金流向)
+[报酬及罚金流向](https://github.com/MOACChain/moac-core/wiki/ch/7、报酬及罚金流向)
 ### 其他
-[墨客版本介绍](https://github.com/MOACChain/moac-core/wiki/8、墨客版本介绍)
+[墨客版本介绍](https://github.com/MOACChain/moac-core/wiki/Versions)
 
-[墨客更多文档](https://github.com/MOACChain/moac-core/wiki/9、墨客相关文档)
+[墨客更多文档](https://github.com/MOACChain/moac-core/wiki/ch/9、墨客相关文档)
 
 
 

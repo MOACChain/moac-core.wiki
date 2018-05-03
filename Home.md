@@ -9,7 +9,7 @@ Mother Of All Chains (MOAC) is to design a scalable and resilient Blockchain tha
 ### General Inforamtion
 [Introduction](https://github.com/MOACChain/moac-core/wiki/Introduction)
 
-[FAQ](https://github.com/MOACChain/moac-core/wiki/FAQ)
+[FAQs](https://github.com/MOACChain/moac-core/wiki/FAQs)
 
 [Versions](https://github.com/MOACChain/moac-core/wiki/versions)
 
