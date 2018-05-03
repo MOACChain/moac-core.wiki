@@ -102,28 +102,27 @@ This is a big incentive to regular PC users or even mobile users. For the pure P
 
 ### Payment schedule
 
-Block is mined every 10s, with reward of 2 MOAC coins per block. The reward schedule halves every 3,000,000 blocks, equivalent to approx. one year. After block 15,000,000, the reward will be constant of 0.1 MOAC per block. See below. We define 1 MOAC = 1,000,000 Sand. 1 Sand = 1,000 Xiao. 
-Block#
-Reward (1 MOAC = 1,000,000 Sand)
-1-12,500,000 2 MOAC 
-12,500,001 - 25,000,000 1 MOAC
-25,000,000 - 37,500,000 0.5 MOAC
-37,500,001 - 50,00,000 0.25 MOAC
-50,000,001 - 62,500,000 0.125 MOAC
-62,500,001 - 0.1 MOAC
+Block is mined every 10s, with reward of 2 MOAC coins per block. 
+
+The reward schedule halves every 12,500,000 blocks, equivalent to approx. four years. 
+
+After block 15,000,000, the reward will be constant of 0.1 MOAC per block. See below. 
+
+We define 1 MOAC = 1,000,000 Sand. 1 Sand = 1,000 Xiao. 
+
+| Block#  | Reward (1 MOAC = 1,000,000 Sand)
+|---|:---:|:---:|
+|1-12,500,000 |2 MOAC 
+|12,500,001 - 25,000,000 |1 MOAC
+|25,000,000 - 37,500,000 |0.5 MOAC
+|37,500,001 - 50,00,000 |0.25 MOAC
+|50,000,001 - 62,500,000 |0.125 MOAC
+|62,500,001 - |0.1 MOAC
 
 Transaction fee is paid in two ways. One is through Transaction. The other is for Smart Contract or sub chain.
 Smart Contract Call cost is set lower than underlying transaction in purpose, thus encouraging the usage of SCS. This can alleviate the pressure on the underlying layer, and also benefit the SCS providers.
 
-Summary
+### Summary
+
 To summarize, MOAC utilizes layered architecture to combine the POW feature of robust and scalability and the POS feature of fast performance, quick response, without their shortcomings. The Smart Contract layer forms a platform for complex task and various sub blockchains. The POW nodes together with SCS nodes, construct the flexible and scalable framework that can be reused across many applications. MOAC Blockchain could be valuable to both light weight participants and compute intensive participants.
 
-Reference
-MOAC coin total amount increases over years:
-ICO: 250,000,000
-2018-2022: 256,000,000 (approximate)
-2022-2026: 259,000,000 (approximate)
-2026-2030: 260,500,000 (approximate)
-2030-2034: 261,250,000 (approximate)
-2034-2038: 261,625,000 (approximate)
-2038 and beyond 261,625,000 + 300,000 * n

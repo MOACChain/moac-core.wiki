@@ -1,0 +1,16 @@
+# FAQs
+
+Here are some FAQs from the community. If you have some questions, please feel free to check [Issues](https://github.com/MOACChain/moac-core/issues), or send an email to us.
+
+Table of Contents
+=================
+
+   * [Table of Contents](#table-of-contents)
+   * [MOAC](#moac)
+      * [What is MOAC?](#what-is-moac)
+
+      
+# MOAC
+
+## What is MOAC?
+

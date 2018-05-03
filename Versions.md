@@ -1,8 +1,8 @@
-# 墨客版本介绍
+# 墨客版本介绍 (Versions)
 
-**1.Pangu （盘古）**
+**1.盘古 (Pangu)**
 
-_内部版本识别号：0.8_
+_内部版本识别号 (Version)：0.8_
 
 Release Date： 3/31/2018
 
@@ -19,9 +19,9 @@ Available feature：
 
 Documents: 
 
-**2.Nuwa （女娲）**
+**2.女娲（Nuwa）**
 
-_内部版本识别号：1.0_
+_内部版本识别号(Version)：1.0_
 
 Release Date： 6/30/2018
 Major Progress：Distributed File System service, Cross-chain Service
@@ -32,9 +32,9 @@ Available feature：
 * IPFS mining 
 Documents: 
 
-**3.Fuxi （伏羲）**
+**3.伏羲（Fuxi）**
 
-_内部版本识别号：1.1_
+_内部版本识别号(Version)：1.1_
 
 Release Date： 12/30/2018
 Major Progress：Generalized Subchain Contract Processing, multicast routing protocol for SCS layer
@@ -47,9 +47,9 @@ Available feature：
 Documents: 
 
 
-**4.Shennong （神农）**
+**4. 神农（Shennong）**
 
-_内部版本识别号：1.2_
+_内部版本识别号(Version)：1.2_
 
 Release Date： 6/30/2019
 Major Progress：v-node consensus protocol upgrade
