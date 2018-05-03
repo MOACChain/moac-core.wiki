@@ -1,28 +1,20 @@
 ![moaclogo](https://raw.githubusercontent.com/wiki/moacchain/moac-core/image/logo.jpg)
-# 欢迎来到墨客的世界！
 
-MOAC旨在提供一种可扩展且有弹性的区块链，支持基于分层结构的状态交易，数据访问，和控制流程。它创建了一个框架以允许用户用高效的方式执行智能合约。它还提供了开发的体系结构，采用底层基础设施来快速简便地产生子区块链。它是一个区块链平台，可以为子区块链的架设提供必要的部件，为想法测试，私链部署，复杂任务处理和智能合同应用等提供解决方案。
+# Welcom to the MOAC Wiki!
+# [欢迎来到墨客的世界！](https://github.com/MOACChain/moac-core/wiki/HomeCH.md)
 
-# 索引
-### 子链
-[部署子链协议合约](https://github.com/MOACChain/moac-core/wiki/1、部署子链协议合约)
+Mother Of All Chains (MOAC) is to design a scalable and resilient Blockchain that supports transactions, data access, control flow in a layered structure. It creates the framework to allow users to execute Smart Contract in an efficient way. It also provides the architecture to spawn sub blockchains using underlying infrastructure quickly and easily. It is a Blockchain platform with necessary plumbing parts available to sub blockchains, providing solution for idea test, private chain deployment, complex task processing, decentralized applications etc.
 
-[部署子链合约](https://github.com/MOACChain/moac-core/wiki/2、部署子链合约)
+## Index
+### Introduction
+[Introduction](https://github.com/MOACChain/moac-core/wiki/introductionEn)
 
-[选择scs节点](https://github.com/MOACChain/moac-core/wiki/3、选择scs节点)
+[FAQ](https://github.com/MOACChain/moac-core/wiki/FAQ)
 
-[子链创建过程](https://github.com/MOACChain/moac-core/wiki/4、子链创建过程)
+### ÐApp Development
+[ERC20](https://github.com/MOACChain/moac-core/wiki/ERC20En)
 
-[子链运行流程](https://github.com/MOACChain/moac-core/wiki/5、子链运行流程)
-
-[子链刷新过程](https://github.com/MOACChain/moac-core/wiki/6、子链刷新过程)
-
-### 经济系统
-[报酬及罚金流向](https://github.com/MOACChain/moac-core/wiki/7、报酬及罚金流向)
-### 其他
-[墨客版本介绍](https://github.com/MOACChain/moac-core/wiki/8、墨客版本介绍)
-
-[墨客更多文档](https://github.com/MOACChain/moac-core/wiki/9、墨客相关文档)
+[ERC721](https://github.com/MOACChain/moac-core/wiki/ERC721En)
 
 
 
