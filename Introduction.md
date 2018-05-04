@@ -76,15 +76,15 @@ Three basic transaction types in the system: Payment Transaction TXp, Data Store
 
 a) Payment TX: {sender->receiver:amount}
 Basic transaction to move fund from one to another. Sender will need to sign the transaction using secret key. The signature is verifiable by anyone.
+
 b) Data store TX {sender->contract_address: data to store}
 This transaction type processed in POW node will not validate any balance related operation.
+
 c) Control flow TX
-* 1) Contract init TX {code, sender, init_amount, execution type, sharding config, via address}
-* User sends the init TX to start a new contract. In the contract, user will need to specify the contract code, init fund, execution type: fast or normal, sharding config.
-* 2) Contract Flush TX {contract_address, flush_target_state, flush_steps}
-* Flush TX is to allow POW node agree on the already executed bulk transactions and flush them into the Blockchain.
-* 3) Contract Payment TX {sender->contract_address: amount}
-* This is similar to normal payment TX, except that POW node will notify contract server about the balance update and who made the contribution.
+
+1. Contract init TX {code, sender, init_amount, execution type, sharding config, via address}User sends the init TX to start a new contract. In the contract, user will need to specify the contract code, init fund, execution type: fast or normal, sharding config.
+1. Contract Flush TX {contract_address, flush_target_state, flush_steps} Flush TX is to allow POW node agree on the already executed bulk transactions and flush them into the Blockchain.
+1. Contract Payment TX {sender->contract_address: amount} This is similar to normal payment TX, except that POW node will notify contract server about the balance update and who made the contribution.
 
 Micro Blockchain
 
