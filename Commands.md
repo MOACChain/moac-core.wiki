@@ -21,7 +21,7 @@
 
 ./moac attach http://xxx.xxx.xxx.xxx:8545       通过基于HTTP的RPC接口连接到本地或者远程MOAC节点
 
-./moac --testnet                            启动MOAC测试节点
+./moac --testnet                      启动MOAC测试节点
 
 ./moac --testnet console              启动MOAC测试节点，并启动交互命令行
 
