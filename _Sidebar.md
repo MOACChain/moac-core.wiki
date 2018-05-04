@@ -1,6 +1,8 @@
 **Basics**
 - [Home](https://github.com/MOACChain/moac-core/wiki/HOME)
 - [Introduction](https://github.com/MOACChain/moac-core/wiki/Introduction)
+- [VNODE](https://github.com/MOACChain/moac-core/wiki/VNODE)
+- [SCS](https://github.com/MOACChain/moac-core/wiki/SCS)
 - [FAQs](https://github.com/MOACChain/moac-core/wiki/FAQs)
 - [Versions](https://github.com/MOACChain/moac-core/wiki/versions)
 

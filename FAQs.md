@@ -15,3 +15,7 @@ Table of Contents
 
 ## What is MOAC?
 
+
+# How to get MOAC?
+
+Read [this](https://github.com/ethereum/wiki/wiki/Ethereum-introduction.md#how-do-you-buy-and-sell-ether-the-currency-of-ethereum).
