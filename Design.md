@@ -86,7 +86,7 @@ c) Control flow TX
 1. Contract Flush TX {contract_address, flush_target_state, flush_steps} Flush TX is to allow POW node agree on the already executed bulk transactions and flush them into the Blockchain.
 1. Contract Payment TX {sender->contract_address: amount} This is similar to normal payment TX, except that POW node will notify contract server about the balance update and who made the contribution.
 
-Micro Blockchain
+Sub Blockchain
 
 MOAC system can perform regular payment transactions, data store transactions and Smart Contract (control flow) transactions. Moreover, it is very convenient to utilize the provided architecture to spawn sub blockchains.
 User can configure sub chain using Smart Contract to define sub chain properties (% of participant nodes, consensus protocol, policy, state storage, etc.). The creation of sub chain is accomplished through Control flow TXc. Once sub chain is established, each participant SCS will adopt the pluggable protocol in its execution. Any following requests on the sub chain will be validated by the selected % of SCS. 
@@ -110,14 +110,16 @@ After block 15,000,000, the reward will be constant of 0.1 MOAC per block. See b
 
 We define 1 MOAC = 1,000,000 Sand. 1 Sand = 1,000 Xiao. 
 
-| Block#  | Reward (1 MOAC = 1,000,000 Sand) |
-|---|:---:|:---:|
+## JSON-RPC support
+
+| Block# | Reward (1 MOAC = 1,000,000 Sand) | 
+|-------|:------------:|
 |1-12,500,000 |2 MOAC |
 |12,500,001 - 25,000,000 |1 MOAC |
 |25,000,000 - 37,500,000 |0.5 MOAC |
 |37,500,001 - 50,00,000 |0.25 MOAC |
 |50,000,001 - 62,500,000 |0.125 MOAC |
-|62,500,001 - |0.1 MOAC |
+|> 62,500,001 |0.1 MOAC |
 
 Transaction fee is paid in two ways. One is through Transaction. The other is for Smart Contract or sub chain.
 Smart Contract Call cost is set lower than underlying transaction in purpose, thus encouraging the usage of SCS. This can alleviate the pressure on the underlying layer, and also benefit the SCS providers.
