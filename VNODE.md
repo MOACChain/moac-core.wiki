@@ -15,7 +15,7 @@ MOAC VNODE
 
     6.4 [moacwalletonline](https://moacwalletonline.com)
 
-    6.5 [MOAC wallet](http://walet.moac.io)
+    6.5 [MOAC wallet](walet.moac.io)
 
     6.6 [TokenPocket](https://www.mytokenpocket.vip/en)
 
