@@ -19,3 +19,15 @@ Table of Contents
 # How to get MOAC?
 
 Read [this](https://github.com/ethereum/wiki/wiki/Ethereum-introduction.md#how-do-you-buy-and-sell-ether-the-currency-of-ethereum).
+
+#MoacWalletOnline FAQs
+
+[How To Create a Wallet](HowToCreateaWallet)
+       
+[How to Properly Save & Back Up Your Wallet](saveAndBackup)
+	
+[How To Access Your Wallet](accessWallet)
+	
+[Protecting Yourself and Your Funds](protectFunds)
+	
+[Checking the Balance of Your Account](checkFalance)

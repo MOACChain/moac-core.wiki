@@ -1,15 +1,9 @@
-Protecting Yourself and Your Funds
-1. Get yourself a Ledger or TREZOR Hardware wallet.
-One of the safest & easiest ways to store your ETH, Tokens, ETC, BTC, and many other coins is via a Ledger Nano S or TREZOR. Both are hardware wallets. Both work with MyEtherWallet.com. And both cost less $100 ( < 0.1 ETH ).
+## Protecting Yourself and Your Funds
 
-Buy a Ledger Nano S
-Buy a TREZOR
-If you don't want one of these nifty devices, use cold storage for a majority of your savings. Please. Pretty please.
-
-2. Bookmark your crypto sites.
+1.  Bookmark your crypto sites.
 Use those bookmarks and only those.
 3. Install the EAL Chrome Extension or the MetaMask Chrome Extension to warn you if you go to a crypto-phishing link.
-4. Use MEW Locally / Offline.
+4. Use MoacWalletOnline Locally / Offline.
 5. Do not trust messages or addresses or URLs sent via private message. Always verify information w/ a secondary source.
 Don’t click any link regarding anything crypto, money, banking, or a service like Dropbox / Google Drive / Gmail in any email ever.
 And if the scammy clickbait was simply too irresistible for you, don’t enter any information on the page.
@@ -41,7 +35,7 @@ This will prevent you from typing kra… and having it autocomplete to the malic
 Even for completing a survey. ;)
 17. The guys who just finish their token sale don't want to sell you tokens via Slack DM.
 Neither does that smokin' hot 125px x 125px avatar.
-18. Download the MEW Chrome Extension.
+18. Download the MoacWalletOnline Chrome Extension.
 19. ONLY unlock your wallet when you want to send a transaction. Check your balance via https://etherscan.io/ , https://ethplorer.io/
 20. Lastly: use your brain
 Think for a moment. Don't assume, ask. Don't blindly follow, question. If something doesn't seem right...if you feel like the luckiest fucker on Earth...or if you find yourself asking, "I wonder why I haven't seen this on reddit yet", there is likely a reason.
