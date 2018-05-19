@@ -7,7 +7,7 @@ MOAC VNODE
 5. [JavaScript API](Chain3)
 6. Websites
 
-    6.1 [Mainnet Explorer](http://moac.io/)
+    6.1 [MOAC](http://moac.io/)
 
     6.1 [Mainnet Explorer](http://explorer.moac.io/home)
 
