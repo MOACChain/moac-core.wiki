@@ -40,7 +40,7 @@ MOAC's mainnet was released on April 30th, 2018. Now you can get MOAC on the mai
   
 If you just want some moac on the testnet, you can aso mining or contact the  [MOAC team](info@moac.io).
 
-##MoacWalletOnline FAQs
+## MoacWalletOnline FAQs
 
 [How To Create a Wallet](HowToCreateaWallet)
        
