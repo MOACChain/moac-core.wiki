@@ -1,5 +1,3 @@
-## How to create a Wallet
-
 Go to https://www.moacwalletonline.com/#generate-wallet .
 
 Enter a strong but easy to remember password.
