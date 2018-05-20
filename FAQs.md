@@ -43,6 +43,8 @@ If you just want some moac on the testnet, you can aso mining or contact the  [M
 ## MoacWalletOnline FAQs
 
 [How To Create a Wallet](HowToCreateaWallet)
+
+[Differences between wallet types](DifferencesBetweenWalletTypes)
        
 [How to Properly Save & Back Up Your Wallet](saveAndBackup)
 	
@@ -50,4 +52,5 @@ If you just want some moac on the testnet, you can aso mining or contact the  [M
 	
 [Protecting Yourself and Your Funds](protectFunds)
 	
-[Checking the Balance of Your Account](checkFalance)
+[Checking the Balance of Your Account](checkBalance)
+

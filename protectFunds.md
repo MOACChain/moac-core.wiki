@@ -24,18 +24,18 @@ Scam sites rarely last long. Value real comments by real people over a random bl
 11. Don't ever run remote-access software (e.g. TeamViewer)
 Don't ever...but especially not on a computer with keys on them. The number of security holes in these programs is atrocious. You 2FA your entire life, but then let a single string of characters give someone access to your entire computer & every account. ?
 12. Don't use brain wallets
-Brain wallets are wallets where the key is derived from a word or phrase you choose. Human brains don't have the ability to create high-entropy seeds. Using a phrase that you make up, even if it seems "rare" or "random" is not as secure as using MyEtherWallet's randomness and these phrases can be bruteforced by the millions.  Read more. And more.
+Brain wallets are wallets where the key is derived from a word or phrase you choose. Human brains don't have the ability to create high-entropy seeds. Using a phrase that you make up, even if it seems "rare" or "random" is not as secure as using MoacWalleOnline's randomness and these phrases can be bruteforced by the millions.  Read more. And more.
 13. Install an adblocker that actually turns off Google/Bing Ads.
 I recommend going with uBlock Orgin. If you are already using Adblock Plus, it does not hide Google Ads from you. Go into your Adblock Plus settings and uncheck the box that says “Allow some non-intrusive advertising”.
 14. Don’t click on advertisements.
 With or without an adblocker, you should never, ever click on advertisements.
 15. If you have accidentally visited or typed a malicious site, clean out your recent history and autocomplete.
 This will prevent you from typing kra… and having it autocomplete to the malicious krakken.com.
-16. No one is giving you free or discounted ETH.
+16. No one is giving you free or discounted MOAC.
 Even for completing a survey. ;)
 17. The guys who just finish their token sale don't want to sell you tokens via Slack DM.
 Neither does that smokin' hot 125px x 125px avatar.
 18. Download the MoacWalletOnline Chrome Extension.
-19. ONLY unlock your wallet when you want to send a transaction. Check your balance via https://etherscan.io/ , https://ethplorer.io/
+19. ONLY unlock your wallet when you want to send a transaction. Check your balance via https://explorer.moac.io/ for mainnet.
 20. Lastly: use your brain
 Think for a moment. Don't assume, ask. Don't blindly follow, question. If something doesn't seem right...if you feel like the luckiest fucker on Earth...or if you find yourself asking, "I wonder why I haven't seen this on reddit yet", there is likely a reason.
