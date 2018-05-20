@@ -1,5 +1,3 @@
-## Differences between wallet types 
-
 What are the different types of private key formats that I can use to access my wallet?
 
 The MOAC is stored on the blockchain, your MOAC private key or Keystore File or whatever piece of information you have proves ownership of that MOAC, which allows you to move it.
