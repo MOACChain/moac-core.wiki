@@ -142,7 +142,7 @@ To use the service, you need to run a local MOAC node with addition command line
 
 Otherwise you will see the following error message:
 
-![ERC20_moacwallet01.PNG](image/ERC20_moacwallet01.PNG)
+![ERC20_moacwallet01.PNG](image/ERC20_moacwallet01.png)
 
 Example command to start a MOAC node connecting with mainnet:
 
