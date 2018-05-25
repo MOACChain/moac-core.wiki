@@ -142,7 +142,7 @@ To use the service, you need to run a local MOAC node with addition command line
 
 Otherwise you will see the following error message:
 
-![ERC20_moacwallet01.PNG](image/ERC20_moacwallet01.PNG)
+![ERC20_moacwallet01.png](image/ERC20_moacwallet01.png)
 
 Example command to start a MOAC node connecting with mainnet:
 
@@ -151,35 +151,35 @@ Example command to start a MOAC node connecting with mainnet:
 
 A successful interface connecting to mainnet looks like this:
 
-![ERC20_moacwallet02.PNG](image/ERC20_moacwallet02.PNG)
+![ERC20_moacwallet02.png](image/ERC20_moacwallet02.png)
 
 To compile the contract, click the “CONTRACTS” icon:
 
-![ERC20_moacwallet03.PNG](image/ERC20_moacwallet03.PNG)
+![ERC20_moacwallet03.png](image/ERC20_moacwallet03.png)
 
 Then enter the contract deploy page:
 
-![ERC20_moacwallet04.PNG](image/ERC20_moacwallet04.PNG)
+![ERC20_moacwallet04.png](image/ERC20_moacwallet04.png)
 
 Copy the source code and paste in the “SOLIDITY CONTRACT SOURCE CODE” section. After copying the source code, the compiling process will automatically started. If no errors are not found, the right side should show a “SELECT CONTRACT TO DEPLOY” menu.
-![ERC20_moacwallet05.PNG](image/ERC20_moacwallet05.PNG)
+![ERC20_moacwallet05.png](image/ERC20_moacwallet05.png)
 Select the contract name “TokenERC20”:
-![ERC20_moacwallet06.PNG](image/ERC20_moacwallet06.PNG)
-Input the parameters values from the menu: ![ERC20_moacwallet07.PNG](image/ERC20_moacwallet07.PNG)
+![ERC20_moacwallet06.png](image/ERC20_moacwallet06.png)
+Input the parameters values from the menu: ![ERC20_moacwallet07.png](image/ERC20_moacwallet07.png)
 You need to have enough balance to deploy the contract. You can choose the amount of fee to use when deploying the contract.
 Click the DEPLOY button:
-![ERC20_moacwallet08.PNG](image/ERC20_moacwallet08.PNG)
+![ERC20_moacwallet08.png](image/ERC20_moacwallet08.png)
 
 This is the contract ready to send from Account 1. The Provide gas is estimated by the compiler and we suggest you use it or put a larger number. If gas is not enough, the contract cannot be created. 
 To continue, be sure to unlock the account to create the contract. You can use a console attached to the MOAC to do this:
 
-![ERC20_moacwallet09.PNG](image/ERC20_moacwallet09.PNG)
+![ERC20_moacwallet09.png](image/ERC20_moacwallet09.png)
 
 After deploying, the interface is returned to the main menu and you can see the following transaction is creating.
 
-![ERC20_moacwallet10.PNG](image/ERC20_moacwallet10.PNG)
+![ERC20_moacwallet10.png](image/ERC20_moacwallet10.png)
 After 12 confirmations, you can start using the contract by click the admin page link.
-![ERC20_moacwallet11.PNG](image/ERC20_moacwallet11.PNG)
+![ERC20_moacwallet11.png](image/ERC20_moacwallet11.png)
 
 MOAC wallet is good for beginners that only need basic contract development needs. It cannot debug contracts. To advanced developers, you can use Remix to work with contracts.
 
@@ -193,34 +193,34 @@ Select ‘TestToken’ in the Compile window then click “Start to Compile” a
 
 If the contract is compiled successfully, remix will show the interface like this:
 
-![ERC20_moacwallet12.PNG](image/ERC20_moacwallet12.PNG)
+![ERC20_moacwallet12.png](image/ERC20_moacwallet12.png)
 To deploy the contract, you need to connect REMIX to a local or remote MOAC node. In addition to other arguments, be sure to enable the access of REMIX to the MOAC node with 
 
 	moac --rpccorsdomain "http://remix.ethereum.org" --rpc --rpcport "8545" --rpcapi "chain3,mc,net,db"
 
 Click the Run Tab and you should see the following menu:
-![ERC20_moacwallet13.PNG](image/ERC20_moacwallet13.PNG)
+![ERC20_moacwallet13.png](image/ERC20_moacwallet13.png)
 
 Choose the Environment menu:
 JavaScript VM is a simulated environment of Remix, it can be use to debugging the contract without actually deploying the contract to a real network.
 Injected Web3 is the default web3 connecting to Ethereum network.
 To deploy MOAC contract, you need to choose Web3 Provider.
 
-![ERC20_moacwallet14.PNG](image/ERC20_moacwallet14.PNG)
+![ERC20_moacwallet14.png](image/ERC20_moacwallet14.png)
 
 After choose “Web3 Provider”, you can see a message like this:
 
 Click “OK”,
 
-![ERC20_moacwallet15.PNG](image/ERC20_moacwallet15.PNG)
+![ERC20_moacwallet15.png](image/ERC20_moacwallet15.png)
 
 You need to make sure the port is the same as the local running node.
 
-![ERC20_moacwallet12.PNG](image/ERC20_moacwallet16.PNG)
+![ERC20_moacwallet12.png](image/ERC20_moacwallet16.png)
 
 You may see the error message like this:
 
-![ERC20_moacwallet17.PNG](image/ERC20_moacwallet17.PNG)
+![ERC20_moacwallet17.png](image/ERC20_moacwallet17.png)
 If you see this error message, check the local node that include both 
 
 	--rpccorsdomain "http://remix.ethereum.org" 
@@ -233,15 +233,15 @@ and
 
 If the connection is established, you should see your accounts from the Account List.
 
-![ERC20_moacwallet18.PNG](image/ERC20_moacwallet18.PNG)
+![ERC20_moacwallet18.png](image/ERC20_moacwallet18.png)
 
 Before you deploy the contract, you need to unlock the account that send the contract. You can do the unlock with the MOAC console:
 
-![ERC20_moacwallet09.PNG](image/ERC20_moacwallet09.PNG)
+![ERC20_moacwallet09.png](image/ERC20_moacwallet09.png)
 
 After successfully deployed the contract, you should see the contract address and other information showed in the menu:
 
-![ERC20_moacwallet19.PNG](image/ERC20_moacwallet19.PNG)
+![ERC20_moacwallet19.png](image/ERC20_moacwallet19.png)
 
 Remix is good for developing and debugging smart contracts. It is not very convenient to deploy multiple contracts. If your requires to deploy multiple contracts, you can use the Node.Js packages.
 Using the Node.Js packages
