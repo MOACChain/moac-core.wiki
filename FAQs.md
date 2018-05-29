@@ -67,11 +67,11 @@ If you just want some moac on the testnet, you can aso mine on the testnet or co
 
 ## MoacWalletOnline FAQs
 
-[How To Create a Wallet](HowToCreateaWallet)
+[How To Create a Wallet](How-To-Create-a-Wallet)
 
-[Differences between wallet types](DifferencesBetweenWalletTypes)
+[Differences between wallet types](Differences-Between-Wallet-Types)
        
-[How to Properly Save & Back Up Your Wallet](saveAndBackup)
+[How to Properly Save & Back Up Your Wallet](SaveAndBackup)
 	
 [How To Access Your Wallet](accessWallet)
 	
