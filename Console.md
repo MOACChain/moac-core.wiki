@@ -1,3 +1,9 @@
+MOAC developed based on the [Ethereum](https://github.com/ethereum/go-ethereum) project. It also implements a ***javascript runtime environment*** (JSRE) that can be used in either interactive (console) or non-interactive (script) mode.
+
+MOAC Javascript console exposes the chain3 JavaScript Dapp API and the admin API.
+
+## Interactive use: the JSRE REPL Console
+
 #### 启动MOAC的Console常用两种方式：
 * 通过本地IPC连接
 ```

@@ -8,8 +8,10 @@
 
 ***ÐApp Development***
 
+- [Move to MOAC](https://github.com/MOACChain/moac-core/wiki/MoveToMOAC)
 - [ERC20](https://github.com/MOACChain/moac-core/wiki/ERC20)
 - [ERC721](https://github.com/MOACChain/moac-core/wiki/ERC721)
+- [Get Testnet MOAC](https://github.com/MOACChain/moac-core/issues/1)
 
 ***Related Websites***
 

@@ -1,4 +1,3 @@
-# FAQs
 
 Here are some FAQs from the community. If you cannot find your answers here or have more questions, please feel free to check [Issues](https://github.com/MOACChain/moac-core/issues), or send an email to us.
 
@@ -63,7 +62,7 @@ MOAC's mainnet was released on April 30th, 2018. Now you can get MOAC on the mai
 2. If you have any ERC20 token, you can also exchange your ERC20 token to Moac on the mainnet by contacting . 
 3. Exchange MOAC with other crypto-tokens: There are several exchanges that currently listed MOAC. You can find more info on [this link](https://www.feixiaohao.com/currencies/moac/).
   
-If you just want some moac on the testnet, you can aso mine on the testnet or contact the  [MOAC team](info@moac.io).
+If you want some moac on the testnet, you can mine on the testnet, put your receiver address [here](https://github.com/MOACChain/moac-core/issues/1) or contact the  [MOAC team](info@moac.io).
 
 ## MoacWalletOnline FAQs
 
