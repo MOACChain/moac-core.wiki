@@ -244,7 +244,8 @@ After successfully deployed the contract, you should see the contract address an
 ![ERC20_moacwallet19.png](image/ERC20_moacwallet19.png)
 
 Remix is good for developing and debugging smart contracts. It is not very convenient to deploy multiple contracts. If your requires to deploy multiple contracts, you can use the Node.Js packages.
-Using the Node.Js packages
+
+### Using the Node.Js packages
 You need to install solc package to compile the smart contract, and chain3 package to deploy the contract.
 
 To use the latest stable version of the Solidity compiler via Node.js you can install it via npm:
