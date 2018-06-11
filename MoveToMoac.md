@@ -18,8 +18,8 @@ For a Dapp that wants to move to MOAC from Ethereum, please follow these steps:
 	
 2. Interact with the smart contract: 
 	
-	- [chain3](https://github.com/innowells/Chain3), developed based on web3.js 0.2.
-	- [web3.js](https://github.com/ethereum/web3.js), only some functions listed in chain3 are workable, such as web3, eth, admin.
+	- [chain3](https://github.com/MOACChain/chain3), developed based on web3.js 0.2.x, is the JavaScript library supported by MOAC.
+	- [web3.js](https://github.com/ethereum/web3.js), only the functions listed in chain3 are workable, such as web3, eth, admin.
 
 ## Solidity
 - [Solidity: a smart contract programming language sharing similarities with Javascript and C++](https://solidity.readthedocs.org/en/latest/)

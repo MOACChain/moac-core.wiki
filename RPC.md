@@ -7,7 +7,7 @@
 
 ## JavaScript API
 
-To talk to a MOAC node from inside a JavaScript application use the [chain3.js](https://github.com/innowells/Chain3) library, which gives a convenient interface for the RPC methods.
+To talk to a MOAC node from inside a JavaScript application use the [chain3.js](https://github.com/MOACChain/chain3) library, which gives a convenient interface for the RPC methods.
 See the [JavaScript API](https://github.com/MOACChain/moac-core/wiki/JavaScript-API) for more.
 
 ## JSON-RPC Endpoint
