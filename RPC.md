@@ -8,7 +8,7 @@
 ## JavaScript API
 
 To talk to a MOAC node from inside a JavaScript application use the [chain3.js](https://github.com/MOACChain/chain3) library, which gives a convenient interface for the RPC methods.
-See the [JavaScript API](https://github.com/MOACChain/moac-core/wiki/JavaScript-API) for more.
+See the [JavaScript API](https://github.com/MOACChain/moac-core/wiki/Chain3) for more.
 
 ## JSON-RPC Endpoint
 
@@ -60,7 +60,7 @@ When encoding **UNFORMATTED DATA** (byte arrays, account addresses, hashes, byte
 - WRONG: 0xf0f0f (must be even number of digits)
 - WRONG: 004200 (must be prefixed 0x)
 
-Currently [cpp-ethereum](https://github.com/ethereum/cpp-ethereum),[go-ethereum](https://github.com/ethereum/go-ethereum), and [parity](https://github.com/paritytech/parity) provide JSON-RPC communication over http and IPC (unix socket Linux and OSX/named pipes on Windows). Version 1.4 of go-ethereum and version 1.6 of Parity onwards have websocket support.
+Currently [MOAC](https://github.com/MOACChain/moac-core/releases) provides JSON-RPC communication over http and IPC (unix socket Linux and OSX/named pipes on Windows). 
 
 ## The default block parameter
 
@@ -85,7 +85,7 @@ The following options are possible for the defaultBlock parameter:
 
 The curl options below might return a response where the node complains about the content type, this is because the --data option sets the content type to application/x-www-form-urlencoded . If your node does complain, manually set the header by placing -H "Content-Type: application/json" at the start of the call.
 
-The examples also do not include the URL/IP & port combination which must be the last argument given to curl e.x. 127.0.0.1:8545
+The examples assume a local MOAC node is running with  testnet (network id = 101) and the URL/IP & port combination is 127.0.0.1:8545, which must be the last argument given to curl.
 
 ## JSON-RPC methods
 
@@ -153,13 +153,13 @@ none
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"chain3_clientVersion","params":[],"id":67}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"chain3_clientVersion","params":[],"id":101}' 127.0.0.1:8545
 
 // Result
 {
-  "id":67,
   "jsonrpc":"2.0",
-  "result": "Mist/v0.9.3/darwin/go1.4.1"
+  "id":101,
+  "result":"Moac/v0.8.3-release-ad500ab5/darwin-amd64/go1.10"
 }
 ```
 
@@ -186,13 +186,13 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"chain3_sha3","params":["0x68656c6c6f20776f726c64"],"id":64}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"chain3_sha3","params":["0x68656c6c6f20776f726c64"],"id":101}' 127.0.0.1:8545
 
 // Result
 {
-  "id":64,
-  "jsonrpc": "2.0",
-  "result": "0x47173285a8d7341e5e972fc677286384f802f8ef42a5ec5f03bbfa254cb01fad"
+  "jsonrpc":"2.0",
+  "id":101,
+  "result":"0x47173285a8d7341e5e972fc677286384f802f8ef42a5ec5f03bbfa254cb01fad"
 }
 ```
 
@@ -208,22 +208,20 @@ none
 ##### Returns
 
 `String` - The current network id.
-- `"1"`: Ethereum Mainnet
-- `"2"`: Morden Testnet  (deprecated)
-- `"3"`: Ropsten Testnet
-- `"4"`: Rinkeby Testnet
-- `"42"`: Kovan Testnet
+- `"99"`: MOAC Mainnet
+- `"101"`: MOAC Testnet
+- `"100"`: Devnet
 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"net_version","params":[],"id":67}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"net_version","params":[],"id":101}' 127.0.0.1:8545
 
 // Result
 {
-  "id":67,
+  "id":101,
   "jsonrpc": "2.0",
-  "result": "3"
+  "result": "101"
 }
 ```
 
@@ -243,11 +241,11 @@ none
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"net_listening","params":[],"id":67}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"net_listening","params":[],"id":101}' 127.0.0.1:8545
 
 // Result
 {
-  "id":67,
+  "id":101,
   "jsonrpc":"2.0",
   "result":true
 }
@@ -269,13 +267,13 @@ none
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"net_peerCount","params":[],"id":74}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"net_peerCount","params":[],"id":101}' 127.0.0.1:8545
 
 // Result
 {
   "id":74,
   "jsonrpc": "2.0",
-  "result": "0x2" // 2
+  "result": "0x4" // 4 net peers are connecting
 }
 ```
 
@@ -283,25 +281,25 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"net_peerCount","params":[],"id":
 
 #### mc_protocolVersion
 
-Returns the current ethereum protocol version.
+Returns the current MOAC protocol version.
 
 ##### Parameters
 none
 
 ##### Returns
 
-`String` - The current ethereum protocol version
+`String` - The current MOAC protocol version
 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"mc_protocolVersion","params":[],"id":67}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"mc_protocolVersion","params":[],"id":101}' 127.0.0.1:8545
 
 // Result
 {
-  "id":67,
+  "id":101,
   "jsonrpc": "2.0",
-  "result": "54"
+  "result": "0x3f"
 }
 ```
 
@@ -325,7 +323,7 @@ none
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"mc_syncing","params":[],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"mc_syncing","params":[],"id":101}' 127.0.0.1:8545
 
 // Result
 {
@@ -339,7 +337,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"mc_syncing","params":[],"id":1}'
 }
 // Or when not syncing
 {
-  "id":1,
+  "id":101,
   "jsonrpc": "2.0",
   "result": false
 }
@@ -362,11 +360,11 @@ none
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"mc_coinbase","params":[],"id":64}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"mc_coinbase","params":[],"id":101}' 127.0.0.1:8545
 
 // Result
 {
-  "id":64,
+  "id":101,
   "jsonrpc": "2.0",
   "result": "0x407d73d8a49eeb85d32cf465507dd71d507100c1"
 }
@@ -388,11 +386,11 @@ none
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"mc_mining","params":[],"id":71}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"mc_mining","params":[],"id":101}' 127.0.0.1:8545
 
 // Result
 {
-  "id":71,
+  "id":101,
   "jsonrpc": "2.0",
   "result": true
 }
@@ -415,11 +413,11 @@ none
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"mc_hashrate","params":[],"id":71}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"mc_hashrate","params":[],"id":101}' 127.0.0.1:8545
 
 // Result
 {
-  "id":71,
+  "id":101,
   "jsonrpc": "2.0",
   "result": "0x38a"
 }
@@ -430,23 +428,23 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"mc_hashrate","params":[],"id":71
 
 #### mc_gasPrice
 
-Returns the current price per gas in wei.
+Returns the current price per gas in sha.
 
 ##### Parameters
 none
 
 ##### Returns
 
-`QUANTITY` - integer of the current gas price in wei.
+`QUANTITY` - integer of the current gas price in sha.
 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"mc_gasPrice","params":[],"id":73}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"mc_gasPrice","params":[],"id":101}' 127.0.0.1:8545
 
 // Result
 {
-  "id":73,
+  "id":101,
   "jsonrpc": "2.0",
   "result": "0x09184e72a000" // 10000000000000
 }
@@ -495,7 +493,7 @@ none
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"mc_blockNumber","params":[],"id":83}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"mc_blockNumber","params":[],"id":101}'
 
 // Result
 {
@@ -525,17 +523,17 @@ params: [
 
 ##### Returns
 
-`QUANTITY` - integer of the current balance in wei.
+`QUANTITY` - integer of the current balance in sha.
 
 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"mc_getBalance","params":["0x407d73d8a49eeb85d32cf465507dd71d507100c1", "latest"],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"mc_getBalance","params":["0x407d73d8a49eeb85d32cf465507dd71d507100c1", "latest"],"id":101}'
 
 // Result
 {
-  "id":1,
+  "id":101,
   "jsonrpc": "2.0",
   "result": "0x0234c8a3397aab58" // 158972490234375000
 }
@@ -735,7 +733,7 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"mc_getUncleCountByBlockHash","params":["0xb903239f8543d04b5dc1ba6579132b143087c68db1b2168786408fcbce568238"],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"mc_getUncleCountByBlockHash","params":["0xb903239f8543d04b5dc1ba6579132b143087c68db1b2168786408fcbce568238"],"id":101}'
 
 // Result
 {
@@ -770,7 +768,7 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"mc_getUncleCountByBlockNumber","params":["0xe8"],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"mc_getUncleCountByBlockNumber","params":["0xe8"],"id":101}'
 
 // Result
 {
@@ -807,7 +805,7 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"mc_getCode","params":["0xa94f5374fce5edbc8e2a8697c15331677e6ebf0b", "0x2"],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"mc_getCode","params":["0xa94f5374fce5edbc8e2a8697c15331677e6ebf0b", "0x2"],"id":101}'
 
 // Result
 {
@@ -821,9 +819,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"mc_getCode","params":["0xa94f537
 
 #### mc_sign
 
-The sign method calculates an Ethereum specific signature with: `sign(keccak256("\x19Ethereum Signed Message:\n" + len(message) + message)))`.
+The sign method calculates an MOAC specific signature with: `sign(keccak256("\x19MOAC Signed Message:\n" + len(message) + message)))`.
 
-By adding a prefix to the message makes the calculated signature recognisable as an Ethereum specific signature. This prevents misuse where a malicious DApp can sign arbitrary data (e.g. transaction) and use the signature to impersonate the victim.
+By adding a prefix to the message makes the calculated signature recognisable as an MOAC specific signature. This prevents misuse where a malicious DApp can sign arbitrary data (e.g. transaction) and use the signature to impersonate the victim.
 
 **Note** the address to sign with must be unlocked. 
 
@@ -923,7 +921,7 @@ Use [mc_getTransactionReceipt](#mc_gettransactionreceipt) to get the contract ad
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"mc_sendRawTransaction","params":[{see above}],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"mc_sendRawTransaction","params":[{see above}],"id":101}'
 
 // Result
 {
@@ -958,11 +956,11 @@ Executes a new message call immediately without creating a transaction on the bl
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"mc_call","params":[{see above}],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"mc_call","params":[{see above}],"id":101}'
 
 // Result
 {
-  "id":1,
+  "id":101,
   "jsonrpc": "2.0",
   "result": "0x"
 }
@@ -985,11 +983,11 @@ See [mc_call](#mc_call) parameters, expect that all properties are optional. If 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"mc_estimateGas","params":[{see above}],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"mc_estimateGas","params":[{see above}],"id":101}'
 
 // Result
 {
-  "id":1,
+  "id":101,
   "jsonrpc": "2.0",
   "result": "0x5208" // 21000
 }
@@ -1042,33 +1040,36 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"mc_getBlockByHash","params":["0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a99d05921026d1527331", true],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"mc_getBlockByHash","params":["0x9d88f2a2a348eec743b149f461fddcf0843d3920ddf998896672cee476b99127", true],"id":101}' 127.0.0.1:8545
 
 // Result
 {
-"id":1,
 "jsonrpc":"2.0",
-"result": {
-    "number": "0x1b4", // 436
-    "hash": "0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a99d05921026d1527331",
-    "parentHash": "0x9646252be9520f6e71339a8df9c55e4d7619deeb018d2a3f2d21fc165dde5eb5",
-    "nonce": "0xe04d296d2460cfb8472af2c5fd05b5a214109c25688d3704aed5484f9a7792f2",
-    "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
-    "logsBloom": "0xe670ec64341771606e55d6b4ca35a1a6b75ee3d5145a99d05921026d1527331",
-    "transactionsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
-    "stateRoot": "0xd5855eb08b3387c0af375e9cdb6acfc05eb8f519e419b874b6ff2ffda7ed1dff",
-    "miner": "0x4e65fda2159562a496f9f3522f89122a3088497a",
-    "difficulty": "0x027f07", // 163591
-    "totalDifficulty":  "0x027f07", // 163591
-    "extraData": "0x0000000000000000000000000000000000000000000000000000000000000000",
-    "size":  "0x027f07", // 163591
-    "gasLimit": "0x9f759", // 653145
-    "gasUsed": "0x9f759", // 653145
-    "timestamp": "0x54e34e8e" // 1424182926
-    "transactions": [{...},{ ... }] 
-    "uncles": ["0x1606e5...", "0xd5145a9..."]
+"id":101,
+"result":{
+  "difficulty":"0x9ad5136",
+  "extraData":"0xdd854d4f41432d85302e382e332d87676f312e382e338777696e646f7773",
+  "gasLimit":"0x895440",
+  "gasUsed":"0x0",
+  "hash":"0x9d88f2a2a348eec743b149f461fddcf0843d3920ddf998896672cee476b99127",
+  "logsBloom":"0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "miner":"0x0a2168d2f08161c01745fec4e6e8fe06f314ab41",
+  "mixHash":"0xd6e9f8d36f8f0f57abff5ccf6390ece4d5a14eb624779628fd6e6119451589e2",
+  "nonce":"0x423e7acb4d05a23c",
+  "number":"0x4803d",
+  "parentHash":"0xc494dbda1ef4f673fd14fc487a1346a7747a41910d1a1f0e72d6e0e660c0e792",
+  "receiptsRoot":"0x9287370eb27f11b0c2188431cbc58a23b685f02dbd851ed4d974f932bd780839",
+  "sha3Uncles":"0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+  "size":"0x24e",
+  "stateRoot":"0xff791a26fd0cb6addfe4bec0287b3905bf44898f0fd71e446cb1385f94333e18",
+  "timestamp":"0x5b1f3a14",
+  "totalDifficulty":"0x325dc638b38e",
+  "transactions":[{"blockHash":"0x9d88f2a2a348eec743b149f461fddcf0843d3920ddf998896672cee476b99127","blockNumber":"0x4803d","from":"0x0000000000000000000000000000000000000064","gas":"0x0","gasPrice":"0x4a817c800","hash":"0x52ccd05bdfb137fcbb6154f1cb7c006ba53cd8ce80511841d2e7b3c6324d49df","input":"0xc1c0e9c4","nonce":"0x4803c","syscnt":"0x65","to":"0x0000000000000000000000000000000000000065","transactionIndex":"0x0","value":"0x0","v":"0x0","r":"0x0","s":"0x0","shardingFlag":"0x0"}],
+  "transactionsRoot":"0xa29e25d8e3db000e44122a594cc52a7bf050850b3a7e028fd54cb83784fc1bc3",
+  "uncles":[]
   }
 }
+
 ```
 
 ***
@@ -1096,7 +1097,7 @@ See [mc_getBlockByHash](#mc_getblockbyhash)
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"mc_getBlockByNumber","params":["0x1b4", true],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"mc_getBlockByNumber","params":["0x1b4", true],"id":101}'
 ```
 
 Result see [mc_getBlockByHash](#mc_getblockbyhash)
