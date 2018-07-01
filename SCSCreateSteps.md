@@ -3,7 +3,7 @@
 --Debian/Ubuntu/CentOS--
 This version only work with "--dev" option, not working with mainnet or testnet yet.
 
-There are two tar files:
+There *are two* tar files:
 pizzaAlpha.vnode.ubuntu.tar.gz. - vnode executables and files;
 pizzaAlpha.scs.ubuntu.tar.gz  - three scs executables and files.
 
