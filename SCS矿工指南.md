@@ -1,5 +1,3 @@
-# SCS矿工指南：
-
 ### A1、下载SCS代码（或准备一个SCS盒子）
 
 ### A2、配置SCS配置文件userconfig.json，需要配置的内容如下
@@ -12,6 +10,7 @@
 
 ### A3、启动SCS
 参数说明
+
 * “-p [密码]”           scsid的密码，不设置默认密码为 moacscsofflineaccountpwd
 * “-rpcaddr [addr]”     SCS开启rpc的ip
 * “-rpcport [port]”     SCS开启rpc的port
@@ -26,6 +25,7 @@ SCS根据子链矿池智能合约subchainprotocolbase进行注册，并缴纳保
 只要性能允许，一个SCS可以参与多个子链的注册。
 
 注册子链协议Javascript方法：（请注意，所有js方法需要和MOAC-VNODE Console配合使用，之后的例子相同）
+
 ```javascript
 function protocolRegister(baseAddr,basePasswd,protocolAddr,scsAddr)
 {
@@ -33,7 +33,9 @@ function protocolRegister(baseAddr,basePasswd,protocolAddr,scsAddr)
     sendtx(baseAddr, protocolAddr, '10','0x4420e486000000000000000000000000' + scsAddr);
 }
 ```
+
 【说明】：
+
 * baseAddr、basePasswd：moac主网端存在的一个账户及其密码，用来发送交易前账户解锁；
 * protocolAddr：子链矿池合约subchainprotocolbase地址；
 * scsAddr：scsid地址，放在“…/scsserver/scskeystore”目录下；
@@ -41,6 +43,7 @@ function protocolRegister(baseAddr,basePasswd,protocolAddr,scsAddr)
 * 数据：‘0x4420e486’是子链矿池合约subchainprotocolbase中‘register(address scs)’通过hash算法Keccak256得到前4个字节；该函数带一个参数，每个参数占用32个字节，地址20字节，不足32字节则前补12字节00。这里不用修改。
 
 另附1调用实例：
+
 ```javascript
 protocolRegister ('0x1b9ce7e4f1.......e38913a56cd986786',
 ‘123’,
@@ -49,6 +52,7 @@ protocolRegister ('0x1b9ce7e4f1.......e38913a56cd986786',
 ```
 
 另附2交易实例：
+
 ```javascript
 function sendtx(src, tgtaddr, amount, strData) {
     chain3.mc.sendTransaction(
