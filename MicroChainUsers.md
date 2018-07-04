@@ -6,13 +6,17 @@ There are three major players in MicroChain:
 
 In the MOAC ecosystem, these players have different responsibility and rewards:
 
-A. SCS miner: Need to ，需要在注册时付出一定数量的押金（一般来说要大于10MOAC），来进入矿工池等待参与子链运行；此外，scsid需要存入1个moac作为调用费用。一旦被选中参与子链运行，矿工将会在子链刷新的时候获得回报，参与的子链越多，获得的回报越多。但是，如果SCS节点的网络不稳定，或者尝试捣乱，该SCS将会被标记为坏节点，继而被踢出子链的运行，并扣除押金。子链刷新（flush）是指子链的状态需要在一定区块后，刷新状态到母链，并且结算相应的收益。
+* A. SCS miner: A SCS miner needs to deposit some MOAC to join a MicroChain mining pool. When a SCS was chosen by one MicroChain and start mining, it can receive MicroChain mining rewards as long as the MicroChain is running. The rewards usually was given as MOAC and shows up after a flush of the MicroChain. The deposit  will be deducted if the SCS keeps sending dishonest transactions or lost connections very often.
 
-B. DAPP开发者，在部署控制合约的时候，约定刷新周期，需要消耗gas，之后需要给合约账号打入一定数量的运行费用，这些费用将会在刷新的时候分发给矿工。
+* B. DAPP developer: When the DAPP developer deploy his Contract on the MicroChain, he need to deposit enough MOAC to pay the SCS miners for their work. These MOAC will be distributed to the SCSs after each MicroChain block generated, and saved to the MotherChain after MicroChain flush.
+ 
+* C. VNODE proxy: Need to pay deposit to register as proxy. It can get rewards from participting in the MicroChain and from transfer data of MicroChains. 
 
-C. Vnode代理，需要在注册的时候交押金，可以获得两种类型的奖励，一种是提供代理节点数据转发后的收益，此收益可通过调用代理合约withdraw实现，另一种是提供子链合约调用的节点收益，此收益会在刷新后收到。
+For the details of the deposit amount and how to get rewards, please refer to the smart contracts defined them:
 
+1. subchainprotocolbase
+2. subchainbase
+3. vnodeprotocolbase
 
-For A and C，我们使用智能合约subchainprotocolbase和vnodeprotocolbase来部署建立两个池子，可供需要的参与者注册。详细方法将在下面叙述。
-
-当前阶段，我们建议参与者使用官方推荐的池子，这样可以保证节点被最大化的利用。商用后，用户可根据需要定制自己的池子，吸引参与者注册。
+We suggested the users use official pools for our testing, so we can find bugs and problems in the testnet. 
+In the future, users can form their own pools and benefit from them.

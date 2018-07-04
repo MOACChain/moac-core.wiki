@@ -1,29 +1,41 @@
-### A1、下载SCS代码（或准备一个SCS盒子）
+Please follow these steps to start your MicroChain mining:
 
-### A2、配置SCS配置文件userconfig.json，需要配置的内容如下
-1. VnodeServiceCfg：这个SCS需要连接的vnode的ip和port。如架构图，每个SCS需要连接一个MOAC-VNODE来进行通讯，所以如果你没有自己部署一个节点，需要从官方渠道来设置连接一个可用的MOAC-VNODE
-2. DataDir：SCS数据目录，以子链地址为文件夹存放子链数据。默认：./scsdata
-3. LogPath：SCS日志目录，以天为单位存放日志。默认：./logs
-4. Beneficiary：矿工收益账号。为了安全起见，我们建议采用与scsid不同的账号用来获取子链的收益（scsid将会在后面讲到）
-5. VnodeChainId：母链ID，当前，测试环境ID是101，正式环境ID是99，请按需设置，不要设置其他ID
-6. BondLimit：服务子链的押金上限。每个DAPP用户需要设置押金来为子链服务，矿工可以使用这个上限来选择不为押金高的子链服务。该押金将从register时候的保证金中扣除。（TODO）
+### A1、Download SCS program ( Or power up a SCS hardware miner)
+  The initial SCS program has following files:
+  README                 - A txt file contains instructions;
+  config/userconfig.json - Configura file used with SCS, need to be customized before start SCS;
+  scsserver/scsserver    - Executable program of SCS
 
-### A3、启动SCS
-参数说明
-* “-p [密码]”           scsid的密码，不设置默认密码为 moacscsofflineaccountpwd
-* “-rpcaddr [addr]”     SCS开启rpc的ip
-* “-rpcport [port]”     SCS开启rpc的port
+### A2、Cusomize userconfig.json
+The conten of the userconfig.json is as following:
 
-启动后，SCS将会在当前目录下生成一个keystore目录，并在目录中新建一个账号，这个账号就是scsid，可在第一次启动时使用-p设置密码。如果想换一个scsid，则需要删除keystore中的内容重新启动。
+1. VnodeServiceCfg：The VNODE IP and port SCS connects to. Each SCS needs to connect a VNODE to communicate with the MotherChain. You can setup a local VNODE or use a truste VNODE from other sources;
+2. DataDir：SCS data directory that holding the MicroChain data. Default is "./scsdata";
+3. LogPath：SCS log directory, default is "./logs";
+4. Beneficiary：Account holds the MicroChain mining rewards. Please don't use the SCS account for this. We suggest you create this account separatly and don't put the keystore file on SCS.
+5. VnodeChainId：network id with the MotherChain. Testnet = 101 and mainnet = 99. If you have a custome network, you need to make sure the vnode connect with has the same network id.
+6. Capability: desposit limit for a MicroChain. Since each MicroChain requires some desposit to join, you can set this number and only join the MicroChain with deposit requirement less than this limit.
+7. ReconnectInterval: If the connection is lost with vnode, SCS will try to connect with the vnode again. This is the number of seconds between each connection with vnode.
+
+
+### A3、Start SCS
+Command options (SCS -h)
+
+	-p [psd]           Start SCS with a password for the scsid keystore，default password is "moacscsofflineaccountpwd"
+	-rpcaddr [addr]    SCS start with rpc ip
+	-rpcport [port]    SCS start with rpc port
+
+After the first start，SCS generates a keystore with a password (default or provided by user). The address of this keystore is the scsid. This address won't receive rewards. If user want to use a different scsid, should remove the keysore file and restart the SCS. 
             
-SCS的rpc功能是提供给DAPP用户查询用的（MONITOR），如果是矿工，可以不开启这个功能。
+SCS also has a rpc port. Currently the RPC only has monitoring services for DAPP developers. 
 
-### A4、将这个SCS注册到SCS池子中去
-SCS根据子链矿池智能合约subchainprotocolbase进行注册，并缴纳保证金。在等待一定时间之后（通常是母链50个block），就进入子链矿池，成为该子链的候选SCS节点。
+### A4、Register the SCS into a SCS pool
+To participate in the MicroChain, SCS need to register itself into a SCS pool. When it registers, the SCS need to pay deposit as required by the SCS pool (defined in subchainprotocolbase.sol). After it is registered, it need to wait for some blocks (default is 50 blocks) to be chosen by MicroChains.
 
-只要性能允许，一个SCS可以参与多个子链的注册。
+One SCS can register multiple MicroChains.
 
-注册子链协议Javascript方法：（请注意，所有js方法需要和MOAC-VNODE Console配合使用，之后的例子相同）
+Javascript method to register the SCS: (used under VNODE console)
+
 ```javascript
 function protocolRegister(baseAddr,basePasswd,protocolAddr,scsAddr)
 {
@@ -31,22 +43,28 @@ function protocolRegister(baseAddr,basePasswd,protocolAddr,scsAddr)
     sendtx(baseAddr, protocolAddr, '10','0x4420e486000000000000000000000000' + scsAddr);
 }
 ```
-【说明】：
-* baseAddr、basePasswd：moac主网端存在的一个账户及其密码，用来发送交易前账户解锁；
-* protocolAddr：子链矿池合约subchainprotocolbase地址；
-* scsAddr：scsid地址，放在“…/scsserver/scskeystore”目录下；
-* 保证金：这里最低交10个moac，实际根据协议合约的最低保证金要求，保证金交的越多，可以参与的子链数量越多；
-* 数据：‘0x4420e486’是子链矿池合约subchainprotocolbase中‘register(address scs)’通过hash算法Keccak256得到前4个字节；该函数带一个参数，每个参数占用32个字节，地址20字节，不足32字节则前补12字节00。这里不用修改。
 
-另附1调用实例：
+Explainations
+
+* baseAddr、basePasswd：MOAC VNODE account used to send TX;
+* protocolAddr：The subchainprotocolbase contract address;
+* scsAddr：scsid address, saved in "…/scsserver/scskeystore";
+* deposit: amount of MOAC to send to pools to join MicroChains;
+* data：‘0x4420e486’ is a constant used to call the MicroChain. It was from the subchainprotocolbase function ‘register(address scs)’ . Don't change it unless you know what you are doing here!
+
+Examples: 
+
+register SCS
+
 ```javascript
 protocolRegister ('0x1b9ce7e4f1.......e38913a56cd986786',
 ‘123’,
 '0x09f0dfc09b......0b85e5189a7493671',
-'f687272ae00f8cea......37dd9be30329d8cf')//不带0x开头
+'f687272ae00f8cea......37dd9be30329d8cf')//without prefix '0x'
 ```
 
-另附2交易实例：
+Send a transaction 
+
 ```javascript
 function sendtx(src, tgtaddr, amount, strData) {
     chain3.mc.sendTransaction(
@@ -63,7 +81,17 @@ function sendtx(src, tgtaddr, amount, strData) {
 }
 ```
 
-注意：注册时缴纳的保证金，将在SCS被选中做子链的时候临时扣除，用于做假惩罚。
+OK, now SCS miner finished setup and you can sit back and wait for your rewards. All the rewards can be seen after a MicroChain flushed its data into the MotherChain and you can see the balances changes in the Beneficiary account address.
 
-至此，矿工的前期工作全部完成，如果被选中参与子链的运行，将会在子链刷新之后，在Beneficiary中看到收益。
+FAQ:
 
+1. What's the deposit for? 
+
+ The process for a SCS node to join a microChain is: make a safety deposit and register in the SCS pool. The amount of the deposit is a parameter that can be set in the microChain protocol. SCS cannot choose the microChain by itself.
+ 
+ The microChain will choose in the SCS pool to form the microChain validators. By default, this process is random. The microChain creator can also change the selection process and only allow specific SCSs to join.
+ When microChain generate a new block, if a SCS made bad decision, it will be punished with penalty of the deposit. The microChain will drop a SCS if it made many bad decisions. 
+
+2. How secure are microchains against 51% attack? Or are there different security measures applied on microchain level?
+
+	Generally there are two ways to prevent inside attackers in a public microChain. First, all the SCS join the SCS pool need to pay some deposits and will be kicked out of the microChain if it made enough bad decisions. This can cost the attacker more than they can earn in a public microChain. Second, the microChain was formed by randomly choosing SCSs from the SCS pool. Thus, it is very hard for the attacker to get enough SCSs to do the 51% attack (33% for PBFT). For a SCSs pool with 100 nodes, the attackers may need 51 nodes to perform the 51% attack for a microchip with only 20 nodes. 
