@@ -107,12 +107,12 @@ When enough SCS nodes registerd in the MicroChain, continue to next Step: Regist
 ### B3、RegisterClose：
 The RegisterClose is doing the following tasks:
 
-* Dapp用户设置子链关闭注册；
-* 已经注册SCS数目必须不小于子链要求的最小数目，否则子链注册无效；
-* 主网广播通知所有的协议合约中候选SCS，包括已经注册的成功的SCS；
-* SCS收到广播后，SCS自身完成初始化并开始子链运行。
+* Dapp developer call the RegisterClose function;
+* The contract checks if the number of SCS registered is larger than the min number required in the MicroChain contract. If yes, continue. Otherwise, the register is void;
+* The contract is broacast to all the VNODEs and SCSs that the registration is closed;
+* The registered SCSs receive this broachasting, init the MicroChain and start generating MicroChain blocks.
 
-关闭子链注册后，候选SCS不能再通过subchainRegisterOpen方式注册该子链，已经注册的SCS处于正常运行状态，参与子链的相关业务，如：处理交易、出块、刷新等。
+After RegisterClose，SCSs cannot register through the MicroChain contract. The SCSs registered can participate the  and get rewards from the MicroChain.
 
 Example：
 
@@ -125,9 +125,9 @@ function subchainRegisterClose(dappAddr,dappPasswd,subchainAddr)
 ```
 Comments:
 
-* dappAddr、dappPasswd：Dapp用户用来发送交易前账户解锁；
-* subchainAddr：部署子链合约得到的合约地址；
-* 数据：'0x69f3576f'是子链控制合约subchainbase中‘registerClose()’通过hash算法Keccak256得到前4个字节；
+* dappAddr、dappPasswd：Dapp developer account and password to send the TX;
+* subchainAddr：MicroChain contract subchainbase address;
+* '0x69f3576f': constant, generated from the subchainbase registerClose() function by using Keccak256 hash.
 
 Example:
 
@@ -141,14 +141,19 @@ Besure to have enough SCS nodes registered befor calling Registerclose. Otherwis
 
 ### B4、Deploy DAPP contract on the MicroChain
     
-DAPP contact can be deployed on the MicroChain through directcall. 方式进行子链合约的部署与调用，directcall也是通过console方法mc. sendTransaction向VNODE-PROXY节点发送交易，只不过需要注意以下几点：
+DAPP contact can be deployed on the MicroChain through directcall. Directcall can be performed under the console using mc.sendTransaction. 
 
-1. to填写子链控制合约subchainbase的地址；
-2. directcall成功调用不需要gas费用，所以gas和gasPrice可以是任意值；
-3. shardingflag必须填写0x1；
-4. via必须填写发送交易VNODE-PROXY节点config中的地址；
+1. from: The DAPP source account, need to unlock;
+2. value: Direct call don't need any mc, you can put any non negative number here, suggest 0.
+3. to: MicroChain contract subchainbase address;
+4. gas: Direct calls don't use any gas, put 0;
+5. gasPrice: Direct calls don't use any gas, put 0;
+6. shardingflag: Need to set value to '0x1';
+7. nonce: Note this is the nonce for the MicroChain. 
+8. data: The data is generated from compiled DAPP contract. After compiled the DAPP contract, you need to put the BIN as data.
+9. via: this need to be a VNODE-PROXY address. You can get this address by run a local MOAC VNODE as proxy or use one from others.
 
-编译DAPP智能合约，生成ABI和BIN，把BIN数据按照directcall方式写入到data里通过交易发送到VNODE-PROXY，查看部署结果参考B6。
+To check the deploy results, referring to B6.
 
 Example:
 
@@ -175,9 +180,10 @@ function deploycode()
  
 
 ### B5、DAPP function calls
-DAPP智能合约的调用参考B4中directcall方法，编译DAPP智能合约，获取需要调用的合约方法数据，把数据按照directcall方式写入到data里通过交易发送到VNODE-PROXY，查看调用结果参考B6。
+To make the DAPP function calls, users also need to make a direct call. First, user need to compile the DAPP function calls and saved in the data section. Then send a transaction to MicroChain address, with correct parameters (B4). The results can be checked later (B6).
 
 Example：
+
 ```javascript
 function testSet(num)
 {
@@ -232,6 +238,7 @@ args  - MicroChain id
 reply - Returned SCS id
 
 Example：
+
 ```go
 client, err := rpc.DialHTTP("tcp", serverAddress+":"+serverPort)
 var scsid common.Address
