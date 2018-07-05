@@ -1,21 +1,26 @@
 ## DAPP Developers
 
-DAPP用户使用子链的前提是有足够多的矿工已经注册进了SCS子链矿池。
-DAPP用户需要准备自己业务逻辑的智能合约。
+DAPP Developer can create a MicroChain and running his DAPP on the MicroChain. He need to deposit enough MOAC in the MicroChain to reward the SCSs running the MicroChain. 
 
-### B1、部署子链控制合约subchainbase
-子链控制合约subchainbase是DAPP用户使用子链的基本工具，其提供子链运行前和运行中的一些必要接口。通常来说，子链控制合约subchainbase需要修改相应的内容如下：
-1. 参数proto：通过官方渠道获取到子链矿池合约subchainprotocolbase的地址，复制粘贴到此变量；
-2. 参数vnodeProtocolBaseAddr：通过官方渠道获取到代理智能合约vnodeprotocolbase的地址，复制粘贴到此变量；
-3. 参数min：子链运行后需要的SCS的最小数量，建议数量为
-4. 参数max：子链运行后需要的SCS的最大数量，建议数量为
-5. 参数thousandth：默认为1
-6. 参数flushRound：子链刷新周期（以母链block生成数量为准），小于100的值，合约会自动置为100
-7. 合约部署时的gas值必须为6700000
+DAPP Developer need to make his own MicroChain contract or use some template provided by MOAC. 
 
-另附1示例代码：
+### B1、Deploy MicroChain control contract
+subchainbase is the contract for the DAPP developers to control the MicroChain. It provides the MicroChain launch and running methods. 
+
+The parameters are as following:
+
+1. proto：subchainprotocolbase contract address, obtain from MOAC team;
+2. vnodeProtocolBaseAddr：vnodeprotocolbase contract address，obtain from MOAC team；
+3. min：min SCSs required to launch MicroChain, suggest value > 3;
+4. max：max SCS required to launch MicroChaib, suggest value < 100;
+5. thousandth：default is 1;
+6. flushRound：MicroChain flush interval between MotherChain blocks, min number is 100;
+7. The gas limit need set to 6700000 for deploying.
+
+Example:
+
 ```javascript
-chain3.personal.unlockAccount(mc.accounts[0], '',0);
+chain3.personal.unlockAccount(mc.accounts[0], 'passwd',);//unlock the account to deploy
 var proto = "0x8fab1913cc......2deb725" ;
 var vnodeProtocolBaseAddr = "0x8fab1913c......2db52deb725" ;
 var min = 1 ;
@@ -43,15 +48,18 @@ var subchainbase = subchainbaseContract.new(
 ```
 
 ### B2、RegisterOpen：
-首先介绍一下RegisterOpen的主要工作：
-* Dapp用户设置子链开放注册；
-* 主网广播通知所有的协议合约中的候选SCS；
-* SCS收到广播后，参与子链的注册，按注册先后排序，直到注册数目达到子链的上限。
 
-通过开放子链注册，候选SCS内部完成注册，最终成为子链的一员，才有资格参与子链的相关业务。
-需要注意的是：SCS参与子链注册是通过SCS地址（我们也称为scsid，放在“./scskeystore”目录下）发送交易到子链完成；因此需要给SCS地址储备一定量的moac，建议1个moac。
+The RegisterOpen is doing the following tasks:
 
-另附1示例代码RegisteOpen:
+* Dapp developer call this function on MotherChain to start the MicroChain；
+* MotherChain broadcast the call to all the VNODES. If the VNODE contains a valid SCS, it will wait for the selection signal；
+* If SCS receives a selection signal, it need to send a transaction to the MicroChain contract to finish the registeration (This is why SCS need to have some initial MOAC deposit). 
+* MicroChain will collect the confirmations undtil it reaches the max limit as defined in the contract.
+
+ The MicroChain chooses in the SCS pool to form the microChain validators. By default, this process is random. The microChain creator can also change the selection process and only allow specific SCSs to join.
+
+Example:
+
 ```javascript
 function subchainRegisterOpen(dappAddr,dappPasswd,subchainAddr)
 {
@@ -59,33 +67,46 @@ function subchainRegisterOpen(dappAddr,dappPasswd,subchainAddr)
     sendtx(dappAddr, subchainAddr, '0','0x5defc56c' );
 }
 ```
-【说明】：
-* dappAddr、dappPasswd：Dapp用户用来发送交易前账户解锁；
-* subchainAddr：部署子链控制合约subchainbase的地址；
-* 数据：'0x5defc56c'是子链控制合约subchainbase中‘registerOpen()’通过hash算法Keccak256得到前4个字节，此处不用修改；
+Comments:
 
-另附1调用实例：
+* dappAddr、dappPasswd：Dapp Developer account and password to make the call；
+* subchainAddr: subchainbase contract address;
+* data：In sendtx, '0x5defc56c' is a constant to send with. It was generate from the first 4 bytes in the hash of registerOpen() function. 
+
+Example:
+
 ```javascript
 subchainRegisterOpen('0x1b9ce7e4f15...38913a56cd986786',
 ‘123’,
 '0x6f5b81365fb1d3d...536cc78749af2c')
 ```
 
-registerOpen后，系统将自动选择符合条件的SCS节点并通知他们进行注册，DAPP用户需要通过如下方法查看已经注册完成的SCS节点数目（nodeCount）：
-方法一：刚部署完子链合约可以在Console窗口直接查询
+After registerOpen is called，DAPP developer can use the following methods to check how many SCS nodes registed in the MicroChain:
+
+Method 1：
+
+In the Console, check after call RegisterOpern in subchainBase:
+
+This is to call the nodeCount function in subchainBase contract.
+
 ```javascript
 > subchainBase.nodeCount()
 ```
-通过子链合约对象subchainBase调用合约成员nodeCount
-方法二：根据合约地址，console命令直接调用
+
+Method 2:
+
+In the Console, call the subchain address to check the value of nodeCount ('0x0e'):
+
 ```javascript
 > mc.getStorageAt(subchainAddr,0x0e)
 ```
-通过合约地址subchainAddr查询合约中第0x0e个public成员变量（即nodeCount）的值，请不要修改此值
-当达到子链运行需要的SCS的数量区间后，即可进入RegisterClose步骤
+
+
+When enough SCS nodes registerd in the MicroChain, continue to next Step: RegisterClose().
     
 ### B3、RegisterClose：
-首先介绍一下RegisterClose的主要工作：
+The RegisterClose is doing the following tasks:
+
 * Dapp用户设置子链关闭注册；
 * 已经注册SCS数目必须不小于子链要求的最小数目，否则子链注册无效；
 * 主网广播通知所有的协议合约中候选SCS，包括已经注册的成功的SCS；
@@ -93,7 +114,8 @@ registerOpen后，系统将自动选择符合条件的SCS节点并通知他们�
 
 关闭子链注册后，候选SCS不能再通过subchainRegisterOpen方式注册该子链，已经注册的SCS处于正常运行状态，参与子链的相关业务，如：处理交易、出块、刷新等。
 
-regiserClose Javascript方法：
+Example：
+
 ```javascript
 function subchainRegisterClose(dappAddr,dappPasswd,subchainAddr)
 {
@@ -101,30 +123,35 @@ function subchainRegisterClose(dappAddr,dappPasswd,subchainAddr)
     sendtx(dappAddr, subchainAddr, '0','0x69f3576f' );
 }
 ```
-【说明】：
+Comments:
+
 * dappAddr、dappPasswd：Dapp用户用来发送交易前账户解锁；
 * subchainAddr：部署子链合约得到的合约地址；
 * 数据：'0x69f3576f'是子链控制合约subchainbase中‘registerClose()’通过hash算法Keccak256得到前4个字节；
 
-另附1调用实例：
+Example:
+
 ```javascript
 subchainRegisterClose('0x1b9ce7e4f15......e0e38913a56cd986786',
 ‘123’,
 '0x6f5b81365fb1d3......6907fa536cc78749af2c')
 ```
 
-再次建议在close之前先查看有足够多的节点已经注册进来，以便子链启动时有足够多的矿工可以工作。
+Besure to have enough SCS nodes registered befor calling Registerclose. Otherwise you need to start the process again.
 
-### B4、DAPP智能合约的部署
+### B4、Deploy DAPP contract on the MicroChain
     
-通过directcall方式进行子链合约的部署与调用，directcall也是通过console方法mc. sendTransaction向VNODE-PROXY节点发送交易，只不过需要注意以下几点：
+DAPP contact can be deployed on the MicroChain through directcall. 方式进行子链合约的部署与调用，directcall也是通过console方法mc. sendTransaction向VNODE-PROXY节点发送交易，只不过需要注意以下几点：
+
 1. to填写子链控制合约subchainbase的地址；
 2. directcall成功调用不需要gas费用，所以gas和gasPrice可以是任意值；
 3. shardingflag必须填写0x1；
 4. via必须填写发送交易VNODE-PROXY节点config中的地址；
+
 编译DAPP智能合约，生成ABI和BIN，把BIN数据按照directcall方式写入到data里通过交易发送到VNODE-PROXY，查看部署结果参考B6。
 
-另附1示例代码:
+Example:
+
 ```javascript
 function deploycode()
 {
@@ -142,15 +169,15 @@ function deploycode()
             via: '0x78e1b4584085......e3cff29f11f8d5e08f54dc'
         });
         
-    //console.log('sending from:' +     src + ' to:' + tgtaddr  + ' with data:' + strData);
+    console.log('sending from:' +     src + ' to:' + tgtaddr  + ' with data:' + strData);
 }
 ```
  
 
-### B5、DAPP智能合约的调用
+### B5、DAPP function calls
 DAPP智能合约的调用参考B4中directcall方法，编译DAPP智能合约，获取需要调用的合约方法数据，把数据按照directcall方式写入到data里通过交易发送到VNODE-PROXY，查看调用结果参考B6。
 
-另附1示例代码：
+Example：
 ```javascript
 function testSet(num)
 {
@@ -172,82 +199,116 @@ function testSet(num)
 }
 ```
 
-### B6、DAPP智能合约的查询（RPC模式）
-DAPP智能合约查询的前提是使用SCS MONITOR方式接入到子链中，并开启RPC。当前提供的接口如下（go语言实现）：
+### B6、Check MicroChain status
+The status of the DAPP can be checked through SCS monitor service. User can start a SCS with monitor service by using the RPC option:
 
-数据定义：
+* -rpcaddr [addr] SCS turn on rpc ip
+* -rpcport [port] SCS turn on rpc port
+
+Data structure：
+
 ```go
 type Args struct {
-    Sender       common.Address      // Dapp创建者
+    Sender       common.Address      // Dapp owner
     SubChainAddr common.Address
 }
 type ArgsData struct {
-    Sender       common.Address     // Dapp创建者
+    Sender       common.Address     // Dapp owner
     SubChainAddr common.Address
-    Func         string                            // eg:"SetData()", "rpcGetData()"
+    Func         string             // eg:"SetData()", "rpcGetData()"
 }
 ```
 
-**RPC接口1：获取SCSID**
+### SCS RPC reference
 
-接口：func GetScsId(args *Args, reply *common.Address) error
-调用方法：
+**GetScsId**
+
+func GetScsId(args *Args, reply *common.Address) error
+
+Return the SCSID of SCS.
+
+Parameters:
+args  - MicroChain id
+reply - Returned SCS id
+
+Example：
 ```go
 client, err := rpc.DialHTTP("tcp", serverAddress+":"+serverPort)
 var scsid common.Address
 client.Call("ScsRPCMethod.GetScsId", Args{}, &scsid)
 ```
 
-**RPC接口2：获取Dapp创建者在子链的nonce**
+**GetNonce**
 
-接口：func GetNonce(args *Args, reply *uint64) error
-调用方法：
+func GetNonce(args *Args, reply *uint64) error
+
+Return the MicroChain nonce.
+
+Parameters:
+  args  - MicroChain id
+  reply - returned nonce value
+
+Example:
+
 ```go
 args := Args{sender, subChainAddr}
 var noce uint64//
 client.Call("ScsRPCMethod.GetNonce", args, & noce)
 ```
 
-**RPC接口3：调用Dapp合约某个无参函数并获得返回值**
+**GetData**
 
-如下举例，调用GetData()并获取返回值存到replyData
-接口：func GetData(argsData *ArgsData, reply *[]byte)
-调用方法：
+func GetData(argsData *ArgsData, reply *[]byte)
+
+Return a function value in DAPP contract. The funcation need to have not input parameters.
+
+Example:
+
 ```go
 var replyData []byte
 argsData := ArgsData{sender, subChainAddr, "GetData()"}
 client.Call("ScsRPCMethod.GetData", argsData, &replyData)
 ```
 
-**RPC接口4：获取Dapp合约状态**
+**GetDappState**
 
-返回值0：未创建；1：已成功创建
-接口：func (scs *ScsRPCMethod) GetDappState(args *Args, reply *uint64) error 
-调用方法：
+func (scs *ScsRPCMethod) GetDappState(args *Args, reply *uint64) error 
+
+Return the DAPP contract status
+
+* 0: not created;
+* 1: created successfully;
+
+Example:
+
 ```go
 args := Args{sender, subChainAddr}
 var reply uint64
 client.Call("ScsRPCMethod.GetDappState", args, &reply)
 ```
 
-**RPC接口5：GetContractInfo：**
+**GetContractInfo：**
 
-接口提供子链DAPP智能合约全局变量查询，接口协议使用http。
-请求参数：
+Check DAPP MicroChain using http protocol.
+
+Parameters:
+
 ```go
 type ContractInfoReq struct {
-    Reqtype      int//查询类型0: 查看合约全部变量 , 1: 查看合约某一个数组变量 , 2: 查看合约某一个mapping变量 , 3: 查看合约某一个结构体变量, 4: 查看合约某一简单类型变量（单倍长度存储的变量）, 5: 查看合约某一变长变量（如string、bytes）
-    Key          string//64位定长十六进制字符串，查询的变量在合约里面的index ，查询全部变量时可以不填
-    Position     string//64位定长十六进制字符串，当Reqtype==1时，Position为数组里第几个变量（从0开始）；当Reqtype==2时，Position为mapping下标
-    Structformat []byte//当出现结构体变量时，此变量描述结构，结构体只允许出现1-single（简单类型变量单倍长度存储的变量）, 2-list（简单类型数组变量）, 3-string变长变量（如string、bytes），若结构变量为ContractInfoReq，Structformat = []byte{‘1’,’3’,’3’,’3’}
+    Reqtype      int//Request type: 0 - all; 1 - Array; 2 - mapping; 3 - structure; 4 - short types; 5 - long types, such as string, bytes; 
+    Key          string//64 bytes HEX string, this is the index of the variable in the contract. Optional if request all variables.
+    Position     string//64 bytes HEX string，when Reqtype=1，this is the variable index in the array; when Reqtype = 2, this is the mapping indes. 
+    Structformat []byte//Only used for structure type, 1 - single; 2 - list; 3 - string; 
 }
 
 type GetContractInfoReq struct {
-    SubChainAddr common.Address//合约地址
-    Request      []ContractInfoReq//查询合约全部变量数据，数据太大，可以选择查询需要的几个变量
+    SubChainAddr common.Address//contract address of DAPP 
+    Request      []ContractInfoReq//Variables requested. 
 }
 ```
-返回参数：
+
+Returned parameters:
+
 ```go
 type ContractInfo struct {
     Balance  *big.Int
