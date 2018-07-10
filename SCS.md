@@ -52,7 +52,7 @@ DAPP developers/users only use SubchainBase and DAPP smart contrat.
 
 [SubChainBase](https://github.com/MOACChain/moac-core/wiki/部署子链合约)
 
-[SCS node selection](https://github.com/MOACChain/moac-core/wiki/选择scs节点)
+[SCS node selection](https://github.com/MOACChain/moac-core/wiki/MicroChainSCSSelection)
 
 [SCS creation](https://github.com/MOACChain/moac-core/wiki/子链创建过程)
 
