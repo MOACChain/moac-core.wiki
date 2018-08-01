@@ -1,4 +1,6 @@
-# 墨客版本和开发计划(MOAC Versions and Roadmap)
+# 墨客版本和开发计划
+
+#(MOAC Versions and Roadmap)
 
 **1.盘古 (Pangu)**
 
@@ -48,10 +50,10 @@ _内部版本识别号(Version)：1.1_
 Release Date： 12/30/2018
 Major Progress：Generalized Subchain Contract Processing, multicast routing protocol for SCS layer
 Available feature：
-* Support any applications running in SCS (JAVA, c++,etc)
+* Support additional applications running on SCS (JAVA, c++,etc)
 * Subchain service market
 * SCS layer secure and decentralized communication
-* IOT mining
+* IOT MicroChain
 * Data encryption
 Documents: 
 

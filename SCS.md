@@ -11,11 +11,20 @@ Workflow for MOAC MicroChain:
 
 ![moac_subchian](image/moac_subchain1.png)
 
-2018/05/22 We released a package Only running at a single node mode for easy debugging. It contains both vnode and scs executables and necessary files
+2018/07/31
 
-2018/06/30 We released the test packages for testnet 101.
+The SCS packages are ready and will be released on 2018/08/08 after the mainnet upgrade to Nuwa1.0.0.
 
-We also have some video instructions for developers.
+2018/06/30 
+
+We released the test packages for testnet 101.
+
+2018/05/22 
+
+We released a package Only running at a single node mode for easy debugging. It contains both vnode and scs executables and necessary files
+
+
+We also have a [video channel](https://www.youtube.com/channel/UC_U54wsGNrm_Yivj5bH9i7Q) that has instructions for users and developers.
 Please let us know your thoughts and comments.
 
 **Terms**
@@ -42,6 +51,8 @@ DAPP developers/users only use SubchainBase and DAPP smart contrat.
 [MicroChain user roles](https://github.com/MOACChain/moac-core/wiki/MicroChainUsers)
 
 [SCS mining guide](https://github.com/MOACChain/moac-core/wiki/MicroChainSCSMiner)
+
+[SCS monitor guide](https://github.com/MOACChain/moac-core/wiki/MicroChainSCSMonitor)
 
 [MicroChain DAPP guide](https://github.com/MOACChain/moac-core/wiki/MicroChainDAPPDeveloper)
 
