@@ -50,7 +50,7 @@ DAPP developers/users only use SubchainBase and DAPP smart contrat.
 
 [MicroChain user roles](https://github.com/MOACChain/moac-core/wiki/MicroChainUsers)
 
-[SCS mining guide](https://github.com/MOACChain/moac-core/wiki/MicroChainSCSMiner)
+[SCS mining guide](https://github.com/MOACChain/moac-core/wiki/MicroChainSCSMining)
 
 [SCS monitor guide](https://github.com/MOACChain/moac-core/wiki/MicroChainSCSMonitor)
 
