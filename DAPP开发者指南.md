@@ -7,8 +7,8 @@ DAPP用户需要准备自己业务逻辑的智能合约。
 子链控制合约subchainbase是DAPP用户使用子链的基本工具，其提供子链运行前和运行中的一些必要接口。通常来说，子链控制合约subchainbase需要修改相应的内容如下：
 1. 参数proto：通过官方渠道获取到子链矿池合约subchainprotocolbase的地址，复制粘贴到此变量；
 2. 参数vnodeProtocolBaseAddr：通过官方渠道获取到代理智能合约vnodeprotocolbase的地址，复制粘贴到此变量；
-3. 参数min：子链运行后需要的SCS的最小数量，建议数量为
-4. 参数max：子链运行后需要的SCS的最大数量，建议数量为
+3. 参数min：子链运行后需要的SCS的最小数量，建议数量为 3
+4. 参数max：子链运行后需要的SCS的最大数量，建议数量为30，最大不要超过100
 5. 参数thousandth：默认为1
 6. 参数flushRound：子链刷新周期（以母链block生成数量为准），小于100的值，合约会自动置为100
 7. 合约部署时的gas值必须为6700000

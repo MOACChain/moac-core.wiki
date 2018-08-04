@@ -1,4 +1,4 @@
-## [子链中文页面](https://github.com/MOACChain/moac-core/wiki/子链)
+## [合约验证节点中文页面](https://github.com/MOACChain/moac-core/wiki/子链)
 
 The SCS node is to support the MicroChain on the MOAC blockchain. 
 
