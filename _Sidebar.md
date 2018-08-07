@@ -3,6 +3,7 @@
 - [Introduction](https://github.com/MOACChain/moac-core/wiki/Introduction)
 - [VNODE](https://github.com/MOACChain/moac-core/wiki/VNODE)
 - [SCS](https://github.com/MOACChain/moac-core/wiki/SCS)
+- [MicroChain](https://github.com/MOACChain/moac-core/wiki/MicroChain)
 - [FAQs](https://github.com/MOACChain/moac-core/wiki/FAQs)
 - [Versions](https://github.com/MOACChain/moac-core/wiki/versions)
 
@@ -17,6 +18,6 @@
 
 - [Official site](http://www.moac.io)
 - [Mainnet explorer](http://explorer.moac.io/home)
-- [Testnet explorer](http://47.75.144.55:3000/home)
+- [Testnet explorer](http://testnet.moac.io:3000/home)
 - [Testnet faucet](http://faucet.moacpool.tk:8080/)
 
