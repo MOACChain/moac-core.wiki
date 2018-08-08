@@ -1,13 +1,15 @@
 Please follow these steps to start your MicroChain mining:
 
 ### A1、Download SCS program ( Or power up a SCS hardware miner)
+
   The initial SCS program has following files:
-  README                 - A txt file contains instructions;
-  config/userconfig.json - Configura file used with SCS, need to be customized before start SCS;
-  scsserver/scsserver    - Executable program of SCS
+
+* README                 - A txt file contains instructions;
+* config/userconfig.json - Configura file used with SCS, need to be customized before start SCS;
+* scsserver/scsserver    - Executable program of SCS
 
 ### A2、Cusomize userconfig.json
-The conten of the userconfig.json is as following:
+The conten of the userconfig.json is as the following:
 
 1. VnodeServiceCfg：The VNODE IP and port SCS connects to. Each SCS needs to connect a VNODE to communicate with the MotherChain. You can setup a local VNODE or use a truste VNODE from other sources;
 2. DataDir：SCS data directory that holding the MicroChain data. Default is "./scsdata";
@@ -30,6 +32,7 @@ After the first start，SCS generates a keystore with a password (default or pro
 SCS also has a rpc port. Currently the RPC only has monitoring services for DAPP developers. 
 
 ### A4、Register the SCS into a SCS pool
+
 To participate in the MicroChain, SCS need to register itself into a SCS pool. When it registers, the SCS need to pay deposit as required by the SCS pool (defined in subchainprotocolbase.sol). After it is registered, it need to wait for some blocks (default is 50 blocks) to be chosen by MicroChains.
 
 One SCS can register multiple MicroChains.

@@ -1,4 +1,4 @@
-![moaclogo](/image/moac_logo.png)
+![moaclogo](image/moac_logo.png)
 
 # Welcome to the MOAC Wiki!
 # [欢迎来到墨客的世界！](https://github.com/MOACChain/moac-core/wiki/MOAC)

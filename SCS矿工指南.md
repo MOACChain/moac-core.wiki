@@ -1,6 +1,7 @@
 ### A1、下载SCS代码（或准备一个SCS盒子）
 
 ### A2、配置SCS配置文件userconfig.json，需要配置的内容如下
+
 1. VnodeServiceCfg：这个SCS需要连接的vnode的ip和port。如架构图，每个SCS需要连接一个MOAC-VNODE来进行通讯，所以如果你没有自己部署一个节点，需要从官方渠道来设置连接一个可用的MOAC-VNODE
 2. DataDir：SCS数据目录，以子链地址为文件夹存放子链数据。默认：./scsdata
 3. LogPath：SCS日志目录，以天为单位存放日志。默认：./logs
