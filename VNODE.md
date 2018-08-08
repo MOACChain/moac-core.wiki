@@ -5,7 +5,7 @@ MOAC VNODE
 3. [Command line commands](Commands)
 4. [Console commands](Console)
 5. [JavaScript API](Chain3)
-6. [RPC commands](RPC)
+6. [RPC commands](JSON-RPC)
 7. Useful websites
 
     7.1 [MOAC](http://moac.io/)

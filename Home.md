@@ -1,4 +1,4 @@
-![moaclogo](https://raw.githubusercontent.com/wiki/moacchain/moac-core/image/logo.jpg)
+![moaclogo](/image/moac_logo.png)
 
 # Welcome to the MOAC Wiki!
 # [欢迎来到墨客的世界！](https://github.com/MOACChain/moac-core/wiki/MOAC)
@@ -19,7 +19,7 @@ Mother Of All Chains (MOAC) is to design a scalable and resilient Blockchain tha
 
 [RoadMap](https://github.com/MOACChain/moac-core/wiki/versions)
 
-### ÐApp Development
+### ÐApp Examples
 
 Global DAPP
 
@@ -30,4 +30,5 @@ Global DAPP
 
 MicroChain DAPP
 
+[FileStorm](https://github.com/MOACChain/moac-core/wiki/FileStorm)
 
