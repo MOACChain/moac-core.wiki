@@ -1,4 +1,4 @@
-Please follow these steps to start your MicroChain mining:
+Please follow these steps to start your SCS mining with MicroChain:
 
 ### A1、Download SCS program ( Or power up a SCS hardware miner)
 
@@ -12,12 +12,15 @@ Please follow these steps to start your MicroChain mining:
 The conten of the userconfig.json is as the following:
 
 1. VnodeServiceCfg：The VNODE IP and port SCS connects to. Each SCS needs to connect a VNODE to communicate with the MotherChain. You can setup a local VNODE or use a truste VNODE from other sources;
-2. DataDir：SCS data directory that holding the MicroChain data. Default is "./scsdata";
-3. LogPath：SCS log directory, default is "./logs";
-4. Beneficiary：Account holds the MicroChain mining rewards. Please don't use the SCS account for this. We suggest you create this account separatly and don't put the keystore file on SCS.
-5. VnodeChainId：network id with the MotherChain. Testnet = 101 and mainnet = 99. If you have a custome network, you need to make sure the vnode connect with has the same network id.
-6. Capability: desposit limit for a MicroChain. Since each MicroChain requires some desposit to join, you can set this number and only join the MicroChain with deposit requirement less than this limit.
-7. ReconnectInterval: If the connection is lost with vnode, SCS will try to connect with the vnode again. This is the number of seconds between each connection with vnode.
+2. DataDir：data directory that holding the MicroChain data for the SCS. Default is "./scsdata";
+3. LogPath：log directory, default is "./logs";
+4. Beneficiary：Account holds the MicroChain mining rewards. Please don't use the SCS account for this. We suggest you create this account separatly and don't put the keystore file on SCS;
+5. VnodeChainId：network id with the MotherChain. Testnet = 101 and mainnet = 99. If you have a custome network, you need to make sure the vnode connect with has the same network id;
+6. Capability: desposit limit for a MicroChain. Since each MicroChain requires some desposit to join, you can set this number and only join the MicroChain with deposit requirement less than this limit;
+7. ReconnectInterval: If the connection is lost with vnode, SCS will try to connect with the vnode again. This is the number of seconds between each connection with vnode;
+8. LogLevel: The output logging details: 0=silent, 1=error, 2=warn, 3=info, 4=debug, 5=detail (default: 3);
+9. BondLimit: Maximum deposit that MicroChain required to pay. 
+10. ReWardMin: Minimum Reward per block for the MicroChain. SCS can use this to join MicroChain with higher rewards.
 
 
 ### A3、Start SCS
@@ -30,12 +33,14 @@ Command options (SCS -h)
 After the first start，SCS generates a keystore with a password (default or provided by user). The address of this keystore is the scsid. This address won't receive rewards. If user want to use a different scsid, should remove the keysore file and restart the SCS. 
             
 SCS also has a rpc port. Currently the RPC only has monitoring services for DAPP developers. 
+Be sure to record the scsid in /scsserver/scskeystore. This scsid will be used to register the SCS. 
 
 ### A4、Register the SCS into a SCS pool
 
-To participate in the MicroChain, SCS need to register itself into a SCS pool. When it registers, the SCS need to pay deposit as required by the SCS pool (defined in subchainprotocolbase.sol). After it is registered, it need to wait for some blocks (default is 50 blocks) to be chosen by MicroChains.
+To participate in a MicroChain mining, SCS need to register itself into a SCS pool. When it registers, the SCS need to pay deposit as required by the SCS pool (defined in subchainprotocolbase.sol). After it is registered, it need to wait for some blocks (default is 50 blocks) to be chosen by MicroChains.
 
-One SCS can register multiple MicroChains.
+First, you need to get some moac
+One SCS can register with multiple MicroChains.
 
 Javascript method to register the SCS: (used under VNODE console)
 
