@@ -1,12 +1,11 @@
 
-## 常用命令：
 	--testnet: connect to MOAC testnet (networkid = 101)；
 	
-	--rpc: 启用HTTP的RPC服务，以便非本机访问该MOAC节点服务；
+	--rpc: enable the HTTP service through RPC，to allow external access to the MOAC node;
 	
-	--rpcaddr value: 默认是"localhost", 只能本机访问； 可通过设置 为"0.0.0.0", 以便非本机访问该MOAC节点服务, 但现在RPC服务是基于HTTP的，是明文传输，需注意安全问题；
+	--rpcaddr value: default is "localhost"; set to "0.0.0.0" to allow all external address to access; 以便非本机访问该MOAC节点服务, 但现在RPC服务是基于HTTP的，是明文传输，需注意安全问题；
 	
-	--rpcport value: 默认是"8545",  一般来说不用改，用默认端口即可；
+	--rpcport value: default is "8545",  or any other port number enable external access; If you run MOAC on a cloud server, be sure to turn on the access for the ；
 	
 	--rpcapi value: 指定RPC要开放的API服务，默认为"chain3,mc,net"，常用的一般还会配置比如personal,admin,debug,miner,txpool,db,shh等，但是因为RPC服务是明文传输，所以，如果使用personal的时候，要注意安全问题；
 	
@@ -14,13 +13,13 @@
 	
 	--jspath loadScript: 默认值为".", loadScript装载javascript文件的主目录；
 
-### 示例如下：
+### Examples：
 
-启动MOAC节点并连接到mainnet(networkid = 99)
+For mainnet, start a MOAC node: (networkid = 99)
 
 	./moac      
 
-通过本地ipc接口连接到MOAC mainnet节点，并启动命令行
+Connect with MOAC mainnet through local IPC, and start the console:
 
 	./moac attach
 
