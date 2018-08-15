@@ -37,9 +37,8 @@ wget https://dist.ipfs.io/go-ipfs/v0.4.17/go-ipfs_v0.4.17_linux-amd64.tar.gz
 tar xvfz go-ipfs_v0.4.17_linux-amd64.tar.gz
 sudo mv go-ipfs/ipfs /usr/local/bin/ipfs
 ```
-ipfs monkey
 
-scsserver 可以从这个链接下载最新版本。我们以ubuntu版本为例。
+scsserver 可以从这个[链接](https://github.com/MOACChain/moac-core/releases/tag/v0.9)下载最新版本。我们以ubuntu版本为例。
 
 也可以从这里下载Docker版本。关于Docker的安装和使用，可以看着里：[Get Started with Docker](https://docs.docker.com/get-started/).
 
