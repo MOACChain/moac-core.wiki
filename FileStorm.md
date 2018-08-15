@@ -61,50 +61,59 @@ function verify(string fileHash)
 调用这个函数可以验证节点上文件是否存在。
 
 ```
+
 pragma solidity ^0.4.18;
 
-contract Precompiled10 {
-  function ipfsFile (string, uint, uint) public;
+// ----------------------------------------------------------------------------
+// Moac FileStorm MicroChain Contract Standard Interface
+// https://github.com/MOACChain/moac-core/wiki/FileStorm
+// ----------------------------------------------------------------------------
+contract FileStormInterface {
+    function list() public returns (uint count);
+    function read() public;
+    function write() public;
+    function remove() public;
 }
 
-contract IpfsSubChain {
-    struct File {
-        string fileHash;
-        bool publicFile;
-    }
+// ----------------------------------------------------------------------------
+// Precompiled contract executed by Moac MicroChain SCS Virtual Machine
+// ----------------------------------------------------------------------------
+contract Precompiled10 {
+  function ipfsFile (string, uint) public;
+}
+
+// ----------------------------------------------------------------------------
+// FileStorm MicroChain contract providing list/read/write/remove ipfs files
+// ----------------------------------------------------------------------------
+contract FileStormMicroChain {
     
     enum AccessType { read, write, remove, verify }
-    enum AccessMode { isPublic, isPrivate }
     
     string[] public fileHashes;
-    File[] public files;
 
     Precompiled10 constant PREC10 = Precompiled10(0xA); 
     
     //constructor
-    function IpfsSubChain() public {
+    function FileStormMicroChain() public {
     }
 
     function list() public returns (uint count) {
         return fileHashes.length;
     }
 
-    function write(string fileHash, bool publicFile) public {
+    function write(string fileHash) public {
         for (uint i=fileHashes.length; i>0; i--){
             if (compareStringsbyBytes(fileHash, fileHashes[i-1])){
                 return;
             }
         }
         fileHashes.push(fileHash);
-        files.push(File(fileHash, publicFile));
-        AccessMode accessMode = AccessMode.isPrivate;
-        if (publicFile)
-            accessMode = AccessMode.isPublic;
-        PREC10.ipfsFile(fileHash, uint(AccessType.write), uint(accessMode));
+
+        PREC10.ipfsFile(fileHash, uint(AccessType.write));
     }
     
     function read(string fileHash) public {
-        PREC10.ipfsFile(fileHash, uint(AccessType.read), uint(AccessMode.isPrivate));
+        PREC10.ipfsFile(fileHash, uint(AccessType.read));
     }
     
     function remove(string fileHash) public {
@@ -118,11 +127,7 @@ contract IpfsSubChain {
             }
         }
 
-        PREC10.ipfsFile(fileHash, uint(AccessType.remove), uint(AccessMode.isPrivate));
-    }
-    
-    function verify(string fileHash) public {
-        PREC10.ipfsFile(fileHash, uint(AccessType.verify), uint(AccessMode.isPrivate));
+        PREC10.ipfsFile(fileHash, uint(AccessType.remove));
     }
     
     function compareStringsbyBytes(string s1, string s2) public pure returns(bool)

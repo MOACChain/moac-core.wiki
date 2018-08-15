@@ -103,6 +103,8 @@ pkill scsserver
 echo "FileStorm SCS Stopped."
 ```
 
+*为了让子链节点正常使用，我们还需要给每个子链节点地址打0.5个Moac。*
+
 #### 监测
 
 可以用下面的指令检测程序运行进程
@@ -120,7 +122,11 @@ https://github.com/MOACChain/moac-core/releases
 1. 发合约 DeploySubChainBase.sol
 1. 从 [Node info - Testnet](https://nodes101.moac.io/) 上找SubChainProtocolBase pool地址和 Vnodeproxy pool地址
 1. 发子链合约 FileStormMicroChain.sol
+1. 注册检测子链
+1. 子链浏览器检测
 
 ### 存储使用者
 
 1. 调用子链合约 FileStormMicroChain.sol存储文件。
+
+（to be continued.)
