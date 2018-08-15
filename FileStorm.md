@@ -41,6 +41,10 @@ IPFS Daemon由IPFS源代码生成，没有改动。所以FileStorm子链是一�
 
 为了确保墨客子链节点的安全性，子链节点是不暴露IP的，所有的信息传递都是通过VNODE。但是，IPFS能够根据文件哈希值定位具体节点的ip地址。所以，我们会把文件的哈希加密。但是，如果是公开文件，子链上会确保有一个节点把文件用原始哈希来存储。
 
+### FileStorm 用户指南
+
+FileStorm的使用可以看这里。(FileStormUserGuide.md)
+
 ### IPFS合约
 
 IPFS合约必须提供四个基本函数：
