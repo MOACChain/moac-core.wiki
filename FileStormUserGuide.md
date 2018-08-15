@@ -112,5 +112,16 @@ echo "FileStorm SCS Stopped."
 
 ### 应用部署方
 
+1. 本地必须开一个vnode连接到Moac testnet上。在
+https://github.com/MOACChain/moac-core/releases
+下载Nuwa1.0.2
+1. 用下面的指令开启vnode `
+./moac --testnet --rpc --rpccorsdomain "http://wallet.moac.io" console`
+1. 打开 http://wallet.moac.io 
+1. 发合约 DeploySubChainBase.sol
+1. 从 [Node info - Testnet](https://nodes101.moac.io/) 上找SubChainProtocolBase pool地址和 Vnodeproxy pool地址
+1. 发子链合约 FileStormMicroChain.sol
 
 ### 存储使用者
+
+1. 调用子链合约 FileStormMicroChain.sol存储文件。
