@@ -113,6 +113,7 @@ balance.plus(21).toString(10); // toString(10) converts it to a number string, b
      * [getTransactionReceipt(hash)](#chain3mcgettransactionreceipt)
      * [getTransactionCount(address)](#chain3mcgettransactioncount)
      * [sendTransaction(object)](#chain3mcsendtransaction)
+     * [sendRawTransaction(object)](#chain3mcsendrawtransaction)
      * [call(object)](#chain3mccall)
      * [estimateGas(object)](#chain3mcestimategas)
      * [filter(array (, options) )](#chain3mcfilter)
@@ -1343,6 +1344,49 @@ var code = "603d80600c6000396000f3007c010000000000000000000000000000000000000000
 chain3.mc.sendTransaction({data: code}, function(err, address) {
   if (!err)
     console.log(address); // "0x7f9fade1c0d57a7af66ab4ead7c2eb7b11a91385"
+});
+```
+***
+
+<h4 id="chain3mcsendrawtransaction">chain3.mc.sendRawTransaction </h4>
+
+    chain3.mc.sendRawTransaction(signedTransactionData [, callback])
+
+Sends an already signed transaction. A transaction can be signed using signTransaction function in lib/utils/account.js.
+
+##### Parameters
+
+1. `String` - Signed transaction data in HEX format
+2. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
+
+##### Returns
+
+`String` - The 32 Bytes transaction hash as HEX string.
+
+If the transaction was a contract creation use [web3.eth.getTransactionReceipt()](#web3ethgettransactionreceipt) to get the contract address, after the transaction was mined.
+
+##### Example
+
+```js
+var privateKey = "e331b6d69882b4cb4ea581d88e0b604039a3de5967688d3dcffdd2270c0fd109"
+
+var rawTx = {
+  nonce: '0x00',
+  gasPrice: '0x09184e72a000', 
+  gasLimit: '0x2710',
+  to: '0x0000000000000000000000000000000000000000', 
+  value: '0x00', 
+  data: '0x7f7465737432000000000000000000000000000000000000000000000000000000600057'
+}
+
+var tx = chain3.signTransaction(rawTx, privateKey);
+
+//console.log("Sending raw tx:", tx);
+//f889808609184e72a00082271094000000000000000000000000000000000000000080a47f74657374320000000000000000000000000000000000000000000000000000006000571ca08a8bbf888cfa37bbf0bb965423625641fc956967b81d12e23709cead01446075a01ce999b56a8a88504be365442ea61239198e23d1fce7d00fcfc5cd3b44b7215f
+
+chain3.mc.sendRawTransaction(tx, function(err, hash) {
+  if (!err)
+    console.log(hash); // "0x7f9fade1c0d57a7af66ab4ead79fade1c0d57a7af66ab4ead7c2c2eb7b11a91385"
 });
 ```
 
