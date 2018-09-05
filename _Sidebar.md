@@ -10,6 +10,8 @@
 **DAPP Development***
 
 - [Move to MOAC](https://github.com/MOACChain/moac-core/wiki/MoveToMOAC)
+- [Chain3 JavaScript lib](https://github.com/MOACChain/chain3)
+- [Chain3 Python lib](https://github.com/MOACChain/moac-core/wiki/Chain3PythonLibrary)
 - [Get Testnet MOAC](https://github.com/MOACChain/moac-core/issues/1)
 
 **DAPP Examples**
@@ -19,11 +21,19 @@
 - [FileStorm](https://github.com/MOACChain/moac-core/wiki/FileStorm)
 
 
-**Related Websites**
+**Information Websites**
 
 - [Official site](http://www.moac.io)
 - [Mainnet explorer](http://explorer.moac.io/home)
 - [Testnet explorer](http://testnet.moac.io:3000/home)
+
+**Connect to MOAC network**
+
+- [MOAC wallet](https://wallet.moac.io)
 - [MOAC wallet online](https://moacwalletonline.com)
+- [Token Pocket](https://www.mytokenpocket.vip/)
+- [MOACMask Beta](https://github.com/MOACChain/MOACMask/releases)
+
+
 
 

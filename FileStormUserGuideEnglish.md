@@ -15,7 +15,7 @@ Our user guide has three parts for the three type of users.
 
 ### Storage Providers
 
-运行FileStorm子链需要安装下面四个模块
+To run FileStorm MicroChain, user need to install three packages:
 
 * SCSServer - 墨客子链节点程序。
 * redis - 本地数据库，用于存储文件公共哈希和私密哈希的对应。

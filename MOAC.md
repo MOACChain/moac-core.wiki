@@ -6,7 +6,7 @@ MOAC旨在提供一种可扩展且有弹性的区块链，支持基于分层结�
 ## 墨客系统 （General Information）
 [系统概述](https://github.com/MOACChain/moac-core/wiki/系统概述)
 
-[墨客节点（VNODE）](https://github.com/MOACChain/moac-core/wiki/墨客节点)
+[母链节点（VNODE）](https://github.com/MOACChain/moac-core/wiki/母链节点)
 
 [子链节点（SCS）](https://github.com/MOACChain/moac-core/wiki/子链)
 
@@ -14,7 +14,7 @@ MOAC旨在提供一种可扩展且有弹性的区块链，支持基于分层结�
 
 [墨客版本介绍](https://github.com/MOACChain/moac-core/wiki/Versions)
 
-## 分布式应用案例
+## 分布式应用（DAPP）案例
 
 ### 母链应用
 
