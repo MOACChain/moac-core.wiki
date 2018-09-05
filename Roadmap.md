@@ -41,7 +41,7 @@ Major Progress：
 Available feature：
 * MicroChain mining through SCSs and MicroChain contracts;
 * MicroChain supports POS consensus;
-* IPFS MicroChain support.
+* IPFS MicroChain FileStorm.
 
 **3.伏羲（Fuxi）**
 

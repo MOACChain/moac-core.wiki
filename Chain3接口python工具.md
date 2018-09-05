@@ -1,4 +1,4 @@
-#### 环境安装
+## 环境安装
 
 python版本的chain3支持python3.5.3及以上的版本。
 
@@ -35,74 +35,78 @@ $ source ~/.venv-py3/bin/activate
 ```
 
 
-##### API使用准备
+## API使用准备
 ```python
 from chain3 import Chain3
 chain3 = Chain3(Chain3.HTTPProvider("http://127.0.0.1:8545", request_kwargs={'timeout': 30}))
 ```
 
-##### API介绍
-###### 1. chain3.version.network：查看当前MOAC网络ID
+## API介绍
+### 1. chain3.version.network：查看当前MOAC网络ID
 ```python
 print('network id:'+ str(chain3.version.network))
 ```
 
-###### 2. chain3.HTTPProvider: 设置API访问MOAC节点方式
+### 2. chain3.HTTPProvider: 设置API访问MOAC节点方式
 ```python
 Chain3(Chain3.HTTPProvider("http://127.0.0.1:8545", request_kwargs={'timeout': 30}))
 ```
 
-###### 3. chain3.sha3(string,options)
-参数：string：传入的需要使用Keccak-256 SHA3算法进行哈希运算的字符串
-     options：可选项，如果要解析的是hex格式的十六进制字符串，需要设置为hex
+### 3. chain3.sha3(string,options)
+
+参数：
+
+* string：传入的需要使用Keccak-256 SHA3算法进行哈希运算的字符串
+* options：可选项，如果要解析的是hex格式的十六进制字符串，需要设置为hex
+
 ```python
 hash = chain3.sha3("the string to be hashed");
 print(hash);
 hashOfHash = chain3.sha3(hash,{encoding:'hex'});
 print(hashOfHash);
 ```
-###### 4. chain3.net.peerCount: 返回连接节点已连上的其他moac节点的数量
+### 4. chain3.net.peerCount: 返回连接节点已连上的其他moac节点的数量
 ```python
 peerCount = chain3.net.peerCount;
 print(peerCount);
 ```
-###### 5. chain3.net.listening: 返回连接节点的listen状态
+### 5. chain3.net.listening: 返回连接节点的listen状态
 ```python
 listenState = chain3.net.listening;
 print(listenState);
 ```
 
-###### 6. chain3.mc.coinbase: 节点配置的，如果挖矿成功奖励发送到该地址
+### 6. chain3.mc.coinbase: 节点配置的，如果挖矿成功奖励发送到该地址
 ```python
 nodeCoinbase = chain3.mc.coinbase;
 print(nodeCoinbase);
 ```
 
-###### 7. chain3.mc.mining: 节点的挖矿状态
+### 7. chain3.mc.mining: 节点的挖矿状态
 ```python
 miningState = chain3.mc.mining;
 print(miningState);  //true or false
 ```
 
-###### 8. chain3.mc.accounts: 节点持有的账户列表
+### 8. chain3.mc.accounts: 节点持有的账户列表
 ```python
 nodeAccounts = chain3.mc.accounts;
 print(nodeAccounts);
 ```
 
-###### 9. chain3.mc.blockNumber: 当前区块号
+### 9. chain3.mc.blockNumber: 当前区块号
 ```python
 nowBlockNumber = chain3.mc.blockNumber;
 print(nowBlockNumber);
 ```
 
-###### 10. chain3.mc.getBlockTransactionCount: 指定区块的交易数量
+### 10. chain3.mc.getBlockTransactionCount: 指定区块的交易数量
 ```python
 transactionCount = chain3.mc.getBlockTransactionCount(96160);
 print(transactionCount);
 ```
 
-###### 11. chain3.mc.getBalance: 给定地址的余额
+### 11. chain3.mc.getBalance: 给定地址的余额
 ```python
 balance = chain3.mc.getBalance("0x36eaa71d7383be53cb600743aad08a55222a4915", block_identifier=chain3.mc.defaultBlock);
 print("getBalance1" + balance); //instanceof BigNumber
@@ -111,7 +115,7 @@ print("getBalance2" + balance.toString(10));
 //         getBalance2:3045272267220000000000
 ```
 
-###### 12. chain3.mc.defaultBlock: 默认块设置
+### 12. chain3.mc.defaultBlock: 默认块设置
 ```python
 defultBlock = chain3.mc.defaultBlock;
 print("defaultBlock" + defultBlock);
@@ -120,13 +124,13 @@ chain3.mc.defaultBlock = 123;  //传入一个值来覆盖默认配置
 print("defaultBlock" + defultBlock);
 ```
 
-###### 13. chain3.mc.gasPrice: 当前gas价格
+### 13. chain3.mc.gasPrice: 当前gas价格
 ```python
 gasPrice = chain3.mc.gasPrice;//该值由最近几个块的gas价格的中值决定
 print(gasPrice.toString(10));
 ```
 
-###### 14. chain3.mc.estimateGas: 执行一个消息调用或交易，返回使用的gas量
+### 14. chain3.mc.estimateGas: 执行一个消息调用或交易，返回使用的gas量
 ```python
 result = chain3.mc.estimateGas({
  to :"0xf7ebc6b854a202efe08e91422a44ba2161ed50dc",
@@ -139,19 +143,19 @@ print('estimateGas  :'+ result);
 //        estimateGas :1273
 ```
 
-###### 15. chain3.mc.getCode: 获取指定地址的代码（地址合约编译后的字节代码）
+### 15. chain3.mc.getCode: 获取指定地址的代码（地址合约编译后的字节代码）
 ```python
 code  = chain3.mc.getCode("0x0000000000000000000000000000000000000065");//contract address
 ```
 
-###### 16. chain3.mc.syncing: 如果正在同步，返回同步对象；否则返回false
+### 16. chain3.mc.syncing: 如果正在同步，返回同步对象；否则返回false
 ```python
 sync = chain3.mc.syncing;
 print('syncing  :'+ sync );
 //如果正在同步，返回同步开始区块号、节点当前正在同步的区块号、预估要同步到的区块号
 ```
 
-###### 17. chain3.mc.getTransaction: 返回指定交易哈希值的交易
+### 17. chain3.mc.getTransaction: 返回指定交易哈希值的交易
 ```python
 blockHash = "0x6aa4a0db1fc155009bd9ba3a64c1aef109e1418dc05ee241d3e9e3e58d7f3eeb";
 transaction = chain3.mc.getTransaction(blockHash);
@@ -176,7 +180,7 @@ get transaction: AttributeDict({
 */
 ```
 
-###### 18. chain3.mc.getBlock: 返回区块号或区块哈希值所对应的区块
+### 18. chain3.mc.getBlock: 返回区块号或区块哈希值所对应的区块
 ```python
 getTheBlock = chain3.mc.getBlock(815006);
 print('get the block: '+ str(getTheBlock));
@@ -213,24 +217,24 @@ get the block: {
 */
 ```
 
-###### 19. chain3.personal.unlockAccount: 解锁本地帐户以便使用
+### 19. chain3.personal.unlockAccount: 解锁本地帐户以便使用
 ```python
 chain3.personal.unlockAccount(mc.accounts[0], 'password')
 ```
 
-###### 20. chain3.miner.start: 开始本地挖矿
+### 20. chain3.miner.start: 开始本地挖矿
 ```python
 chain3.miner.start(2) # number of threads
 ```
 
-###### 21. chain3.miner.stop: 停止本地挖矿
+### 21. chain3.miner.stop: 停止本地挖矿
 ```python
 chain3.miner.stop()
 ```
 
 
 
-###### 22. chain3.mc.getTransactionReceipt: 查看交易结果
+### 22. chain3.mc.getTransactionReceipt: 查看交易结果
 ```python
 txr = chain3.mc.getTransactionReceipt('0x77483002572dd29b58640c4ccf5ef30278679037ff17b51cf613f3df562e5e0a')
 print(txr)
@@ -258,13 +262,13 @@ AttributeDict({
 */
 ```
 
-###### 23. chain3.mc.getTransactionCount: 查看交易数量
+### 23. chain3.mc.getTransactionCount: 查看交易数量
 ```python
 chain3.mc.getTransactionCount('0x87E369172Af1e817ebD8d63bcD9f685A513a6736', block_identifier=chain3.mc.defaultBlock)
 
 ```
 
-###### 24. chain3.mc.sendTransaction: 在线发送交易
+### 24. chain3.mc.sendTransaction(transaction, passphrase): 在线发送交易
 
 * from: bytes or text, hex address or ENS name - (optional, default: chain3.mc.defaultAccount) The address the transaction is send from.
 * to: bytes or text, hex address or ENS name - (optional when creating new contract) The address the transaction is directed to.
@@ -294,7 +298,7 @@ chain3.mc.sendTransaction({
  
 ```
 
-###### 25. chain3.mc.sendRawTransaction: 离线发送交易
+### 25. chain3.mc.sendRawTransaction: 离线发送交易
 
 ```
 private_key = '0x94645c7a048771045f90e0b88adf3ddf5afbb5029c2b1b5586d5afa9ba87c8f5'

@@ -1,4 +1,4 @@
-#### Installation
+## Installation
 
 Chain3 python package supports python3.5.3 and up.
 
@@ -6,7 +6,7 @@ Chain3 python can be installed (preferably in a virtualenv) using pip as follows
 
 
 ```
-$ pip install web3
+$ pip install chain3
 ```
 
 If you run into problems during installation, you might have a broken environment, such as you are on an unsupported version of Python or another package might be installed that has a name or version conflict Often, the best way to guarantee a correct environment is with virtualenv, like:
@@ -34,15 +34,15 @@ $ source ~/.venv-py3/bin/activate
 ```
 
 
-##### Using Chain3
+## Using Chain3
 
 ```python
 from chain3 import Chain3
 chain3 = Chain3(Chain3.HTTPProvider("http://127.0.0.1:8545", request_kwargs={'timeout': 30}))
 ```
 
-##### Chain3 API
-###### 1. chain3.version.network：
+## Chain3 API
+### 1. chain3.version.network：
 
 Returns the current network id. For MOAC, mainnet network id = 99, testnet network id = 101.
 
@@ -50,15 +50,15 @@ Returns the current network id. For MOAC, mainnet network id = 99, testnet netwo
 print('network id:'+ str(chain3.version.network))
 ```
 
-###### 2. chain3.HTTPProvider:
+### 2. chain3.HTTPProvider:
 
-Convenience API to access web3.providers.rpc.HTTPProvider
+Convenience API to access chain3.providers.rpc.HTTPProvider
 
 ```python
 Chain3(Chain3.HTTPProvider("http://127.0.0.1:8545", request_kwargs={'timeout': 30}))
 ```
 
-###### 3. chain3.sha3(string,options)
+### 3. chain3.sha3(string,options)
 
 string：The string to hash using the SHA3 algorithm.
 options：optional，need set to hex for HEX string.
@@ -69,7 +69,7 @@ print(hash);
 hashOfHash = chain3.sha3(hash,{encoding:'hex'});
 print(hashOfHash);
 ```
-###### 4. chain3.net.peerCount:
+### 4. chain3.net.peerCount:
 
 This property is read only and returns the number of connected peers.
 
@@ -77,7 +77,7 @@ This property is read only and returns the number of connected peers.
 peerCount = chain3.net.peerCount;
 print(peerCount);
 ```
-###### 5. chain3.net.listening:
+### 5. chain3.net.listening:
 
 This property is read only and says whether the node is actively listening for network connections or not.
 
@@ -86,7 +86,7 @@ listenState = chain3.net.listening;
 print(listenState);
 ```
 
-###### 6. chain3.mc.coinbase: 
+### 6. chain3.mc.coinbase: 
 
 Returns the current Coinbase address.
 
@@ -95,7 +95,7 @@ nodeCoinbase = chain3.mc.coinbase;
 print(nodeCoinbase);
 ```
 
-###### 7. chain3.mc.mining:
+### 7. chain3.mc.mining:
 
 Returns boolean as to whether the node is currently mining.
 
@@ -104,7 +104,7 @@ miningState = chain3.mc.mining;
 print(miningState);  //true or false
 ```
 
-###### 8. chain3.mc.accounts: 
+### 8. chain3.mc.accounts: 
 
 Returns the list of known accounts.
 
@@ -113,7 +113,7 @@ nodeAccounts = chain3.mc.accounts;
 print(nodeAccounts);
 ```
 
-###### 9. chain3.mc.blockNumber: 
+### 9. chain3.mc.blockNumber: 
 
 Returns the number of the most recent block
 
@@ -122,16 +122,18 @@ nowBlockNumber = chain3.mc.blockNumber;
 print(nowBlockNumber);
 ```
 
-###### 10. chain3.mc.getBlockTransactionCount(block_identifier): 
+### 10. chain3.mc.getBlockTransactionCount(block_identifier): 
 
-Returns the number of transactions in the block specified by block_identifier. Delegates to mc_getBlockTransactionCountByNumber if block_identifier is an integer or one of the predefined block parameters 'latest', 'earliest', 'pending', otherwise delegates to mc_getBlockTransactionCountByHash.
+Returns the number of transactions in the block specified by block_identifier. 
+
+Delegates to mc_getBlockTransactionCountByNumber if block_identifier is an integer or one of the predefined block parameters 'latest', 'earliest', 'pending', otherwise delegates to mc_getBlockTransactionCountByHash.
 
 ```python
 transactionCount = chain3.mc.getBlockTransactionCount(96160);
 print(transactionCount);
 ```
 
-###### 11. chain3.mc.getBalance(account, block_identifier=mc.defaultBlock): 
+### 11. chain3.mc.getBalance(account, block_identifier=mc.defaultBlock): 
 
 Returns the balance of the given account at the block specified by block_identifier.
 
@@ -145,7 +147,7 @@ print("getBalance2" + balance.toString(10));
 //         getBalance2:3045272267220000000000
 ```
 
-###### 12. chain3.mc.defaultBlock: 
+### 12. chain3.mc.defaultBlock: 
 
 The default block number that will be used for any RPC methods that accept a block identifier. Defaults to 'latest'.
 
@@ -157,7 +159,7 @@ chain3.mc.defaultBlock = 123;
 print("defaultBlock" + defultBlock);
 ```
 
-###### 13. chain3.mc.gasPrice: 
+### 13. chain3.mc.gasPrice: 
 
 Returns the current gas price in Sha = 1e-18 mc. GasPrice is calculated from most recent blocks.
 
@@ -166,7 +168,7 @@ gasPrice = chain3.mc.gasPrice;
 print(gasPrice.toString(10));
 ```
 
-###### 14. chain3.mc.estimateGas(transaction_params=None):
+### 14. chain3.mc.estimateGas(transaction_params=None):
 
 Uses the selected gas price strategy to calculate a gas price. This method returns the gas price denominated in sha. The transaction_params argument is optional however some gas price strategies may require it to be able to produce a gas price.
 
@@ -183,7 +185,7 @@ print('estimateGas  :'+ result);
 //        estimateGas :1273
 ```
 
-###### 15. chain3.mc.getCode(account, block_identifier=mc.defaultBlock): 
+### 15. chain3.mc.getCode(account, block_identifier=mc.defaultBlock): 
 
 Returns the bytecode for the given account at the block specified by block_identifier.
 account may be a hex address or an ENS name
@@ -192,7 +194,7 @@ account may be a hex address or an ENS name
 code  = chain3.mc.getCode("0x0000000000000000000000000000000000000065");//contract address
 ```
 
-###### 16. chain3.mc.syncing: 
+### 16. chain3.mc.syncing: 
 
 Returns either False if the node is not syncing or a dictionary showing sync status.
 
@@ -209,7 +211,7 @@ AttributeDict({
 })
 ```
 
-###### 17. chain3.mc.getTransaction(transaction_hash): 
+### 17. chain3.mc.getTransaction(transaction_hash): 
 
 
 ```python
@@ -236,7 +238,7 @@ get transaction: AttributeDict({
 */
 ```
 
-###### 18. chain3.mc.getBlock(block_identifier=mc.defaultBlock, full_transactions=False): 
+### 18. chain3.mc.getBlock(block_identifier=mc.defaultBlock, full_transactions=False): 
 
 Returns the block specified by block_identifier. Delegates to mc_getBlockByNumber if block_identifier is an integer or one of the predefined block parameters 'latest', 'earliest', 'pending', otherwise delegates to mc_getBlockByHash.
 
@@ -278,7 +280,7 @@ get the block({
 */
 ```
 
-###### 19. chain3.personal.unlockAccount(account, passphrase, duration=None): 
+### 19. chain3.personal.unlockAccount(account, passphrase, duration=None): 
 
 Unlocks the given account for duration seconds. If duration is None then the account will remain unlocked indefinitely. Returns boolean as to whether the account was successfully unlocked.
 
@@ -286,7 +288,7 @@ Unlocks the given account for duration seconds. If duration is None then the acc
 chain3.personal.unlockAccount(mc.accounts[0], 'password')
 ```
 
-###### 20. chain3.miner.start(num_threads): 
+### 20. chain3.miner.start(num_threads): 
 
 Start the CPU mining process using the given number of threads.
 
@@ -294,7 +296,7 @@ Start the CPU mining process using the given number of threads.
 chain3.miner.start(2) # number of threads
 ```
 
-###### 21. chain3.miner.stop: 
+### 21. chain3.miner.stop: 
 
 Stop the CPU mining operation
 
@@ -302,7 +304,7 @@ Stop the CPU mining operation
 chain3.miner.stop()
 ```
 
-###### 22. chain3.miner.setGasPrice(gas_price): 
+### 22. chain3.miner.setGasPrice(gas_price): 
 
 Sets the minimum accepted gas price that this node will accept when mining transactions. Any transactions with a gas price below this value will be ignored.
 
@@ -310,7 +312,7 @@ Sets the minimum accepted gas price that this node will accept when mining trans
 chain3.miner.setGasPrice(19999999999)
 ```
 
-###### 23. chain3.mc.getTransactionReceipt((transaction_hash, timeout=120): 
+### 23. chain3.mc.getTransactionReceipt((transaction_hash, timeout=120): 
 
 Returns the transaction receipt specified by transaction_hash. If the transaction has not yet been mined returns None
 
@@ -341,7 +343,7 @@ AttributeDict({
 */
 ```
 
-###### 24. chain3.mc.getTransactionCount((block_identifier): 
+### 24. chain3.mc.getTransactionCount((block_identifier): 
 
 Returns the number of transactions that have been sent from account as of the block specified by block_identifier.
 
@@ -350,7 +352,7 @@ chain3.mc.getTransactionCount('0x87E369172Af1e817ebD8d63bcD9f685A513a6736', bloc
 
 ```
 
-###### 25. chain3.mc.sendTransaction(transaction, passphrase): 
+### 25. chain3.mc.sendTransaction(transaction, passphrase): 
 
 Signs and sends the given transaction
 
@@ -384,7 +386,7 @@ chain3.mc.sendTransaction({
  
 ```
 
-###### 26. chain3.mc.sendRawTransaction(raw_transaction): 
+### 26. chain3.mc.sendRawTransaction(raw_transaction): 
 
 Sends a signed and serialized transaction. Returns the transaction hash.
 
