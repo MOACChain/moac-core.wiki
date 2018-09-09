@@ -6,8 +6,11 @@ MOAC VNODE
 4. [Console commands](Console)
 5. [RPC commands](JSON-RPC)
 6. [JavaScript API](Chain3)
+
    6.1 [JAVASCRIPT lib](https://github.com/MOACChain/chain3)
+
    6.2 [Python lib](Chain3PythonLibrary)
+
 7. Useful websites
 
     7.1 [MOAC](http://moac.io/)
