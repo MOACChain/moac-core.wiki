@@ -4,8 +4,8 @@ MOAC VNODE
 2. [Setup](Setup)
 3. [Command line commands](Commands)
 4. [Console commands](Console)
-5. [RPC commands](JSON-RPC)
-6. [JavaScript API](Chain3)
+5. [JSON-RPC](JSON-RPC)
+6. [JSON-RPC API/LIBs](Chain3)
 
    6.1 [JAVASCRIPT lib](https://github.com/MOACChain/chain3)
 

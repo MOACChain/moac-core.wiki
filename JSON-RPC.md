@@ -4,6 +4,18 @@
 
 [JSON-RPC](http://www.jsonrpc.org/specification) is a stateless, light-weight remote procedure call (RPC) protocol. Primarily this specification defines several data structures and the rules around their processing. It is transport agnostic in that the concepts can be used within the same process, over sockets, over HTTP, or in many various message passing environments. It uses JSON ([RFC 4627](http://www.ietf.org/rfc/rfc4627.txt)) as data format.
 
+MOAC RPC API has some compatibility with ETHEREUM RPC API, 
+
+| Chain3 | Web3.js |
+|-------|:------------:|
+| chain3 | web3 |
+| mc | eth |
+| net | net |
+| admin | admin |
+| personal | personal |
+
+MOAC has two additional RPC commands (vnode and scs) for VNODE and SCS services. These RPC are supported by Nuwa 1.0.4 version and later.
+
 
 ## JavaScript API
 
@@ -22,9 +34,14 @@ Default JSON-RPC endpoints:
 
 ### Go
 
-You can start the HTTP JSON-RPC with the `--rpc` flag
+You can start the HTTP JSON-RPC with the `--rpc` flag. 
+For VNODE:
 ```bash
 moac --rpc
+```
+For SCS:
+```bash
+scsserver --rpc
 ```
 
 change the default port (8545) and listing address (localhost) with:
@@ -60,7 +77,7 @@ When encoding **UNFORMATTED DATA** (byte arrays, account addresses, hashes, byte
 - WRONG: 0xf0f0f (must be even number of digits)
 - WRONG: 004200 (must be prefixed 0x)
 
-Currently [MOAC](https://github.com/MOACChain/moac-core/releases) provides JSON-RPC communication over http and IPC (unix socket Linux and OSX/named pipes on Windows). 
+Currently [MOAC](https://github.com/MOACChain/moac-core/releases) VNODE server provides JSON-RPC communication over http and IPC (unix socket Linux and OSX/named pipes on Windows). SCS server provides rovides JSON-RPC communication over http only.
 
 ## The default block parameter
 
@@ -72,7 +89,7 @@ The following methods have an extra default block parameter:
 - [mc_getStorageAt](#mc_getstorageat)
 - [mc_call](#mc_call)
 
-When requests are made that act on the state of ethereum, the last default block parameter determines the height of the block.
+When requests are made that act on the state of moac, the last default block parameter determines the height of the block.
 
 The following options are possible for the defaultBlock parameter:
 
@@ -132,6 +149,12 @@ The examples assume a local MOAC node is running and connected to testnet (netwo
 * [mc_getLogs](#mc_getlogs)
 * [mc_getWork](#mc_getwork)
 * [mc_submitWork](#mc_submitwork)
+* [vnode_address](#vnode_address)
+* [vnode_scsService](#vnode_scsService)
+* [vnode_serviceCfg](#vnode_serviceCfg)
+* [vnode_showToPublic](#vnode_showToPublic)
+* [vnode_vnodeIP](#vnode_vnodeIP)
+
 
 
 ## JSON RPC API Reference
@@ -1678,3 +1701,124 @@ curl -X POST --data '{"jsonrpc":"2.0", "method":"mc_submitWork", "params":["0x00
 
 ***
 
+
+#### vnode_address
+
+Returns the VNODE benificial address. This is needed for SCS to use in the communication.
+
+##### Parameters
+none
+
+##### Returns
+
+`address`: `DATA`, 20 Bytes - address from which the VNODE settings in the vnodeconfig.json file.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"vnode_address","params":[],"id":101}' localhost:8545
+
+// Result
+{
+"jsonrpc":"2.0",
+"id":101,
+"result":"0xa8863fc8ce3816411378685223c03daae9770ebb"
+}
+```
+
+
+#### vnode_scsService
+
+Returns if the VNODE enable the service for SCS servers.
+
+##### Parameters
+none
+
+##### Returns
+
+`Bool` - true, enable the SCS service; false, not open.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"vnode_scsService","params":[],"id":101}' 'localhost:8545'
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":101,
+  "result":true
+}
+```
+
+#### vnode_serviceCfg
+
+Returns the VNODE SCS service ports for connecting with.
+
+##### Parameters
+none
+
+##### Returns
+
+`String` - The current service port set in the vnodeconfig.json.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"vnode_serviceCfg","params":[],"id":101}' 'localhost:8545'
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":101,
+  "result":":50062"
+}
+```
+
+#### vnode_showToPublic
+
+Returns if the VNODE enable the public view.
+
+##### Parameters
+none
+
+##### Returns
+
+`Bool` - true, open to the public; false, not open.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"vnode_showToPublic","params":[],"id":101}' 'localhost:8545'
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":101,
+  "result":true
+}
+```
+
+#### vnode_vnodeIP
+
+Returns VNODE IP for users to access. Note for cloud servers, this could be different from the cloud server IP.
+
+##### Parameters
+none
+
+##### Returns
+
+`String` - The current IP that can be used to access. This is set in the vnodeconfig.json.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"vnode_vnodeIP","params":[],"id":101}' 'localhost:8545'
+
+// Result
+{
+  "jsonrpc":"2.0",
+  "id":101,
+  "result":"127.0.0.1"
+}
+```
