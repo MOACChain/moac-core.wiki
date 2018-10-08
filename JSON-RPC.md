@@ -14,8 +14,7 @@ MOAC RPC API has some compatibility with ETHEREUM RPC API,
 | admin | admin |
 | personal | personal |
 
-MOAC has two additional RPC commands (vnode and scs) for VNODE and SCS services. These RPC are supported by Nuwa 1.0.4 version and later.
-
+MOAC has two additional RPC commands (vnode and scs) for VNODE and SCS services. These RPCs are under developing and will be supported by Nuwa 1.0.4 version and later.
 
 ## JavaScript API
 
@@ -39,10 +38,6 @@ For VNODE:
 ```bash
 moac --rpc
 ```
-For SCS:
-```bash
-scsserver --rpc
-```
 
 change the default port (8545) and listing address (localhost) with:
 
@@ -56,7 +51,12 @@ If accessing the RPC from a browser, CORS will need to be enabled with the appro
 moac --rpc --rpccorsdomain "http://localhost:3000"
 ```
 
-The JSON RPC can also be started from the [moac console](https://github.com/ethereum/go-ethereum/wiki/JavaScript-Console) using the `admin.startRPC(addr, port)` command.
+The JSON RPC can also be started from the VNODE [moac console](https://github.com/ethereum/go-ethereum/wiki/JavaScript-Console) using the `admin.startRPC(addr, port)` command.
+
+For SCS:
+```bash
+scsserver --rpc
+```
 
 
 ## HEX value encoding
@@ -106,55 +106,67 @@ The examples assume a local MOAC node is running and connected to testnet (netwo
 
 ## JSON-RPC methods
 
-* [chain3_clientVersion](#chain3_clientversion)
-* [chain3_sha3](#chain3_sha3)
-* [net_version](#net_version)
-* [net_peerCount](#net_peercount)
-* [net_listening](#net_listening)
-* [mc_protocolVersion](#mc_protocolversion)
-* [mc_syncing](#mc_syncing)
-* [mc_coinbase](#mc_coinbase)
-* [mc_mining](#mc_mining)
-* [mc_hashrate](#mc_hashrate)
-* [mc_gasPrice](#mc_gasprice)
-* [mc_accounts](#mc_accounts)
-* [mc_blockNumber](#mc_blocknumber)
-* [mc_getBalance](#mc_getbalance)
-* [mc_getStorageAt](#mc_getstorageat)
-* [mc_getTransactionCount](#mc_gettransactioncount)
-* [mc_getBlockTransactionCountByHash](#mc_getblocktransactioncountbyhash)
-* [mc_getBlockTransactionCountByNumber](#mc_getblocktransactioncountbynumber)
-* [mc_getUncleCountByBlockHash](#mc_getunclecountbyblockhash)
-* [mc_getUncleCountByBlockNumber](#mc_getunclecountbyblocknumber)
-* [mc_getCode](#mc_getcode)
-* [mc_sign](#mc_sign)
-* [mc_sendTransaction](#mc_sendtransaction)
-* [mc_sendRawTransaction](#mc_sendrawtransaction)
-* [mc_call](#mc_call)
-* [mc_estimateGas](#mc_estimategas)
-* [mc_getBlockByHash](#mc_getblockbyhash)
-* [mc_getBlockByNumber](#mc_getblockbynumber)
-* [mc_getTransactionByHash](#mc_gettransactionbyhash)
-* [mc_getTransactionByBlockHashAndIndex](#mc_gettransactionbyblockhashandindex)
-* [mc_getTransactionByBlockNumberAndIndex](#mc_gettransactionbyblocknumberandindex)
-* [mc_getTransactionReceipt](#mc_gettransactionreceipt)
-* [mc_getUncleByBlockHashAndIndex](#mc_getunclebyblockhashandindex)
-* [mc_getUncleByBlockNumberAndIndex](#mc_getunclebyblocknumberandindex)
-* [mc_newFilter](#mc_newfilter)
-* [mc_newBlockFilter](#mc_newblockfilter)
-* [mc_newPendingTransactionFilter](#mc_newpendingtransactionfilter)
-* [mc_uninstallFilter](#mc_uninstallfilter)
-* [mc_getFilterChanges](#mc_getfilterchanges)
-* [mc_getFilterLogs](#mc_getfilterlogs)
-* [mc_getLogs](#mc_getlogs)
-* [mc_getWork](#mc_getwork)
-* [mc_submitWork](#mc_submitwork)
-* [vnode_address](#vnode_address)
-* [vnode_scsService](#vnode_scsService)
-* [vnode_serviceCfg](#vnode_serviceCfg)
-* [vnode_showToPublic](#vnode_showToPublic)
-* [vnode_vnodeIP](#vnode_vnodeIP)
-
+* chain3
+	* [chain3_clientVersion](#chain3_clientversion)
+	* [chain3_sha3](#chain3_sha3)
+* net
+	* [net_version](#net_version)
+	* [net_peerCount](#net_peercount)
+	* [net_listening](#net_listening)
+* mc
+	* [mc_protocolVersion](#mc_protocolversion)
+	* [mc_syncing](#mc_syncing)
+	* [mc_coinbase](#mc_coinbase)
+	* [mc_mining](#mc_mining)
+	* [mc_hashrate](#mc_hashrate)
+	* [mc_gasPrice](#mc_gasprice)
+	* [mc_accounts](#mc_accounts)
+	* [mc_blockNumber](#mc_blocknumber)
+	* [mc_getBalance](#mc_getbalance)
+	* [mc_getStorageAt](#mc_getstorageat)
+	* [mc_getTransactionCount](#mc_gettransactioncount)
+	* [mc_getBlockTransactionCountByHash](#mc_getblocktransactioncountbyhash)
+	* [mc_getBlockTransactionCountByNumber](#mc_getblocktransactioncountbynumber)
+	* [mc_getUncleCountByBlockHash](#mc_getunclecountbyblockhash)
+	* [mc_getUncleCountByBlockNumber](#mc_getunclecountbyblocknumber)
+	* [mc_getCode](#mc_getcode)
+	* [mc_sign](#mc_sign)
+	* [mc_sendTransaction](#mc_sendtransaction)
+	* [mc_sendRawTransaction](#mc_sendrawtransaction)
+	* [mc_call](#mc_call)
+	* [mc_estimateGas](#mc_estimategas)
+	* [mc_getBlockByHash](#mc_getblockbyhash)
+	* [mc_getBlockByNumber](#mc_getblockbynumber)
+	* [mc_getTransactionByHash](#mc_gettransactionbyhash)
+	* [mc_getTransactionByBlockHashAndIndex](#mc_gettransactionbyblockhashandindex)
+	* [mc_getTransactionByBlockNumberAndIndex](#mc_gettransactionbyblocknumberandindex)
+	* [mc_getTransactionReceipt](#mc_gettransactionreceipt)
+	* [mc_getUncleByBlockHashAndIndex](#mc_getunclebyblockhashandindex)
+	* [mc_getUncleByBlockNumberAndIndex](#mc_getunclebyblocknumberandindex)
+	* [mc_newFilter](#mc_newfilter)
+	* [mc_newBlockFilter](#mc_newblockfilter)
+	* [mc_newPendingTransactionFilter](#mc_newpendingtransactionfilter)
+	* [mc_uninstallFilter](#mc_uninstallfilter)
+	* [mc_getFilterChanges](#mc_getfilterchanges)
+	* [mc_getFilterLogs](#mc_getfilterlogs)
+	* [mc_getLogs](#mc_getlogs)
+	* [mc_getWork](#mc_getwork)
+	* [mc_submitWork](#mc_submitwork)
+* vnode
+	* [vnode_address](#vnode_address)
+	* [vnode_scsService](#vnode_scsService)
+	* [vnode_serviceCfg](#vnode_serviceCfg)
+	* [vnode_showToPublic](#vnode_showToPublic)
+	* [vnode_vnodeIP](#vnode_vnodeIP)
+* scs
+  * [scs_directCall](#scs_directCall)
+  * [scs_getBlock](#scs_getBlock)
+  * [scs_getBlockNumber](#scs_getBlockNumber)
+  * [scs_getDappState](#scs_getDappState)
+  * [scs_getMicroChainList](#scs_getMicroChainList)
+  * [scs_getNonce](#scs_getNonce)
+  * [scs_getSCSId](#scs_getSCSId)
+  * [scs_protocolVersion](#scs_protocolVersion)
 
 
 ## JSON RPC API Reference
@@ -1822,3 +1834,189 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"vnode_vnodeIP","params":[],"id":
   "result":"127.0.0.1"
 }
 ```
+***
+
+#### scs_directCall
+
+Executes a new constant call of the MicroChain Dapp function without creating a transaction on the MicroChain.
+This RPC call is used by API/lib to call MicroChain Dapp functions.
+
+##### Parameters
+
+`Object` - The transaction call object
+  - `from`: `DATA`, 20 Bytes - (optional) The address the transaction is sent from.
+  - `to`: `DATA`, 20 Bytes  - The address the transaction is directed to. This parameter is the MicroChain address.
+  - `data`: `DATA`  - (optional) Hash of the method signature and encoded parameters. For details see [Ethereum Contract ABI](https://github.com/ethereum/wiki/wiki/Ethereum-Contract-ABI)
+
+##### Returns
+
+`DATA` - the return value of executed Dapp constant function call.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"scs_directCall","params":[{see above}],"id":101}' localhost:8545
+
+// Result
+{
+  "id":101,
+  "jsonrpc": "2.0",
+  "result": "0x"
+}
+```
+
+***
+
+#### scs_getBlock
+
+Returns information about a MicroChain block by block number.
+
+##### Parameters
+
+1. `subChainAddr` - the address of the MicroChain that Dapp is on.
+2. `QUANTITY|TAG` - integer of a block number, or the string `"earliest"` or `"latest"`, as in the [default block parameter](#the-default-block-parameter). Note, scs_getBlock does not support `"pending"`.
+
+##### Returns
+
+`OBJ` - object of the block on the MicroChain.
+
+##### Example
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getBlock","params":["0x9d711986ccc8c89db2dfaf0894acadeb5a383ee8","0x1"],"id":101}' localhost:8548
+
+// Result
+{"jsonrpc":"2.0","id":101,"result":{"extraData":"0x","hash":"0xc80cbe08bc266b1236f22a8d0b310faae3135961dbef6ad8b6ad4e8cd9537309","number":"0x1","parentHash":"0x0000000000000000000000000000000000000000000000000000000000000000","receiptsRoot":"0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421","stateRoot":"0x1a065207da60d8e7a44db2f3b5ed9d3e81052a3059e4108c84701d0bf6a62292","timestamp":"0x0","transactions":[],"transactionsRoot":"0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"}}
+```
+
+***
+
+#### scs_getBlockNumber
+
+Returns the number of most recent block .
+
+##### Parameters
+`String` - the address of the MicroChain that Dapp is on.
+
+##### Returns
+
+`NUMBER` - integer of the current block number the client is on.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getBlockNumber","params":["0x9d711986ccc8c89db2dfaf0894acadeb5a383ee8"],"id":101}' 'localhost:8545'
+
+// Result
+{
+  "id":101,
+  "jsonrpc": "2.0",
+  "result": "0x4b7" // 1207
+}
+```
+
+***
+
+#### scs_getDappState
+
+Returns the Dapp state on the MicroChain. 
+
+##### Parameters
+`String` - the address of the MicroChain that Dapp is on.
+
+##### Returns
+
+`Number` - 0, no DAPP is deployed on the MicroChain; 1, DAPP is deployed on the MicroChain.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getDappState","params":["0x9d711986ccc8c89db2dfaf0894acadeb5a383ee8"],"id":101}' 'localhost:8545'
+
+// Result
+{
+  "id":101,
+  "jsonrpc": "2.0",
+  "result": 1
+}
+```
+
+***
+
+#### scs_getMicroChainList
+
+Returns the Dapp state on the MicroChain. 
+
+##### Parameters
+None
+
+##### Returns
+
+`Array` - A list of Micro Chain addresses on the SCS.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getMicroChainList","params":[],"id":101}' 'localhost:8545'
+
+// Result
+{
+  "id":101,
+  "jsonrpc": "2.0",
+  "result": ["0x9d711986ccc8c89db2dfaf0894acadeb5a383ee8","0x7cfd775c7a97aa632846eff35dcf9dbcf502d0f3"]
+}
+```
+
+***
+
+#### scs_getNonce
+
+Returns the Dapp state on the MicroChain. 
+
+##### Parameters
+None
+
+##### Returns
+
+`Array` - 0, no DAPP is deployed on the MicroChain; 1, DAPP is deployed on the MicroChain.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getNonce","params":["0x9d711986ccc8c89db2dfaf0894acadeb5a383ee8", ],"id":101}' 'localhost:8545'
+
+// Result
+{
+  "id":101,
+  "jsonrpc": "2.0",
+  "result": 1
+}
+```
+
+***
+
+#### scs_getSCSId
+
+Returns the SCS id. 
+
+##### Parameters
+None
+
+##### Returns
+
+`String` - SCS id in the scskeystore directory, used for SCS identification to send deposit and receive MicroChain mining rewards.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getSCSId","params":[],"id":101}' 'localhost:8545'
+
+// Result
+{
+  "id":101,
+  "jsonrpc": "2.0",
+  "result": "0x9d711986ccc8c89db2dfaf0894acadeb5a383ee8"
+}
+```
+

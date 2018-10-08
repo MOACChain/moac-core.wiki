@@ -11,6 +11,10 @@ Workflow for MOAC MicroChain:
 
 ![moac_subchian](image/moac_subchain1.png)
 
+2018/09/30
+
+A new SCS is released in Nuwa1.0.3 for testnet only with RPC support.
+
 2018/07/31
 
 The SCS packages are ready and will be released on 2018/08/08 after the mainnet upgrade to Nuwa1.0.0.
