@@ -1738,6 +1738,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"vnode_address","params":[],"id":
 }
 ```
 
+***
 
 #### vnode_scsService
 
@@ -1763,6 +1764,8 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"vnode_scsService","params":[],"i
 }
 ```
 
+***
+
 #### vnode_serviceCfg
 
 Returns the VNODE SCS service ports for connecting with.
@@ -1786,6 +1789,8 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"vnode_serviceCfg","params":[],"i
   "result":":50062"
 }
 ```
+
+***
 
 #### vnode_showToPublic
 
@@ -1811,6 +1816,8 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"vnode_showToPublic","params":[],
 }
 ```
 
+***
+
 #### vnode_vnodeIP
 
 Returns VNODE IP for users to access. Note for cloud servers, this could be different from the cloud server IP.
@@ -1834,6 +1841,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"vnode_vnodeIP","params":[],"id":
   "result":"127.0.0.1"
 }
 ```
+
 ***
 
 #### scs_directCall
