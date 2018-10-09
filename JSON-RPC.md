@@ -154,19 +154,19 @@ The examples assume a local MOAC node is running and connected to testnet (netwo
 	* [mc_submitWork](#mc_submitwork)
 * vnode
 	* [vnode_address](#vnode_address)
-	* [vnode_scsService](#vnode_scsService)
-	* [vnode_serviceCfg](#vnode_serviceCfg)
-	* [vnode_showToPublic](#vnode_showToPublic)
-	* [vnode_vnodeIP](#vnode_vnodeIP)
+	* [vnode_scsService](#vnode_scsservice)
+	* [vnode_serviceCfg](#vnode_servicecfg)
+	* [vnode_showToPublic](#vnode_showtopublic)
+	* [vnode_vnodeIP](#vnode_vnodeip)
 * scs
-  * [scs_directCall](#scs_directCall)
-  * [scs_getBlock](#scs_getBlock)
-  * [scs_getBlockNumber](#scs_getBlockNumber)
-  * [scs_getDappState](#scs_getDappState)
-  * [scs_getMicroChainList](#scs_getMicroChainList)
-  * [scs_getNonce](#scs_getNonce)
-  * [scs_getSCSId](#scs_getSCSId)
-  * [scs_protocolVersion](#scs_protocolVersion)
+  * [scs_directCall](#scs_directcall)
+  * [scs_getBlock](#scs_getblock)
+  * [scs_getBlockNumber](#scs_getblocknumber)
+  * [scs_getDappState](#scs_getdappstate)
+  * [scs_getMicroChainList](#scs_getmicrochainlist)
+  * [scs_getNonce](#scs_getnonce)
+  * [scs_getSCSId](#scs_getscsid)
+  * [scs_protocolVersion](#scs_protocolversion)
 
 
 ## JSON RPC API Reference
