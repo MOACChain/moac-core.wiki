@@ -166,7 +166,7 @@ The examples assume a local MOAC node is running and connected to testnet (netwo
   * [scs_getMicroChainList](#scs_getmicrochainlist)
   * [scs_getNonce](#scs_getnonce)
   * [scs_getSCSId](#scs_getscsid)
-  * [scs_protocolVersion](#scs_protocolversion)
+  * [scs_getTransactionReceipt](#scs_gettransactionreceipt)
 
 
 ## JSON RPC API Reference
@@ -1881,7 +1881,7 @@ Returns information about a MicroChain block by block number.
 
 ##### Parameters
 
-1. `subChainAddr` - the address of the MicroChain that Dapp is on.
+1. `String` - the address of the MicroChain that Dapp is on.
 2. `QUANTITY|TAG` - integer of a block number, or the string `"earliest"` or `"latest"`, as in the [default block parameter](#the-default-block-parameter). Note, scs_getBlock does not support `"pending"`.
 
 ##### Returns
@@ -1983,7 +1983,8 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getMicroChainList","params":
 Returns the Dapp state on the MicroChain. 
 
 ##### Parameters
-None
+1. `String` - the address of the MicroChain that Dapp is on.
+2. `String` - the address of the accountn.
 
 ##### Returns
 
@@ -1992,7 +1993,7 @@ None
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getNonce","params":["0x9d711986ccc8c89db2dfaf0894acadeb5a383ee8", ],"id":101}' 'localhost:8545'
+curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getNonce","params":["0x9d711986ccc8c89db2dfaf0894acadeb5a383ee8", "0x7312F4B8A4457a36827f185325Fd6B66a3f8BB8B"],"id":101}' 'localhost:8545'
 
 // Result
 {
@@ -2028,3 +2029,30 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getSCSId","params":[],"id":1
 }
 ```
 
+***
+
+#### scs_getTransactionReceipt
+
+Returns the receipt of a transaction by transaction hash. Note That the receipt is not available for pending transactions. 
+
+##### Parameters
+`String` - The MicroChain address.
+`String` - The transaction hash.
+`Function` - (optional) If you pass a callback the HTTP request is made asynchronous.
+
+##### Returns
+
+`Object` - A transaction receipt object, or null when no receipt was found:.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getTransactionReceipt","params":["0x299afff2da4a57e7e0a0a16bf626f8822b8a3158","0x67bfaa5a704e77a31d5e7eb866f8c662fa8313a7882d13d0d23e377cd66d2a69"],"id":101}' 'localhost:8545'
+
+// Result
+{
+  "id":101,
+  "jsonrpc": "2.0",
+  "result": {"logs":[{"address":"0x2328537bc943ab1a89fe94a4b562ee7a7b013634","topics":["0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef","0x000000000000000000000000a8863fc8ce3816411378685223c03daae9770ebb","0x0000000000000000000000007312f4b8a4457a36827f185325fd6b66a3f8bb8b"],"data":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGQ=","blockNumber":0,"transactionHash":"0x67bfaa5a704e77a31d5e7eb866f8c662fa8313a7882d13d0d23e377cd66d2a69","transactionIndex":0,"blockHash":"0x78f092ca81a891ad6c467caa2881d00d8e19c8925ddfd71d793294fbfc5f15fe","logIndex":0,"removed":false}],"logsBloom":"0x00000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000008000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000800000000000080000000000000000000000000002000000000000000000000000000000000000080100002000000000000000000000000000000000000000000000000000000000000000000000000000","status":"0x1","transactionHash":"0x67bfaa5a704e77a31d5e7eb866f8c662fa8313a7882d13d0d23e377cd66d2a69"}
+}
+```
