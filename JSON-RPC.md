@@ -6,13 +6,15 @@
 
 MOAC RPC API has some compatibility with ETHEREUM RPC API, 
 
-| Chain3 | Web3.js |
-|-------|:------------:|
-| chain3 | web3 |
-| mc | eth |
-| net | net |
-| admin | admin |
-| personal | personal |
+| Server | Chain3 | Web3.js |
+|-------|:-------|:------------:|
+| vnode | chain3 | web3 |
+| vnode |mc | eth |
+| vnode |net | net |
+| vnode |admin | admin |
+| vnode |personal | personal |
+| vnode |vnode | - |
+| scs |scs | - |
 
 MOAC has two additional RPC commands (vnode and scs) for VNODE and SCS services. These RPCs are under developing and will be supported by Nuwa 1.0.4 version and later.
 
@@ -53,7 +55,7 @@ moac --rpc --rpccorsdomain "http://localhost:3000"
 
 The JSON RPC can also be started from the VNODE [moac console](https://github.com/ethereum/go-ethereum/wiki/JavaScript-Console) using the `admin.startRPC(addr, port)` command.
 
-For SCS:
+For SCS server:
 ```bash
 scsserver --rpc
 ```
@@ -896,7 +898,7 @@ Creates new message call transaction or a contract creation, if the data field c
 ##### Parameters
 
 1. `Object` - The transaction object
-  - `from`: `DATA`, 20 Bytes - The address the transaction is send from.
+  - `from`: `DATA`, 20 Bytes - The address the transaction is send from, need to be unlocked.
   - `to`: `DATA`, 20 Bytes - (optional when creating new contract) The address the transaction is directed to.
   - `gas`: `QUANTITY`  - (optional, default: 90000) Integer of the gas provided for the transaction execution. It will return unused gas.
   - `gasPrice`: `QUANTITY`  - (optional, default: To-Be-Determined) Integer of the gasPrice used for each paid gas
@@ -938,7 +940,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"mc_sendTransaction","params":[{s
 
 #### mc_sendRawTransaction
 
-Creates new message call transaction or a contract creation for signed transactions.
+Creates new message call transaction or a contract creation for signed transactions. Require the transaction be signed before send.
 
 ##### Parameters
 

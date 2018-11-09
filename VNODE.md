@@ -11,9 +11,12 @@ MOAC VNODE
 
    6.2 [Python lib](Chain3PythonLibrary)
 
-   6.3 [PHP lib](https://github.com/dacelee/Moac-Php-Api)
+   6.3 [JAVA lib](https://github.com/MOACChain/chain3j)
 
-   6.4 [GO lib](https://github.com/dacelee/moac-golang-chain3-api)
+   6.4 [PHP lib](https://github.com/dacelee/Moac-Php-Api)
+
+   6.5 [GO lib](https://github.com/dacelee/moac-golang-chain3-api)
+
 
 7. Useful websites
 

@@ -27,8 +27,8 @@ You can check the actual conent of the private key but be sure not to discolose 
 
 ![Privatekey](image/Privatekey.png)
 
-### MetaMask
-You can use Metamask to save your keypairs but currently MetaMask do not support MOAC transaction yet.
+### MOACMask
+We developed a MOACMask tool to save your keypairs and support MOAC transactions in the network.
 
 
 ### Ledger or TREZOR or Digital Bitbox Hardware Wallets

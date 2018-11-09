@@ -9,6 +9,7 @@ Table of Contents
   * [Why is MOAC so much better for DAPPs?](#why-is-moac-so-much-better-for-dapps)
   * [How to get MOAC?](#how-to-get-moac)
   * [MoacWalletOnline FAQs](#moacwalletonline-faqs)
+  * [MOAC Transction Format](#transaction-format)
 
 
 ## What is MOAC?
@@ -77,4 +78,34 @@ If you want some moac on the testnet, you can mine on the testnet, put your rece
 [Protecting Yourself and Your Funds](protectFunds)
 	
 [Checking the Balance of Your Account](checkBalance)
+
+## MOAC Transaction format
+
+MOAC transaction format is as the following：
+
+```javascript
+type txdata struct {
+    AccountNonce   `json:"nonce"    gencodec:"required"`
+    SystemContract `json:"syscnt" gencodec:"required"`
+    Price          `json:"gasPrice" gencodec:"required"`
+    GasLimit       `json:"gas"      gencodec:"required"`
+    Recipient      `json:"to"       rlp:"nil"` // nil means contract creation
+    Amount         `json:"value"    gencodec:"required"`
+    Payload        `json:"input"    gencodec:"required"`
+    ShardingFlag   `json:"shardingFlag" gencodec:"required"`
+    Via            `json:"via"       rlp:"nil"`
+
+    // Signature values
+    V `json:"v" gencodec:"required"`
+    R `json:"r" gencodec:"required"`
+    S `json:"s" gencodec:"required"`
+
+}
+```
+
+Send signed transaction to the network is a safe process for the users. The signing process
+is done through supported MOAC libraries, such as [NodeJs](https://github.com/MOACChain/chain3), [Java](https://github.com/MOACChain/chain3j), [Python](Chain3PythonLibrary).
+
+
+
 
