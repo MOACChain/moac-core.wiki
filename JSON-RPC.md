@@ -27,9 +27,10 @@ See the [JavaScript API](https://github.com/MOACChain/moac-core/wiki/Chain3) for
 
 Default JSON-RPC endpoints:
 
-| Client | URL |
+| Server | URL |
 |-------|:------------:|
-| Go |http://localhost:8545 | 
+| Vnode |http://localhost:8545 | 
+| SCS |http://localhost:8548 | 
 
 
 
@@ -53,11 +54,17 @@ If accessing the RPC from a browser, CORS will need to be enabled with the appro
 moac --rpc --rpccorsdomain "http://localhost:3000"
 ```
 
-The JSON RPC can also be started from the VNODE [moac console](https://github.com/ethereum/go-ethereum/wiki/JavaScript-Console) using the `admin.startRPC(addr, port)` command.
+The JSON RPC can also be started from the VNODE [moac console](https://github.com/MOACChain/moac-core/wiki/Console) using the `admin.startRPC(addr, port)` command.
 
-For SCS server:
+For SCS server, you can use the same flag to open the default HTTP at localhost:8548:
+
 ```bash
 scsserver --rpc
+```
+change the default port (8548) and listing address (localhost) with:
+
+```bash
+scsserver --rpc --rpcaddr <ip> --rpcport <portnumber>
 ```
 
 
@@ -166,6 +173,7 @@ The examples assume a local MOAC node is running and connected to testnet (netwo
   * [scs_getBlockNumber](#scs_getblocknumber)
   * [scs_getDappState](#scs_getdappstate)
   * [scs_getMicroChainList](#scs_getmicrochainlist)
+  * [scs_getMicroChainInfo](#scs_getmicrochaininfo)
   * [scs_getNonce](#scs_getnonce)
   * [scs_getSCSId](#scs_getscsid)
   * [scs_getTransactionReceipt](#scs_gettransactionreceipt)
@@ -1865,7 +1873,7 @@ This RPC call is used by API/lib to call MicroChain Dapp functions.
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"scs_directCall","params":[{see above}],"id":101}' localhost:8545
+curl -X POST --data '{"jsonrpc":"2.0","method":"scs_directCall","params":[{see above}],"id":101}' localhost:8548
 
 // Result
 {
@@ -1902,9 +1910,35 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getBlock","params":["0x9d711
 
 ***
 
+#### scs_getBlockList
+
+Returns information about multiple MicroChain blocks by block number.
+
+##### Parameters
+
+1. `String` - the address of the MicroChain that Dapp is on.
+2. `QUANTITY` - integer of the start block number.
+3. `QUANTITY` - integer of the end block number, need to be larger or equal the start block number.
+
+##### Returns
+
+`OBJ` - object of the blocks on the MicroChain.
+
+##### Example
+
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getBlock","params":["0x9d711986ccc8c89db2dfaf0894acadeb5a383ee8","0x370", "0x373"],"id":101}' localhost:8548
+
+// Result
+{"jsonrpc":"2.0","id":101,"result":{"blockList":[{"extraData":"0x","hash":"0x56075838e0fffe6576add14783b957239d4f3c57989bc3a7b7728a3b57eb305a","miner":"0xecd1e094ee13d0b47b72f5c940c17bd0c7630326","number":"0x370","parentHash":"0x56352a3a8bd0901608041115817204cbce943606e406d233d7d0359f449bd4c2","receiptsRoot":"0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421","stateRoot":"0xde741a2f6b4a3c865e8f6fc9ba11eadaa1fa04c61d660bcdf0fa1195029699f6","timestamp":"0x5bfb7c1c","transactions":[],"transactionsRoot":"0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"},{"extraData":"0x","hash":"0xbc3f5791ec039cba99c37310a4f30a68030dd2ab79efb47d23fd9ac5343f54e5","miner":"0xecd1e094ee13d0b47b72f5c940c17bd0c7630326","number":"0x371","parentHash":"0x56075838e0fffe6576add14783b957239d4f3c57989bc3a7b7728a3b57eb305a","receiptsRoot":"0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421","stateRoot":"0xde741a2f6b4a3c865e8f6fc9ba11eadaa1fa04c61d660bcdf0fa1195029699f6","timestamp":"0x5bfb7c3a","transactions":[],"transactionsRoot":"0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"},{"extraData":"0x","hash":"0x601be17c47cb4684053457d1d5f70a6dbeb853b27cda08d160555f857f2da33b","miner":"0xecd1e094ee13d0b47b72f5c940c17bd0c7630326","number":"0x372","parentHash":"0xbc3f5791ec039cba99c37310a4f30a68030dd2ab79efb47d23fd9ac5343f54e5","receiptsRoot":"0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421","stateRoot":"0xde741a2f6b4a3c865e8f6fc9ba11eadaa1fa04c61d660bcdf0fa1195029699f6","timestamp":"0x5bfb7c58","transactions":[],"transactionsRoot":"0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"},{"extraData":"0x","hash":"0x8a0bea649bcdbd2b525690ff485e56d5a83443e9013fcdccd1a0adee56ba4092","miner":"0xecd1e094ee13d0b47b72f5c940c17bd0c7630326","number":"0x373","parentHash":"0x601be17c47cb4684053457d1d5f70a6dbeb853b27cda08d160555f857f2da33b","receiptsRoot":"0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421","stateRoot":"0xde741a2f6b4a3c865e8f6fc9ba11eadaa1fa04c61d660bcdf0fa1195029699f6","timestamp":"0x5bfb7c76","transactions":[],"transactionsRoot":"0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421"}],"endBlk":"0x373","microchainAddress":"0x7D0CbA876cB9Da5fa310A54d29F4687f5dd93fD7","startBlk":"0x370"}}
+```
+
+***
+
 #### scs_getBlockNumber
 
-Returns the number of most recent block .
+Returns the number of most recent block on the MicroChain.
 
 ##### Parameters
 `String` - the address of the MicroChain that Dapp is on.
@@ -1916,7 +1950,7 @@ Returns the number of most recent block .
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getBlockNumber","params":["0x9d711986ccc8c89db2dfaf0894acadeb5a383ee8"],"id":101}' 'localhost:8545'
+curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getBlockNumber","params":["0x9d711986ccc8c89db2dfaf0894acadeb5a383ee8"],"id":101}' 'localhost:8548'
 
 // Result
 {
@@ -1942,7 +1976,7 @@ Returns the Dapp state on the MicroChain.
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getDappState","params":["0x9d711986ccc8c89db2dfaf0894acadeb5a383ee8"],"id":101}' 'localhost:8545'
+curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getDappState","params":["0x9d711986ccc8c89db2dfaf0894acadeb5a383ee8"],"id":101}' 'localhost:8548'
 
 // Result
 {
@@ -1956,10 +1990,36 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getDappState","params":["0x9
 
 #### scs_getMicroChainList
 
-Returns the Dapp state on the MicroChain. 
+Returns the list of MicroChains on the connecting SCS. 
 
 ##### Parameters
 None
+
+##### Returns
+
+`Array` - A list of MicroChain addresses on the SCS.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getMicroChainList","params":[],"id":101}' 'localhost:8548'
+
+// Result
+{
+  "id":101,
+  "jsonrpc": "2.0",
+  "result": ["0x9d711986ccc8c89db2dfaf0894acadeb5a383ee8","0x7cfd775c7a97aa632846eff35dcf9dbcf502d0f3"]
+}
+```
+
+***
+
+#### scs_getMicroChainInfo
+
+Returns the requested MicroChain information on the connecting SCS. This information is the same as the information defined in the MicroChain contract.
+
+##### Parameters
+1. `String` - the address of the MicroChain on the SCS.
 
 ##### Returns
 
@@ -1968,13 +2028,13 @@ None
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getMicroChainList","params":[],"id":101}' 'localhost:8545'
+curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getMicroChainInfo","params":[0x7D0CbA876cB9Da5fa310A54d29F4687f5dd93fD7],"id":101}' 'localhost:8548'
 
 // Result
 {
   "id":101,
   "jsonrpc": "2.0",
-  "result": ["0x9d711986ccc8c89db2dfaf0894acadeb5a383ee8","0x7cfd775c7a97aa632846eff35dcf9dbcf502d0f3"]
+  "result": {"balance":"0x0","blockReward":"0x1c6bf52634000","bondLimit":"0xde0b6b3a7640000","owner":"0xa8863fc8Ce3816411378685223C03DAae9770ebB","scsList":["0xECd1e094Ee13d0B47b72F5c940C17bD0c7630326","0x50C15fafb95968132d1a6ee3617E99cCa1FCF059","0x1b65cE1A393FFd5960D2ce11E7fd6fDB9e991945"],"txReward":"0x174876e800","viaReward":"0x9184e72a000"}
 }
 ```
 
