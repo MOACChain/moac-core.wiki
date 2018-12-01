@@ -1,9 +1,15 @@
+---
+name: Javascript API
+
+---
+
 # Chain3 JavaScript API
-Chain3 JavaScript API was built for MOAC chain. It followed the Ethereum web3.js API routines so the users can easily move their Ðapp to MOAC chain. 
+MOAC JavaScript API was built for MOAC chain. It was developed based on the Ethereum web3.js API routines and made some methods compatiable with the web3.js methods so the users can easily move their Ðapp to MOAC chain. In
+Chain3 also supported additional methods for MOAC platform, such as VNODE and SCS methods.
 
-To make a Ðapp work on MOAC network, user should use the `chain3` object provided by the [chain3.js library](https://github.com/MOACChain/Chain3) or [chain3 python library](https://github.com/MOACChain/moac-core/wiki/RPC/Chain3PythonLibrary.md). It communicates to a local MOAC  node through [RPC calls](https://github.com/MOACChain/moac-core/wiki/RPC). chain3.js works with any MOAC node, which exposes an RPC layer.
+To make a Ðapp work on MOAC network, user should use the `chain3` object provided by the [chain3.js library](https://github.com/MOACChain/chain3). It communicates to a local MOAC  node through [JSON RPC](https://github.com/MOACChain/moac-core/wiki/JSON-RPC). chain3.js works with any MOAC VNODE and SCS, which exposes an RPC layer.
 
-`chain3` contains the `mc` object - `chain3.mc` (for MOAC blockchain VNODE interactions) and account.js (for transaction signing). Over time we'll introduce other objects such as SCS for the other chain3 protocols. Working examples can be found [here](https://github.com/MOACChain/Chain3/tree/master/example).
+`chain3` contains the `mc` object - `chain3.mc` (for specifically MOAC Mother blockchain interactions), and the `scs` object - `chain3.scs` (for MicroChain interactions). Over time we'll introduce other objects for each of the other chain3 protocols. Working [examples can be found here](https://github.com/MOACChain/chain3/tree/master/example).
 
 
 ## Using callbacks
@@ -48,15 +54,14 @@ Look at the following examples:
 chain3.js depends on the [BigNumber Library](https://github.com/MikeMcl/bignumber.js/) and adds it automatically.
 
 ```js
-var balance = new BigNumber('123456786979284780000000000');
+var balance = new BigNumber('131242344353464564564574574567456');
 // or var balance = chain3.mc.getBalance(someAddress);
 
 balance.plus(21).toString(10); // toString(10) converts it to a number string
-// "123456786979284780000000021"
+// "131242344353464564564574574567477"
 ```
 
 The next example wouldn't work as we have more than 20 floating points, therefore it is recommended that you always keep your balance  in *sha* and only transform it to other units when presenting to the user:
-
 ```js
 var balance = new BigNumber('13124.234435346456466666457455567456');
 
@@ -113,7 +118,6 @@ balance.plus(21).toString(10); // toString(10) converts it to a number string, b
      * [getTransactionReceipt(hash)](#chain3mcgettransactionreceipt)
      * [getTransactionCount(address)](#chain3mcgettransactioncount)
      * [sendTransaction(object)](#chain3mcsendtransaction)
-     * [sendRawTransaction(object)](#chain3mcsendrawtransaction)
      * [call(object)](#chain3mccall)
      * [estimateGas(object)](#chain3mcestimategas)
      * [filter(array (, options) )](#chain3mcfilter)
@@ -139,6 +143,22 @@ balance.plus(21).toString(10); // toString(10) converts it to a number string, b
       * [client](#chain3mcibanclient)
       * [address](#chain3mcibanaddress)
       * [toString](#chain3mcibantostring)
+  	* [vnode](#chain3vnode)
+	  	* [vnodeAddress](#chain3vnode_address)
+  		* [scsService](#vnode_scsservice)
+  		* [serviceCfg](#vnode_servicecfg)
+  		* [showToPublic](#vnode_showtopublic)
+  		* [vnodeIP](#vnode_vnodeip)
+  	* [scs](#chain3scs)
+  	  * [directCall](#scs_directcall)
+  	  * [getBlock](#scs_getblock)
+  	  * [getBlockNumber](#scs_getblocknumber)
+  	  * [getDappState](#scs_getdappstate)
+  	  * [getMicroChainList](#scs_getmicrochainlist)
+  	  * [getMicroChainInfo](#scs_getmicrochaininfo)
+  	  * [getNonce](#scs_getnonce)
+  	  * [getSCSId](#scs_getscsid)
+  	  * [getTransactionReceipt](#scs_gettransactionreceipt)
 
 ### Usage
 ***
@@ -377,7 +397,7 @@ Converts any value into HEX.
 ##### Example
 
 ```js
-var str = chain3.toHex("moac network");
+var str = chain3.toHex(moac network);
 console.log(str); // '0x6d6f6163206e6574776f726b'
 
 console.log(chain3.toHex({moac: 'test'}));
@@ -429,7 +449,7 @@ Converts any ASCII string to a HEX string.
 
 ```js
 var str = chain3.fromAscii('moac network');
-console.log(str); // "0x6d6f6163206e6574776f726b"
+console.log(str); // "0x0x6d6f6163206e6574776f726b"
 ```
 
 ***
@@ -599,7 +619,7 @@ See the [note on BigNumber](#a-note-on-big-numbers-in-javascript).
 
 ```js
 var value = chain3.toBigNumber('200000000000000000000001');
-console.log(value); // instanceOf BigNumber, { [String: '2.00000000000000000000001e+23'] s: 1, e: 23, c: [ 2000000000, 1 ] }
+console.log(value); // instanceOf BigNumber
 console.log(value.toNumber()); // 2.0000000000000002e+23
 console.log(value.toString(10)); // '200000000000000000000001'
 ```
@@ -685,11 +705,10 @@ This default address is used for the following methods (optionally you can overw
 
 ```js
 var defaultAccount = chain3.mc.defaultAccount;
-console.log(defaultAccount); // 'undefined'
+console.log(defaultAccount); // ''
 
 // set the default block
 chain3.mc.defaultAccount = '0x8888f1f195afa192cfee860698584c030f4c9db1';
-console.log(chain3.mc.defaultAccount);//'0x8888f1f195afa192cfee860698584c030f4c9db1'
 ```
 
 ***
@@ -728,8 +747,7 @@ var defaultBlock = chain3.mc.defaultBlock;
 console.log(defaultBlock); // 'latest'
 
 // set the default block
-chain3.mc.defaultBlock = 12345;
-console.log(chain3.mc.defaultAccount);//'12345'
+chain3.mc.defaultBlock = 231;
 ```
 
 ***
@@ -811,7 +829,7 @@ chain3.mc.isSyncing(function(error, sync){
 
 ***
 
-<h4 id="chain3mccoinbase">chain3.mc.coinbase </h4>
+<h4 id="chain3mcissyncing">chain3.mc.isSyncing </h4>
 
     chain3.mc.coinbase
     // or async
@@ -897,7 +915,7 @@ See the [note on BigNumber](#a-note-on-big-numbers-in-javascript).
 
 ```js
 var gasPrice = chain3.mc.gasPrice;
-console.log(gasPrice.toString(10)); // "20000000000"
+console.log(gasPrice.toString(10)); // "10000000000000"
 ```
 
 ***
@@ -1004,7 +1022,7 @@ console.log(state); // "0x03"
 
     chain3.mc.getCode(addressHexString [, defaultBlock] [, callback])
 
-Get the code at a specific address. For a contract address, return the binary code of the contract.
+Get the code at a specific address.
 
 ##### Parameters
 
@@ -1019,7 +1037,7 @@ Get the code at a specific address. For a contract address, return the binary co
 ##### Example
 
 ```js
-var code = chain3.mc.getCode("0x1d12aec505caa2b8513cdad9a13e9d4806a1b704");
+var code = chain3.mc.getCode("0xd5677cf67b5aa051bb40496e68ad359eb97cfbf8");
 console.log(code); // "0x600160008035811a818181146012578301005b601b6001356025565b8060005260206000f25b600060078202905091905056"
 ```
 
@@ -1063,29 +1081,31 @@ Returns a block matching the block number or block hash.
 ##### Example
 
 ```js
-var info = chain3.mc.getBlock(0);
+var info = chain3.mc.block(3150);
 console.log(info);
 /*
-{ difficulty: { [String: '100000000000'] s: 1, e: 11, c: [ 100000000000 ] },
-  extraData: '0x31393639415250414e4554373354435049503039425443323031384d4f4143',
-  gasLimit: 9000000,
-  gasUsed: 0,
-  hash: '0x6b9661646439fab926ffc9bccdf3abb572d5209ae59e3390abf76aee4e2d49cd',
-  logsBloom: '0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000',
-  miner: '0x0000000000000000000000000000000000000000',
-  mixHash: '0x0000000000000000000000000000000000000000000000000000000000000000',
-  nonce: '0x0000000000000042',
-  number: 0,
-  parentHash: '0x0000000000000000000000000000000000000000000000000000000000000000',
-  receiptsRoot: '0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421',
-  sha3Uncles: '0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347',
-  size: 540,
-  stateRoot: '0xe221c9e4ad19514d7ce3e6b0bec3ad7f6cc293336e59c301cda293cfbda83df6',
-  timestamp: 0,
-  totalDifficulty: { [String: '100000000000'] s: 1, e: 11, c: [ 100000000000 ] },
-  transactions: [],
-  transactionsRoot: '0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421',
-  uncles: [] }
+{
+  difficulty: 142913,
+  extraData: "0xd5820100846d6f616385676f312e398664617277696e",
+  gasLimit: 1732862932,
+  gasUsed: 20000,
+  hash: "0x43ab9feea269585e11b0c4c9d91449cbeae44395dcc2eb1d726a64e5a00047f7",
+  logsBloom: "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  miner: "0xa8863fc8ce3816411378685223c03daae9770ebb",
+  mixHash: "0x9c879f1f4570f832091222f31495db378b43496e3115c96bc40f9f57915f1b59",
+  nonce: "0x71b4365850bc8a10",
+  number: 929,
+  parentHash: "0x9e460922544a32fb9c634ee93793f19bcb033db53ac07c6008cbb2b354904d74",
+  receiptsRoot: "0x1a8c28ca2760b9534a1d1edfb4b3748f62f875631eccd2656babeb9cefdc6fdb",
+  sha3Uncles: "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
+  size: 667,
+  stateRoot: "0xb788c2ba4111b8ad4bd7fc39908dd63200fa93618f105bee8495723ac0f227c4",
+  timestamp: 1518453915,
+  totalDifficulty: 135134971,
+  transactions: ["0x0c2a15d54db54f69d81dbb0046fc0e3acd8e790fda9e198d09827292ceb0ba13"],
+  transactionsRoot: "0xdc160a6056769aa497940af2155ab2d4d106aab5fca352559a2918b17ff6087f",
+  uncles: []
+}
 */
 ```
 
@@ -1109,7 +1129,7 @@ Returns the number of transaction in a given block.
 ##### Example
 
 ```js
-var number = chain3.mc.getBlockTransactionCount("0xddfb8508bff841242099e640efe59f5e5252be1a60fa701d333e1a8bfdee6263");
+var number = chain3.mc.getBlockTransactionCount("0x407d73d8a49eeb85d32cf465507dd71d507100c1");
 console.log(number); // 1
 ```
 
@@ -1178,27 +1198,27 @@ Returns a transaction matching the given transaction hash.
 ##### Example
 
 ```js
-var txhash = "0x687751dd47684f4b5df263ae4ec39f54f057d0e2a1dde56f9d52766849c9c7fe";
+var txhash = "0x0c2a15d54db54f69d81dbb0046fc0e3acd8e790fda9e198d09827292ceb0ba13";
 
 var transaction = chain3.mc.getTransaction(txhash);
 console.log(transaction);
 /*
-{ blockHash: '0x716c602d49055b4e24fbe7da952c1ad81820ad0401f3cb3ce12e832fbcc368f5',
-  blockNumber: 57259,
-  from: '0x7cfd775c7a97aa632846eff35dcf9dbcf502d0f3',
-  gas: 1000,
-  gasPrice: { [String: '200000000000'] s: 1, e: 11, c: [ 200000000000 ] },
-  hash: '0xf1c1771204431c1c584e793b49d41586a923c370be93673aac42d66252bc8d0a',
-  input: '0x',
-  nonce: 840,
-  syscnt: '0x0',
-  to: '0x3435410589ebd06b74079a1e141759d8502aeb8b',
-  transactionIndex: 689,
-  value: { [String: '1000000000'] s: 1, e: 9, c: [ 1000000000 ] },
-  v: '0xea',
-  r: '0x77aa72d0900e436b60f8be377e43dead3567241a85fbeb5517283e2dc8aca2b4',
-  s: '0x24477ec130fc4101289b37e6107acfe64026c898994273110faa8f19b8ea6985',
-  shardingFlag: '0x0' }
+{
+  blockHash: "0x43ab9feea269585e11b0c4c9d91449cbeae44395dcc2eb1d726a64e5a00047f7",
+  blockNumber: 929,
+  from: "0x7312f4b8a4457a36827f185325fd6b66a3f8bb8b",
+  gas: 2000000,
+  gasPrice: 0,
+  hash: "0x0c2a15d54db54f69d81dbb0046fc0e3acd8e790fda9e198d09827292ceb0ba13",
+  input: "0x",
+  nonce: 1,
+  r: "0x5487c81b1ab58a7364b39263fd51afee9e7ad32be1c3b5ddeb656f06d75b1d68",
+  s: "0x3f06414699c02f74c5075e24c5f266a25a64dbdf77ce82e57b1def6c5e198f9f",
+  to: "0xd814f2ac2c4ca49b33066582e4e97ebae02f2ab9",
+  transactionIndex: 0,
+  v: "0x25",
+  value: 500000000000000000
+}
 */
 
 ```
@@ -1318,13 +1338,13 @@ Sends a transaction to the network.
 
 1. `Object` - The transaction object to send:
   - `from`: `String` - The address for the sending account. Uses the [chain3.mc.defaultAccount](#chain3mcdefaultaccount) property, if not specified.
-  - `to`: `String` - (optional) The destination address of the message, can be an account address or a contract address, left undefined for a contract-creation transaction.
+  - `to`: `String` - (optional) The destination address of the message, left undefined for a contract-creation transaction.
   - `value`: `Number|String|BigNumber` - (optional) The value transferred for the transaction in Sha, also the endowment if it's a contract-creation transaction.
   - `gas`: `Number|String|BigNumber` - (optional, default: To-Be-Determined) The amount of gas to use for the transaction (unused gas is refunded).
   - `gasPrice`: `Number|String|BigNumber` - (optional, default: To-Be-Determined) The price of gas for this transaction in sha, defaults to the mean network gas price.
   - `data`: `String` - (optional) Either a byte string containing the associated data of the message, or in the case of a contract-creation transaction, the initialisation code.
   - `nonce`: `Number`  - (optional) Integer of a nonce. This allows to overwrite your own pending transactions that use the same nonce.
-  - `shardingFlag`: `Number|String` - (optional) Set to 1 for micro/subchain direct contract-call, 0 or undefine for global contract-creation transaction.
+  - `scsConsensusAddr`: `String` - (optional) The address of the SCS consensus protocol, left undefined for global contract-creation transaction, required for direct contract-creation transaction
 2. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
 
 ##### Returns
@@ -1344,49 +1364,6 @@ var code = "603d80600c6000396000f3007c010000000000000000000000000000000000000000
 chain3.mc.sendTransaction({data: code}, function(err, address) {
   if (!err)
     console.log(address); // "0x7f9fade1c0d57a7af66ab4ead7c2eb7b11a91385"
-});
-```
-***
-
-<h4 id="chain3mcsendrawtransaction">chain3.mc.sendRawTransaction </h4>
-
-    chain3.mc.sendRawTransaction(signedTransactionData [, callback])
-
-Sends an already signed transaction. A transaction can be signed using signTransaction function in lib/utils/account.js.
-
-##### Parameters
-
-1. `String` - Signed transaction data in HEX format
-2. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous. See [this note](#using-callbacks) for details.
-
-##### Returns
-
-`String` - The 32 Bytes transaction hash as HEX string.
-
-If the transaction was a contract creation use [web3.eth.getTransactionReceipt()](#web3ethgettransactionreceipt) to get the contract address, after the transaction was mined.
-
-##### Example
-
-```js
-var privateKey = "e331b6d69882b4cb4ea581d88e0b604039a3de5967688d3dcffdd2270c0fd109"
-
-var rawTx = {
-  nonce: '0x00',
-  gasPrice: '0x09184e72a000', 
-  gasLimit: '0x2710',
-  to: '0x0000000000000000000000000000000000000000', 
-  value: '0x00', 
-  data: '0x7f7465737432000000000000000000000000000000000000000000000000000000600057'
-}
-
-var tx = chain3.signTransaction(rawTx, privateKey);
-
-//console.log("Sending raw tx:", tx);
-//f889808609184e72a00082271094000000000000000000000000000000000000000080a47f74657374320000000000000000000000000000000000000000000000000000006000571ca08a8bbf888cfa37bbf0bb965423625641fc956967b81d12e23709cead01446075a01ce999b56a8a88504be365442ea61239198e23d1fce7d00fcfc5cd3b44b7215f
-
-chain3.mc.sendRawTransaction(tx, function(err, hash) {
-  if (!err)
-    console.log(hash); // "0x7f9fade1c0d57a7af66ab4ead79fade1c0d57a7af66ab4ead7c2c2eb7b11a91385"
 });
 ```
 
@@ -1443,7 +1420,7 @@ var result = chain3.mc.estimateGas({
     to: "0xc4abd0339eb8d57087278718986382264244252f", 
     data: "0xc6888fa10000000000000000000000000000000000000000000000000000000000000003"
 });
-console.log(result); // "1465"
+console.log(result); // "20465"
 ```
 
 ***
@@ -1834,6 +1811,11 @@ Encode a list of parameters array into HEX codes.
 ##### Example
 
 ```js
+var Chain3 = require('../index.js');
+var chain3 = new Chain3();
+
+
+// Test with list of parameters
 var types = ['int','string'];
 var args = [100, '4000'];
 
@@ -1864,7 +1846,7 @@ see [namereg](https://github.com/MOACChain/chain3.js/blob/master/example/namereg
 
 
 ```js
-var txHash = chain3.mc.sendIBANTransaction('0x00c5496aee77c1ba1f0854206a26dda82a81d6d8', 'XE66MOACXREGGAVOFYORK', 0x100);
+var txHash = chain3.mc.sendIBANTransaction('0x00c5496aee77c1ba1f0854206a26dda82a81d6d8', 'XE81ETHXREGGAVOFYORK', 0x100);
 ```
 
 Sends IBAN transaction from user account to destination IBAN address.
@@ -1890,8 +1872,8 @@ var i = new chain3.mc.iban("XE81ETHXREGGAVOFYORK");
 
 
 ```js
-var i = chain3.mc.iban.fromAddress('0xd814f2ac2c4ca49b33066582e4e97ebae02f2ab9');
-console.log(i.toString()); // 'XE72P8O19KRSWXUGDY294PZ66T4ZGF89INT
+var i = chain3.mc.iban.fromAddress('0x00c5496aee77c1ba1f0854206a26dda82a81d6d8');
+console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS
 ```
 
 ***
@@ -1900,8 +1882,8 @@ console.log(i.toString()); // 'XE72P8O19KRSWXUGDY294PZ66T4ZGF89INT
 
 
 ```js
-var i = chain3.mc.iban.fromBban('XE66MOACXREGGAVOFYORK');
-console.log(i.toString()); // "XE71XE66MOACXREGGAVOFYORK"
+var i = chain3.mc.iban.fromBban('ETHXREGGAVOFYORK');
+console.log(i.toString()); // "XE81ETHXREGGAVOFYORK"
 ```
 
 ***
@@ -1914,7 +1896,7 @@ var i = chain3.mc.iban.createIndirect({
   institution: "XREG",
   identifier: "GAVOFYORK"
 });
-console.log(i.toString()); // "XE66MOACXREGGAVOFYORK"
+console.log(i.toString()); // "XE81ETHXREGGAVOFYORK"
 ```
 
 ***
@@ -1923,13 +1905,13 @@ console.log(i.toString()); // "XE66MOACXREGGAVOFYORK"
 
 
 ```js
-var valid = chain3.mc.iban.isValid("XE66MOACXREGGAVOFYORK");
+var valid = chain3.mc.iban.isValid("XE81ETHXREGGAVOFYORK");
 console.log(valid); // true
 
-var valid2 = chain3.mc.iban.isValid("XE76MOACXREGGAVOFYORK");
+var valid2 = chain3.mc.iban.isValid("XE82ETHXREGGAVOFYORK");
 console.log(valid2); // false, cause checksum is incorrect
 
-var i = new chain3.mc.iban("XE66MOACXREGGAVOFYORK");
+var i = new chain3.mc.iban("XE81ETHXREGGAVOFYORK");
 var valid3 = i.isValid();
 console.log(valid3); // true
 
@@ -1941,7 +1923,7 @@ console.log(valid3); // true
 
 
 ```js
-var i = new chain3.mc.iban("XE66MOACXREGGAVOFYORK");
+var i = new chain3.mc.iban("XE81ETHXREGGAVOFYORK");
 var direct = i.isDirect();
 console.log(direct); // false
 ```
@@ -1952,7 +1934,7 @@ console.log(direct); // false
 
 
 ```js
-var i = new chain3.mc.iban("XE66MOACXREGGAVOFYORK");
+var i = new chain3.mc.iban("XE81ETHXREGGAVOFYORK");
 var indirect = i.isIndirect();
 console.log(indirect); // true
 ```
@@ -1963,9 +1945,9 @@ console.log(indirect); // true
 
 
 ```js
-var i = new chain3.mc.iban("XE66MOACXREGGAVOFYORK");
+var i = new chain3.mc.iban("XE81ETHXREGGAVOFYORK");
 var checksum = i.checksum();
-console.log(checksum); // "66"
+console.log(checksum); // "81"
 ```
 
 ***
@@ -1974,7 +1956,7 @@ console.log(checksum); // "66"
 
 
 ```js
-var i = new chain3.mc.iban("XE66MOACXREGGAVOFYORK");
+var i = new chain3.mc.iban("XE81ETHXREGGAVOFYORK");
 var institution = i.institution();
 console.log(institution); // 'XREG'
 ```
@@ -1985,7 +1967,7 @@ console.log(institution); // 'XREG'
 
 
 ```js
-var i = new chain3.mc.iban("XE66MOACXREGGAVOFYORK");
+var i = new chain3.mc.iban("XE81ETHXREGGAVOFYORK");
 var client = i.client();
 console.log(client); // 'GAVOFYORK'
 ```
@@ -1996,9 +1978,9 @@ console.log(client); // 'GAVOFYORK'
 
 
 ```js
-var i = new chain3.mc.iban('XE72P8O19KRSWXUGDY294PZ66T4ZGF89INT');
+var i = new chain3.mc.iban('XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS');
 var address = i.address();
-console.log(address); // 'd814f2ac2c4ca49b33066582e4e97ebae02f2ab9'
+console.log(address); // '00c5496aee77c1ba1f0854206a26dda82a81d6d8'
 ```
 
 ***
@@ -2007,6 +1989,162 @@ console.log(address); // 'd814f2ac2c4ca49b33066582e4e97ebae02f2ab9'
 
 
 ```js
-var i = new chain3.mc.iban('XE72P8O19KRSWXUGDY294PZ66T4ZGF89INT');
-console.log(i.toString()); // 'XE72P8O19KRSWXUGDY294PZ66T4ZGF89INT'
+var i = new chain3.mc.iban('XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS');
+console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
+```
+
+***
+
+<h4 id="chain3vnode_address">chain3.vnode.address </h4>
+
+
+```js
+chain3.setProvider(new chain3.providers.HttpProvider('http://localhost:8545'));
+console.log("VNODE:", chain3.vnode.address);
+```
+
+***
+
+<h4 id="vnode_scsservice">chain3.vnode.scsService </h4>
+
+
+```js
+console.log("VNODE service:", chain3.vnode.scsService);
+```
+
+***
+
+<h4 id="vnode_servicecfg">chain3.vnode.servicecfg </h4>
+
+
+```js
+console.log("VNODE servicecfg:", chain3.vnode.servicecfg);
+```
+
+
+***
+
+<h4 id="vnode_showtopublic">chain3.vnode.showToPublic </h4>
+
+
+```js
+console.log("VNODE showToPublic:", chain3.vnode.showToPublic);
+```
+
+
+***
+
+<h4 id="vnode_vnodeip">chain3.vnode.ip </h4>
+
+
+```js
+console.log("VNODE IP:", chain3.vnode.ip);
+```
+
+***
+
+<h4 id="scs_directcall">chain3.scs.directCall </h4>
+
+
+```js
+console.log("Get MicroChain constant call:", chain3.scs.directCall(tx));
+```
+
+***
+
+<h4 id="scs_getblock">chain3.scs.getBlock </h4>
+
+
+```js
+chain3.setScsProvider(new chain3.providers.HttpProvider('http://localhost:8548'));
+mlist = chain3.scs.getMicroChainList();
+console.log("SCS MicroChain List:", mlist);
+mcAddress=mlist[0];
+console.log("block 1:", chain3.scs.getBlock(mcAddress, '0x1'));
+```
+
+***
+
+<h4 id="scs_getblocklist">chain3.scs.getBlockList </h4>
+
+
+```js
+chain3.setScsProvider(new chain3.providers.HttpProvider('http://localhost:8548'));
+mlist = chain3.scs.getMicroChainList();
+console.log("SCS MicroChain List:", mlist);
+mcAddress=mlist[0];
+console.log("block 1:", chain3.scs.getBlock(mcAddress, '0x1', '0x5'));
+```
+
+***
+
+<h4 id="scs_getblocknumber">chain3.scs.getBlockNumber</h4>
+
+
+```js
+console.log("MicroChain block number:", chain3.scs.getBlockNumber('0xECd1e094Ee13d0B47b72F5c940C17bD0c7630326'));
+```
+
+***
+
+<h4 id="scs_getdappstate">chain3.scs.getDappState</h4>
+
+
+```js
+console.log("MicroChain status:", chain3.scs.getDappState('0xECd1e094Ee13d0B47b72F5c940C17bD0c7630326'));
+```
+
+***
+
+<h4 id="scs_getmicrochainlist">chain3.scs.getMicroChainList </h4>
+
+
+```js
+chain3.setScsProvider(new chain3.providers.HttpProvider('http://localhost:8548'));
+mlist = chain3.scs.getMicroChainList();
+console.log("SCS MicroChain List:", mlist);
+```
+
+***
+
+<h4 id="scs_getmicrochaininfo">chain3.scs.getMicroChainInfo </h4>
+
+
+```js
+chain3.setScsProvider(new chain3.providers.HttpProvider('http://localhost:8548'));
+minfo = chain3.scs.getMicroChainInfo('0xECd1e094Ee13d0B47b72F5c940C17bD0c7630326');
+console.log("SCS MicroChain Info:", minfo);
+```
+
+
+***
+
+<h4 id="scs_getnonce">chain3.scs.getNonce </h4>
+
+
+```js
+chain3.setScsProvider(new chain3.providers.HttpProvider('http://localhost:8548'));
+console.log("Account Nonce on MicroChain:", chain3.scs.getNonce('0xECd1e094Ee13d0B47b72F5c940C17bD0c7630326', '0x7d0cba876cb9da5fa310a54d29f4687f5dd93fd7'));
+```
+
+
+***
+
+<h4 id="scs_getscsid">chain3.scs.getScsid </h4>
+
+
+```js
+chain3.setScsProvider(new chain3.providers.HttpProvider('http://localhost:8548'));
+console.log("SCS ID:", chain3.scs.getScsid());
+```
+
+
+***
+
+<h4 id="scs_gettransactionreceipt">chain3.scs.getTransactionReceipt </h4>
+
+
+```js
+txreceipt = chain3. scs.getTransactionReceipt('0xECd1e094Ee13d0B47b72F5c940C17bD0c7630326','0x38c9536cc53920017fb5edeea80d181f52e1d52c75b194c8a08485ebe0ed538e');
+console.log("MicroChain TX Info:", txreceipt);
 ```
