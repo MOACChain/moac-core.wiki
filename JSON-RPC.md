@@ -2042,7 +2042,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getMicroChainInfo","params":
 
 #### scs_getNonce
 
-Returns the Dapp state on the MicroChain. 
+Returns the account nonce on the MicroChain. 
 
 ##### Parameters
 1. `String` - the address of the MicroChain that Dapp is on.

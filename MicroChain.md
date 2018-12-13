@@ -11,9 +11,18 @@ Workflow for MOAC MicroChain:
 
 ![moac_subchian](image/moac_subchain1.png)
 
-2018/07/31
+2018/11/15
 
-The SCS packages are ready and will be released on 2018/08/08 after the mainnet upgrade to Nuwa1.0.0.
+Nuwa v1.0.5:
+
+Nuwa v1.0.5 is a package released for both mainnet and testnet. It enable all the functionality of MicroChain and fixed a few issues discovered during the test. It provides JSON-RPC commands for the SCS server.
+
+2018/10/31
+
+Nuwa 1.0.4:
+
+This release is for testnet only. It fixed a few issues discovered during the test. It provides JSON-RPC commands for the SCS server in addition to nuwa1.0.3 RPC commands. A video tutorial can be found on MOAC youtube channel. For Linux and Windows platform, we provided both 386 and amd64 compilations.
+
 
 2018/06/30 
 
