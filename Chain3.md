@@ -3,8 +3,8 @@ name: Javascript API
 
 ---
 
-# Chain3 JavaScript API
-MOAC JavaScript API was built for MOAC chain. It was developed based on the Ethereum web3.js API routines and made some methods compatiable with the web3.js methods so the users can easily move their Ðapp to MOAC chain. In
+# Chain3 JavaScript library
+MOAC JavaScript library was built to communicate with MOAC chain through its JSON RPC APIs. It was developed based on the Ethereum web3.js API routines and made some methods compatiable with the web3.js methods so the users can easily move their Ðapp to MOAC chain. In
 Chain3 also supported additional methods for MOAC platform, such as VNODE and SCS methods.
 
 To make a Ðapp work on MOAC network, user should use the `chain3` object provided by the [chain3.js library](https://github.com/MOACChain/chain3). It communicates to a local MOAC  node through [JSON RPC](https://github.com/MOACChain/moac-core/wiki/JSON-RPC). chain3.js works with any MOAC VNODE and SCS, which exposes an RPC layer.

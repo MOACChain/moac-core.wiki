@@ -4,12 +4,40 @@ The SCS node is to support the MicroChain on the MOAC blockchain. It generates t
 
 MOAC is one of the first blockchain solutions to implement a unique MicroChain per Smart Contract, providing for efficiency and scalability beyond existing solutions.
 
-The MOAC Platform uses MicroChains to separate processing tasks and isolate blockchain functions from business logic for each individual smart contract. By providing each Smart Contract with its own unique MicroChain, it enables Smart Contracts to use a variety of consensus protocols and results in a wider range of potential business logic use cases. Developers have the freedom to select the consensus protocol that best fits their use case and determine the number of nodes allocated to a specific Smart Contract. All the states of the Smart Contract are saved inside the local MicroChain and can write data to the MotherChain as needed for finality
-This release is just a start version of MOAC microchain. It is still under development but we want you to try and taste it with us. It is for programmers only.
+The MOAC Platform uses MicroChains to separate processing tasks and isolate blockchain functions from business logic for each individual smart contract. By providing each Smart Contract with its own unique MicroChain, it enables Smart Contracts to use a variety of consensus protocols and results in a wider range of potential business logic use cases. Developers have the freedom to select the consensus protocol that best fits their use case and determine the number of nodes allocated to a specific Smart Contract. All the states of the Smart Contract are saved inside the local MicroChain and can write data to the MotherChain as needed for finality.
+
+We are working hard to improve the performance of MicroChains and make it easier for all the users.
+
+子链中文文档请看这个[链接](https://moacdocs-chn.readthedocs.io/zh_CN/latest)。
 
 Workflow for MOAC MicroChain:
 
 ![moac_subchian](image/moac_subchain1.png)
+
+2019/01/21
+
+SCS updated with enabling the cross-chain atomic swap of Moacs between MicroChains and MotherChain;
+Fixed the bug that MicroChain flush stop before DAPP deployed;
+
+2019/01/09
+
+SCS updated with enabling the cross-chain atomic swap of tokens between MicroChains and MotherChain;
+Support proxy server cache and added NotifySyncEvent in proxy server;
+
+2018/11/15
+
+* Fixed the bugs in HandleProposalDistribute and getCurNodeList  functions;
+* Modified the way to get account nonce;
+* In command line flags, changed 'rpc1' to 'rpcdebug', 'rpc2' to 'rpc';
+* Used 'rpccorsdomain' flag to control the domains from which to accept cross origin requests;
+* Added 'getBlockList' and 'getMicroChainInfo' methods;
+
+2018/10/30
+
+* Fixed an "out of gas" error when calling contract function using JSON-RPC calls
+* Fixed some issues found in the flush process;
+* Provided a new command options, user can use -h to see the new options ;
+* Added JSON-RPC rpc interfaces with new RPC commands:
 
 2018/09/30
 
