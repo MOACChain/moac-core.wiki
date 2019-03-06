@@ -4,7 +4,7 @@
 
 [JSON-RPC](http://www.jsonrpc.org/specification) is a stateless, light-weight remote procedure call (RPC) protocol. Primarily this specification defines several data structures and the rules around their processing. It is transport agnostic in that the concepts can be used within the same process, over sockets, over HTTP, or in many various message passing environments. It uses JSON ([RFC 4627](http://www.ietf.org/rfc/rfc4627.txt)) as data format.
 
-MOAC RPC API has some compatibility with ETHEREUM RPC API, 
+MOAC RPC API has some compatibility with ETHEREUM RPC APIs:
 
 | Server | Chain3 | Web3.js |
 |-------|:-------|:------------:|
@@ -16,7 +16,7 @@ MOAC RPC API has some compatibility with ETHEREUM RPC API,
 | vnode |vnode | - |
 | scs |scs | - |
 
-MOAC has two additional RPC commands (vnode and scs) for VNODE and SCS services. These RPCs are under developing and will be supported by Nuwa 1.0.4 version and later.
+MOAC has two additional RPC commands (vnode and scs) for VNODE and SCS services. These RPCs are under developing and are supported by Nuwa 1.0.4 version and later.
 
 ## JavaScript API
 
@@ -169,14 +169,19 @@ The examples assume a local MOAC node is running and connected to testnet (netwo
 	* [vnode_vnodeIP](#vnode_vnodeip)
 * scs
   * [scs_directCall](#scs_directcall)
+  * [scs_getBalance](#scs_getbalance)
   * [scs_getBlock](#scs_getblock)
+  * [scs_getBlockList](#scs_getblocklist)
   * [scs_getBlockNumber](#scs_getblocknumber)
   * [scs_getDappState](#scs_getdappstate)
   * [scs_getMicroChainList](#scs_getmicrochainlist)
   * [scs_getMicroChainInfo](#scs_getmicrochaininfo)
   * [scs_getNonce](#scs_getnonce)
   * [scs_getSCSId](#scs_getscsid)
+  * [scs_getTransactionByHash](#scs_gettransactionbyhash)
+  * [scs_getTransactionByNonce](#scs_gettransactionbynonce)
   * [scs_getTransactionReceipt](#scs_gettransactionreceipt)
+  * []
 
 
 ## JSON RPC API Reference
@@ -2098,9 +2103,9 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getSCSId","params":[],"id":1
 Returns the receipt of a transaction by transaction hash. Note That the receipt is not available for pending transactions. 
 
 ##### Parameters
-`String` - The MicroChain address.
-`String` - The transaction hash.
-`Function` - (optional) If you pass a callback the HTTP request is made asynchronous.
+1. `String` - The MicroChain address.
+1. `String` - The transaction hash.
+1. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous.
 
 ##### Returns
 
@@ -2117,4 +2122,169 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getTransactionReceipt","para
   "jsonrpc": "2.0",
   "result": {"logs":[{"address":"0x2328537bc943ab1a89fe94a4b562ee7a7b013634","topics":["0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef","0x000000000000000000000000a8863fc8ce3816411378685223c03daae9770ebb","0x0000000000000000000000007312f4b8a4457a36827f185325fd6b66a3f8bb8b"],"data":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGQ=","blockNumber":0,"transactionHash":"0x67bfaa5a704e77a31d5e7eb866f8c662fa8313a7882d13d0d23e377cd66d2a69","transactionIndex":0,"blockHash":"0x78f092ca81a891ad6c467caa2881d00d8e19c8925ddfd71d793294fbfc5f15fe","logIndex":0,"removed":false}],"logsBloom":"0x00000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000008000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000800000000000080000000000000000000000000002000000000000000000000000000000000000080100002000000000000000000000000000000000000000000000000000000000000000000000000000","status":"0x1","transactionHash":"0x67bfaa5a704e77a31d5e7eb866f8c662fa8313a7882d13d0d23e377cd66d2a69"}
 }
+```
+***
+
+#### scs_getTxRlt
+
+Returns the transaction result by address and nonce on the MicroChain. Note That the nonce is the nonce on the MicroChain. This nonce can be checked using scs_getNonce. 
+
+##### Parameters
+1. `String` - The MicroChain address.
+1. `String` - The address to be checked.
+1. `Int` - The nonce of the transaction.
+1. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous.
+
+##### Returns
+
+`Object` - A transaction receipt object, or null when no receipt was found:.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getTransactionByNonce","params":["0x299afff2da4a57e7e0a0a16bf626f8822b8a3158","0xa8863fc8ce3816411378685223c03daae9770ebb", 0],"id":101}' 'localhost:8545'
+
+// Result
+{
+  "id":101,
+  "jsonrpc": "2.0",
+  "result": {"logs":[{"address":"0x2328537bc943ab1a89fe94a4b562ee7a7b013634","topics":["0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef","0x000000000000000000000000a8863fc8ce3816411378685223c03daae9770ebb","0x0000000000000000000000007312f4b8a4457a36827f185325fd6b66a3f8bb8b"],"data":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGQ=","blockNumber":0,"transactionHash":"0x67bfaa5a704e77a31d5e7eb866f8c662fa8313a7882d13d0d23e377cd66d2a69","transactionIndex":0,"blockHash":"0x78f092ca81a891ad6c467caa2881d00d8e19c8925ddfd71d793294fbfc5f15fe","logIndex":0,"removed":false}],"logsBloom":"0x00000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000008000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000800000000000080000000000000000000000000002000000000000000000000000000000000000080100002000000000000000000000000000000000000000000000000000000000000000000000000000","status":"0x1","transactionHash":"0x67bfaa5a704e77a31d5e7eb866f8c662fa8313a7882d13d0d23e377cd66d2a69"}
+}
+```
+***
+
+#### scs_getTransactionByNonce
+
+Returns the transaction by address and nonce on the MicroChain. Note That the nonce is the nonce on the MicroChain. This nonce can be checked using scs_getNonce. 
+
+##### Parameters
+1. `String` - The MicroChain address.
+1. `String` - The address to be checked.
+1. `Int` - The nonce of the transaction.
+1. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous.
+
+##### Returns
+
+`Object` - A transaction receipt object, or null when no receipt was found:.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getTransactionByNonce","params":["0x299afff2da4a57e7e0a0a16bf626f8822b8a3158","0xa8863fc8ce3816411378685223c03daae9770ebb", 0],"id":101}' 'localhost:8545'
+
+// Result
+{
+  "id":101,
+  "jsonrpc": "2.0",
+  "result": {"logs":[{"address":"0x2328537bc943ab1a89fe94a4b562ee7a7b013634","topics":["0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef","0x000000000000000000000000a8863fc8ce3816411378685223c03daae9770ebb","0x0000000000000000000000007312f4b8a4457a36827f185325fd6b66a3f8bb8b"],"data":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGQ=","blockNumber":0,"transactionHash":"0x67bfaa5a704e77a31d5e7eb866f8c662fa8313a7882d13d0d23e377cd66d2a69","transactionIndex":0,"blockHash":"0x78f092ca81a891ad6c467caa2881d00d8e19c8925ddfd71d793294fbfc5f15fe","logIndex":0,"removed":false}],"logsBloom":"0x00000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000008000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000800000000000080000000000000000000000000002000000000000000000000000000000000000080100002000000000000000000000000000000000000000000000000000000000000000000000000000","status":"0x1","transactionHash":"0x67bfaa5a704e77a31d5e7eb866f8c662fa8313a7882d13d0d23e377cd66d2a69"}
+}
+```
+***
+
+#### scs_getTransactionByHash
+
+Returns the transaction by transaction hash. Note That the receipt is not available for pending transactions. 
+
+##### Parameters
+1. `String` - The MicroChain address.
+1. `String` - The transaction hash.
+1. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous.
+
+##### Returns
+
+`Object` - A transaction receipt object, or null when no receipt was found:.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getTransactionReceipt","params":["0x299afff2da4a57e7e0a0a16bf626f8822b8a3158","0x67bfaa5a704e77a31d5e7eb866f8c662fa8313a7882d13d0d23e377cd66d2a69"],"id":101}' 'localhost:8545'
+
+// Result
+{
+  "id":101,
+  "jsonrpc": "2.0",
+  "result": {"logs":[{"address":"0x2328537bc943ab1a89fe94a4b562ee7a7b013634","topics":["0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef","0x000000000000000000000000a8863fc8ce3816411378685223c03daae9770ebb","0x0000000000000000000000007312f4b8a4457a36827f185325fd6b66a3f8bb8b"],"data":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGQ=","blockNumber":0,"transactionHash":"0x67bfaa5a704e77a31d5e7eb866f8c662fa8313a7882d13d0d23e377cd66d2a69","transactionIndex":0,"blockHash":"0x78f092ca81a891ad6c467caa2881d00d8e19c8925ddfd71d793294fbfc5f15fe","logIndex":0,"removed":false}],"logsBloom":"0x00000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000008000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000800000000000080000000000000000000000000002000000000000000000000000000000000000080100002000000000000000000000000000000000000000000000000000000000000000000000000000","status":"0x1","transactionHash":"0x67bfaa5a704e77a31d5e7eb866f8c662fa8313a7882d13d0d23e377cd66d2a69"}
+}
+```
+***
+
+#### scs_getExchangeByAddress
+
+Returns the Withdraw/Deposit exchange records between MicroChain and MotherChain for a certain address. This command returns both the ongoing exchanges and processed exchanges. To check all the ongoing exchanges, please use scs_getExchangeInfo. 
+
+##### Parameters
+1. `String` - The MicroChain address.
+1. `String` - The address to be checked.
+1. `Int` - Index of Deposit records >= 0.
+1. `Int` - Number of Deposit records extracted.
+1. `Int` - Index of Depositing records >= 0.
+1. `Int` - Number of Depositing records extracted.
+1. `Int` - Index of Withdraw records >= 0.
+1. `Int` - Number of Withdraw records extracted.
+1. `Int` - Index of Withdrawing records >= 0.
+1. `Int` - Number of Withdrawing records extracted.
+1. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous.
+
+##### Returns
+
+`Object` - A JSON format object contains the token exchange info.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getExchangeByAddress","params":["0x2e4694875de2a7da9c3186a176c52760d58694e4","0xa8863fc8ce3816411378685223c03daae9770ebb", 0,10,0,10,0,10,0,10],"id":100}' localhost:8548
+
+// Result
+{"jsonrpc":"2.0","id":100,"result":{"DepositRecordCount":2,"DepositRecords":[null,null,{"DepositAmt":"0x18abedda5a37000","Deposittime":"0x5c7f03c4"},{"DepositAmt":"0x2bdbb64bc09000","Deposittime":"0x5c7e8aaa"}],"DepositingRecordCount":0,"DepositingRecords":null,"WithdrawRecordCount":0,"WithdrawRecords":null,"WithdrawingRecordCount":0,"WithdrawingRecords":null,"microchain":"0x2e4694875de2a7da9c3186a176c52760d58694e4","sender":"0xa8863fc8ce3816411378685223c03daae9770ebb"}}
+```
+***
+
+#### scs_getExchangeInfo
+
+Returns the ongoing Withdraw/Deposit exchanges between MicroChain and MotherChain. When a Withdraw/Deposit exchange is submitted, it won't be processed until next flush time. It can be checked using this command before the next flush. After flush, the exchange can be found using scs_getExchangeByAddress. 
+
+##### Parameters
+1. `String` - The MicroChain address.
+1. `String` - The transaction hash.
+1. `Int` - Index of Depositing records >= 0.
+1. `Int` - Number of Depositing records extracted.
+1. `Int` - Index of Withdrawing records >= 0.
+1. `Int` - Number of Withdrawing records extracted.
+`Function` - (optional) If you pass a callback the HTTP request is made asynchronous.
+
+##### Returns
+
+`Object` - A JSON format object contains the token exchange info.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getExchangeInfo","params":["0x2e4694875de2a7da9c3186a176c52760d58694e4",0,10,0,10],"id":101}' 'localhost:8545'
+
+// Result
+
+{"jsonrpc":"2.0","id":100,"result":{"DepositingRecordCount":0,"DepositingRecords":null,"WithdrawingRecordCount":0,"WithdrawingRecords":null,"microchain":"0x2e4694875de2a7da9c3186a176c52760d58694e4","scsid":"0x50c15fafb95968132d1a6ee3617e99cca1fcf059"}}
+```
+***
+
+#### scs_getTxpool
+
+Returns the ongoing transactions in the MicroChain. 
+
+##### Parameters
+1. `String` - The MicroChain address.
+1. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous.
+
+##### Returns
+
+`Object` - A JSON format object contains two fields pending and queued. Each of these fields are associative arrays, in which each entry maps an origin-address to a batch of scheduled transactions. These batches themselves are maps associating nonces with actual transactions.
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getTxpool","params":["0x2e4694875de2a7da9c3186a176c52760d58694e4"],"id":101}' 'localhost:8545'
+
+// Result
+
+{"jsonrpc":"2.0","id":100,"result":{"pending":{},"queued":{}}}
 ```
