@@ -178,8 +178,8 @@ The examples assume a local MOAC node is running and connected to testnet (netwo
   * [scs_getMicroChainInfo](#scs_getmicrochaininfo)
   * [scs_getNonce](#scs_getnonce)
   * [scs_getSCSId](#scs_getscsid)
-  * [scs_getTransactionReceipt](#scs_gettransactionreceipt)
-  * [scs_getTxRlt](#scs_gettxrlt)
+  * [scs_getReceiptByHash](#scs_getreceiptbyhash)
+  * [scs_getReceiptByNonce](#scs_getreceiptbynonce)
   * [scs_getTransactionByNonce](#scs_gettransactionbynonce)
   * [scs_getTransactionByHash](#scs_gettransactionbyhash)
   * [scs_getExchangeByAddress](#scs_getexchangebyaddress)
@@ -2101,7 +2101,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getSCSId","params":[],"id":1
 
 ***
 
-#### scs_getTransactionReceipt
+#### scs_getReceiptByHash
 
 Returns the receipt of a transaction by transaction hash. Note That the receipt is not available for pending transactions. 
 
@@ -2117,7 +2117,7 @@ Returns the receipt of a transaction by transaction hash. Note That the receipt 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getTransactionReceipt","params":["0x299afff2da4a57e7e0a0a16bf626f8822b8a3158","0x67bfaa5a704e77a31d5e7eb866f8c662fa8313a7882d13d0d23e377cd66d2a69"],"id":101}' 'localhost:8545'
+curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getReceiptByHash","params":["0x299afff2da4a57e7e0a0a16bf626f8822b8a3158","0x67bfaa5a704e77a31d5e7eb866f8c662fa8313a7882d13d0d23e377cd66d2a69"],"id":101}' 'localhost:8545'
 
 // Result
 {
@@ -2128,7 +2128,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getTransactionReceipt","para
 ```
 ***
 
-#### scs_getTxRlt
+#### scs_getReceiptByNonce
 
 Returns the transaction result by address and nonce on the MicroChain. Note That the nonce is the nonce on the MicroChain. This nonce can be checked using scs_getNonce. 
 
@@ -2145,7 +2145,7 @@ Returns the transaction result by address and nonce on the MicroChain. Note That
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getTransactionByNonce","params":["0x299afff2da4a57e7e0a0a16bf626f8822b8a3158","0xa8863fc8ce3816411378685223c03daae9770ebb", 0],"id":101}' 'localhost:8545'
+curl -X POST --data '{"jsonrpc":"2.0","method":"scs_getReceiptByNonce","params":["0x299afff2da4a57e7e0a0a16bf626f8822b8a3158","0xa8863fc8ce3816411378685223c03daae9770ebb", 0],"id":101}' 'localhost:8545'
 
 // Result
 {

@@ -25,6 +25,7 @@ MOAC旨在提供一种可扩展且有弹性的区块链，支持基于分层结�
 ## 子链应用 
 
 [FileStorm](https://github.com/MOACChain/moac-core/wiki/FileStorm)
+[子链部署教程](https://moacdocs-chn.readthedocs.io/zh_CN/latest/subchain/index.html)
 
 
 
