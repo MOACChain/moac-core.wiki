@@ -871,7 +871,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"mc_getCode","params":["0xa94f537
 
 #### mc_sign
 
-The sign method calculates an MOAC specific signature with: `sign(keccak256("\x19MOAC Signed Message:\n" + len(message) + message)))`.
+The sign method calculates an MOAC specific signature with: `sign(keccak256("\x19MoacNode Signed Message:\n" + len(message) + message)))`.
 
 By adding a prefix to the message makes the calculated signature recognisable as an MOAC specific signature. This prevents misuse where a malicious DApp can sign arbitrary data (e.g. transaction) and use the signature to impersonate the victim.
 
@@ -1930,7 +1930,7 @@ Returns information about multiple MicroChain blocks by block number.
 
 ##### Returns
 
-`OBJ` - object of the blocks on the MicroChain.
+`DATA` - Array of the block infromation on the MicroChain.
 
 ##### Example
 
@@ -1953,7 +1953,7 @@ Returns the number of most recent block on the MicroChain.
 
 ##### Returns
 
-`NUMBER` - integer of the current block number the client is on.
+`QUANTITY` - integer of the current block number the client is on.
 
 ##### Example
 ```js
@@ -1979,7 +1979,7 @@ Returns the Dapp state on the MicroChain.
 
 ##### Returns
 
-`Number` - 0, no DAPP is deployed on the MicroChain; 1, DAPP is deployed on the MicroChain.
+`QUANTITY` - 0, no DAPP is deployed on the MicroChain; 1, DAPP is deployed on the MicroChain.
 
 ##### Example
 ```js
@@ -2108,7 +2108,6 @@ Returns the receipt of a transaction by transaction hash. Note That the receipt 
 ##### Parameters
 1. `String` - The MicroChain address.
 1. `String` - The transaction hash.
-1. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous.
 
 ##### Returns
 
@@ -2136,7 +2135,6 @@ Returns the transaction result by address and nonce on the MicroChain. Note That
 1. `String` - The MicroChain address.
 1. `String` - The address to be checked.
 1. `Int` - The nonce of the transaction.
-1. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous.
 
 ##### Returns
 
@@ -2167,7 +2165,6 @@ Returns the transaction by address and nonce on the MicroChain. Note That the no
 1. `String` - The MicroChain address.
 1. `String` - The address to be checked.
 1. `Int` - The nonce of the transaction.
-1. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous.
 
 ##### Returns
 
@@ -2194,7 +2191,6 @@ Returns the transaction by transaction hash. Note That the receipt is not availa
 ##### Parameters
 1. `String` - The MicroChain address.
 1. `String` - The transaction hash.
-1. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous.
 
 ##### Returns
 
@@ -2229,7 +2225,6 @@ Returns the Withdraw/Deposit exchange records between MicroChain and MotherChain
 1. `Int` - Number of Withdraw records extracted.
 1. `Int` - Index of Withdrawing records >= 0.
 1. `Int` - Number of Withdrawing records extracted.
-1. `Function` - (optional) If you pass a callback the HTTP request is made asynchronous.
 
 ##### Returns
 

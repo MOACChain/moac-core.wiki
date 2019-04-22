@@ -153,12 +153,16 @@ balance.plus(21).toString(10); // toString(10) converts it to a number string, b
   	  * [directCall](#scs_directcall)
   	  * [getBlock](#scs_getblock)
   	  * [getBlockNumber](#scs_getblocknumber)
-  	  * [getDappState](#scs_getdappstate)
+  	  * [getDappList](#scs_getdapplist)
+      * [getDappState](#scs_getdappstate)
   	  * [getMicroChainList](#scs_getmicrochainlist)
   	  * [getMicroChainInfo](#scs_getmicrochaininfo)
   	  * [getNonce](#scs_getnonce)
   	  * [getSCSId](#scs_getscsid)
-  	  * [getTransactionReceipt](#scs_gettransactionreceipt)
+  	  * [getTransactionByHash](#scs_gettransactionreceiptbyhash)
+      * [getTransactionByNonce](#scs_gettransactionreceiptbynonce)
+      * [getReceiptByHash](#scs_getreceiptbyhash)
+      * [getReceiptByNonce](#scs_getreceiptbynonce)
 
 ### Usage
 ***

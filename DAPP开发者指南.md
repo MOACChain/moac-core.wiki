@@ -4,7 +4,7 @@
 DAPP用户使用子链的前提是有足够多的SCS矿工已经注册进了SCS子链矿池。
 DAPP用户需要准备自己业务逻辑的智能合约。
 
-### B1、部署子链控制合约subchainbase
+### 部署子链控制合约subchainbase
 子链控制合约subchainbase是DAPP用户使用子链的基本工具，其提供子链运行前和运行中的一些必要接口。通常来说，子链控制合约subchainbase需要修改相应的内容如下：
 1. 参数proto：通过官方渠道获取到子链矿池合约subchainprotocolbase的地址，复制粘贴到此变量；
 2. 参数vnodeProtocolBaseAddr：通过官方渠道获取到代理智能合约vnodeprotocolbase的地址，复制粘贴到此变量；
