@@ -21,14 +21,7 @@ Mother Of All Chains (MOAC) is to design a scalable and resilient Blockchain tha
 
 ### ÐApp Examples
 
-Global DAPP
 
-[ERC20](https://github.com/MOACChain/moac-core/wiki/ERC20)
+[最新中文文档](https://moacdocs-chn.readthedocs.io/zh_CN/latest/)
 
-[ERC721](https://github.com/MOACChain/moac-core/wiki/ERC721)
-
-
-MicroChain DAPP
-
-[FileStorm](https://github.com/MOACChain/moac-core/wiki/FileStorm)
-
+[Newest English Documentation](https://moac-docs.readthedocs.io/en/latest)
