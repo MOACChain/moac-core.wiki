@@ -14,7 +14,7 @@
 - [MOAC JSON-RPC](https://github.com/MOACChain/moac-core/wiki/JSON-RPC)
 - [Chain3 JavaScript lib](https://github.com/MOACChain/chain3)
 - [Chain3 Python lib](https://github.com/MOACChain/moac-core/wiki/Chain3PythonLibrary)
-- [Get Testnet MOAC](https://github.com/MOACChain/moac-core/issues/1)
+- [Get Testnet MOAC](https://faucet.moacchina.com/)
 
 **DAPP Examples**
 
