@@ -1,4 +1,4 @@
-## [子链中文页面](https://github.com/MOACChain/moac-core/wiki/子链)
+## [应用链中文页面](https://github.com/MOACChain/moac-core/wiki/应用链)
 
 The SCS node is to support the MicroChain on the MOAC blockchain. 
 
@@ -11,24 +11,79 @@ Workflow for MOAC MicroChain:
 
 ![moac_subchian](image/moac_subchain1.png)
 
-2018/11/15
+### 2019/07/01 [Nuwa v1.0.10](https://github.com/MOACChain/moac-core/releases/tag/v1.0.10)
 
-Nuwa v1.0.5:
+Nuwa v1.0.10 runs on testnets only. It is used to test new algorithms on MicroChains:
+
+Allow multiple contracts to be deployed on one MicroChain;
+Enable new data structure supports in SCS RPCdebug APIs;
+Enable new JSON-RPC methods in SCS to work with MicroChain and DAPPs;
+
+### 2019/06/01 [Nuwa v1.0.9](https://github.com/MOACChain/moac-core/releases/tag/1.0.9)
+
+Nuwa v1.0.9 runs on both mainnet and testnet to support Multiple contracts on MicroChains:
+
+Allow multiple contracts to be deployed on one MicroChain;
+Enable new data structure supports in SCS RPCdebug APIs;
+Enable new JSON-RPC methods in SCS to work with MicroChain and DAPPs;
+Optimized txpool handling of MicroChain flushing process.
+Updated bootnodes to improve the P2P connections;
+The contracts used to generate MicroChains are also updated to the latest version with ASM and AST supports;
+Added scripts to launch the MicroChains for both ASM and AST;
+
+### 2019/03/06 [Nuwa v1.0.8](https://github.com/MOACChain/moac-core/releases/tag/1.0.8)
+
+Nuwa v1.0.8 only runs on testnet and is used to test the new Multiple contracts on MicroChain:
+
+Allow multiple contracts to be deployed on one MicroChain;
+Enable new RPCdebug methods in SCS to work with MicroChain and DAPPs;
+Enable new JSON-RPC methods in SCS to work with MicroChain and DAPPs;
+Added bootnodes to improve the P2P connections;
+
+### 2019/01/03 [Nuwa v1.0.7](https://github.com/MOACChain/moac-core/releases/tag/v1.0.7)
+
+Nuwa v1.0.7 is a package released to use cross chain service between MotherChain and MicroChain.
+It optimized the MicroChain service with:
+
+Enable the fast deposit to MicroChain from MotherChain and increase the flush limit larger than 500;
+Optimized the via reward model;
+Added express Smart Contract channel for white list;
+Fixed the bug that MicroChain flush stop before DAPP deployed;
+Provide a Atomic Swap of Moac (ASM) in addition to Atomic Swap of Token (AST).Enabled the atomic swap of tokens and MOACs between MicroChains and MotherChain;
+Added compiled binaries for ARM linux;
+Added more bootnodes for testnet to provide better service.
+
+### 2019/01/03 [Nuwa v1.0.6](https://github.com/MOACChain/moac-core/releases/tag/v1.0.6):
+
+Nuwa v1.0.6 is a package released for both mainnet and testnet.
+It enable the cross-chain atomic swap of tokens between MicroChains and MotherChain.
+To use the atomic swap of tokens(AST), user needs to deploy the MicroChain with SubChainBaseAST.sol and other smart contracts released in v1.0.6. User also needs to implement the AST in their DAPP with the smart contract template dappbase.sol and launch it in the MicroChain.
+
+
+### 2018/11/15 [Nuwa v1.0.5](https://github.com/MOACChain/moac-core/releases/tag/v1.0.5):
 
 Nuwa v1.0.5 is a package released for both mainnet and testnet. It enable all the functionality of MicroChain and fixed a few issues discovered during the test. It provides JSON-RPC commands for the SCS server.
 
-2018/10/31
-
-Nuwa 1.0.4:
+### 2018/10/31 [Nuwa 1.0.4](https://github.com/MOACChain/moac-core/releases/tag/v1.0.4):
 
 This release is for testnet only. It fixed a few issues discovered during the test. It provides JSON-RPC commands for the SCS server in addition to nuwa1.0.3 RPC commands. A video tutorial can be found on MOAC youtube channel. For Linux and Windows platform, we provided both 386 and amd64 compilations.
 
+### 2018/10/31 [Nuwa 1.0.3]
 
-2018/06/30 
+### 2018/10/31 [Nuwa 1.0.2](https://github.com/MOACChain/moac-core/releases/tag/v1.0.2)
+
+MOAC mainnet chain moved successfully from Pangu to Nuwa after block number 647,200. The VNODE and SCS clients release today can be used to build MicroChain and enable the MicroChain mining in both testnet and mainnet.
+To help the developers to try the SCS mining, we has a website providing information in the testnet, please check Testnet MicroChain Information and Instructions to start SCS.
+
+### 2018/10/31 [Nuwa 1.0.0](https://github.com/MOACChain/moac-core/releases/tag/v1.0.0)
+After a year of hard work from the developers, we proudly release Moac client 1.0.0: Nuwa! This release, developed in Go language, fits into our roadmap with a fully functional Vnode and SCS to run MicroChain on the MOAC blockchain.
+To make a smooth transition from Pangu to Nuwa, we will release SCS clients and enable the MicroChain mining one week after Nuwa release, at mainnet block number 647,200, which will likely occur between 0:00 and 1:00 UTC on Wednesday, August, 8th 2018.
+
+### 2018/06/30 [Pangu 0.8.4](https://github.com/MOACChain/moac-core/releases/tag/v0.8.4)
 
 We released the test packages for testnet 101.
 
-2018/05/22 
+### 2018/05/22 [PIZZA DAY](https://github.com/MOACChain/moac-core/releases/tag/v0.8.3)
 
 We released a package Only running at a single node mode for easy debugging. It contains both vnode and scs executables and necessary files
 
@@ -70,12 +125,12 @@ DAPP developers/users only use SubchainBase and DAPP smart contrat.
 
 **MicroDesign info**
 
-[SubChainBase](https://github.com/MOACChain/moac-core/wiki/部署子链合约)
+[SubChainBase](https://github.com/MOACChain/moac-core/wiki/部署应用链合约)
 
 [SCS node selection](https://github.com/MOACChain/moac-core/wiki/MicroChainSCSSelection)
 
-[SCS creation](https://github.com/MOACChain/moac-core/wiki/子链创建过程)
+[SCS creation](https://github.com/MOACChain/moac-core/wiki/应用链创建过程)
 
-[SCS running](https://github.com/MOACChain/moac-core/wiki/子链运行流程)
+[SCS running](https://github.com/MOACChain/moac-core/wiki/应用链运行流程)
 
-[SCS flushing](https://github.com/MOACChain/moac-core/wiki/子链刷新过程)
+[SCS flushing](https://github.com/MOACChain/moac-core/wiki/应用链刷新过程)
