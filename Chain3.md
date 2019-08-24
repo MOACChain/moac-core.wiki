@@ -143,6 +143,17 @@ balance.plus(21).toString(10); // toString(10) converts it to a number string, b
       * [client](#chain3mcibanclient)
       * [address](#chain3mcibanaddress)
       * [toString](#chain3mcibantostring)
+    * [admin](#chain3admin)
+      * [addPeer](#admin_addPeer)
+      * [datadir](#admin_datadir)
+      * [nodeInfo](#admin_nodeInfo)
+      * [peers](#admin_peers)
+      * [stopRPC](#admin_stopRPC)
+      * [startRPC](#admin_startRPC)
+    * [txpool](#chain3txpool)
+      * [content](#txpool_content)
+      * [status](#txpool_status)
+      * [inspect](#txpool_inspect)
   	* [vnode](#chain3vnode)
 	  	* [vnodeAddress](#chain3vnode_address)
   		* [scsService](#vnode_scsservice)
@@ -165,17 +176,7 @@ balance.plus(21).toString(10); // toString(10) converts it to a number string, b
       * [getExchangeByAddress](#scs_getexchangebyaddress)
       * [getExchangeInfo](#scs_getexchangeinfo)    
       * [getTxpool](#scs_gettxpool)   
-    * [admin](#chain3admin)
-      * [addPeer](#admin_addPeer)
-      * [datadir](#admin_datadir)
-      * [nodeInfo](#admin_nodeInfo)
-      * [peers](#admin_peers)
-      * [stopRPC](#admin_stopRPC)
-      * [startRPC](#admin_startRPC)
-    * [txpool](#chain3txpool)
-      * [content](#txpool_content)
-      * [status](#txpool_status)
-      * [inspect](#txpool_inspect)
+
 
 ### Usage
 ***
@@ -2008,6 +2009,175 @@ console.log(address); // '00c5496aee77c1ba1f0854206a26dda82a81d6d8'
 ```js
 var i = new chain3.mc.iban('XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS');
 console.log(i.toString()); // 'XE7338O073KYGTWWZN0F2WZ0R8PX5ZPPZS'
+```
+
+***
+
+<h4 id="chain3admin_addPeer">chain3.admin.addPeer </h4>
+
+Add a Peer into the current network. Require the VNODE open admin API.
+The addPeer administrative method requests adding a new remote node to the list of tracked static nodes. The node will try to maintain connectivity to these nodes at all times, reconnecting every once in a while if the remote connection goes down.
+
+The method accepts a single argument, the enode URL of the remote peer to start tracking and returns a BOOL indicating whether the peer was accepted for tracking or some error occurred.
+
+```js
+console.log("admin addpeer", chain3.admin.addPeer("enode://9f562d54e0ec6764514592615780838bfe051f1930696c86917013c6304ea92ba4f1371fdedf886da38238d79dc8fe62318b16d85f926351079a815d27a064b4@144.168.43.133:30333")); // true
+
+```
+
+***
+
+<h4 id="chain3admin_datadir">chain3.admin.datadir </h4>
+
+The datadir administrative property can be queried for the absolute path the running VNODE currently uses to store all its databases.
+
+```js
+console.log("admin datadir", chain3.admin.datadir);
+
+//admin datadir /Users/admin/go/src/github.com/testnet
+
+```
+
+***
+
+<h4 id="chain3admin_nodeInfo">chain3.admin.nodeInfo </h4>
+
+The nodeInfo administrative property can be queried for all the information known about the running VNODE at the networking granularity. These include general information about the node itself as a participant of the P2P overlay protocol, as well as specialized information added by each of the running application protocols (e.g. mc, les, shh, bzz).
+
+```js
+console.log("admin nodeInfo", chain3.admin.nodeInfo);
+
+//admin nodeInfo { id: 'a6f486af99679e00ec1a2bf77304e8c7f183987c8138a7c515a08ee42c5bebbda9f01474d43ba7176f891989dbdb78a6cbade67a941e6c2d5a83751039adba36',
+  // name: 'Moac/v1.0.10-rc-89f6ab9c/darwin-amd64/go1.10',
+  // enode: 'enode://a6f486af99679e00ec1a2bf77304e8c7f183987c8138a7c515a08ee42c5bebbda9f01474d43ba7176f891989dbdb78a6cbade67a941e6c2d5a83751039adba36:30336?servicecfgport=:50062&showtopublic=true&beneficialaddress=&ip=',
+  // ip: '71.***.***.***',
+  // ports: { discovery: 30336, listener: 30336 },
+  // listenAddr: '[::]:30336',
+  // protocols: 
+  //  { mc: 
+  //     { network: 106,
+  //       difficulty: 1476985363965,
+  //       genesis: '0x4e2972df43453f5b658656de1f2af40866b6d86b4e11b0c49eb1fc1a854d9796',
+  //       head: '0x941bb3a1c9a8a26e0bc2f747c2a7ea805135e1e995464957aa7e09814a1575d7' } } }
+
+```
+
+***
+
+<h4 id="chain3admin_peers">chain3.admin.peers </h4>
+
+The peers administrative property can be queried for all the information known about the connected remote nodes at the networking granularity. These include general information about the nodes themselves as participants of the P2P overlay protocol, as well as specialized information added by each of the running application protocols (e.g. eth, les, shh, bzz).
+
+```js
+console.log("admin peers", chain3.admin.peers);
+
+//admin peers [ { id: '089554d6929600b9c70bbd6e1c12594697d0aec43127b9b29c6eb96faf06884fd284f56c3de64155d65e540b59a43f4fd07d8802b4b5e95b2922531e6096c2d5',
+  //   name: 'Moac/v1.0.9-rc-c5e47f69/linux-amd64/go1.11',
+  //   caps: [ 'mc/62', 'mc/63' ],
+  //   network: 
+  //    { localAddress: '192.168.1.169:55681',
+  //      remoteAddress: '52.15.143.41:30333' },
+  //   protocols: { mc: [Object] } },
+  // { id: '271c55ef39be9208e6ad75c935061412b39e51dd97a8e4dbba7d358e91132fd7c79ee687228edea3fd9c833b6ce9c365365aa526999956914d7ac81d00576e76',
+  //   name: 'Moac/v1.0.9-rc-c5e47f69/linux-amd64/go1.11',
+  //   caps: [ 'mc/62', 'mc/63' ],
+  //   network: 
+  //    { localAddress: '192.168.1.169:55680',
+  //      remoteAddress: '18.217.180.94:30333' },
+  //   protocols: { mc: [Object] } } ]
+
+```
+
+***
+
+<h4 id="chain3admin_stopRPC">chain3.admin.stopRPC </h4>
+
+The stopRPC administrative method closes the currently open HTTP RPC endpoint. As the node can only have a single HTTP endpoint running, this method takes no parameters, returning a boolean whether the endpoint was closed or not.
+
+```js
+console.log("admin stopRPC", chain3.admin.stopRPC());//true
+
+```
+
+***
+
+<h4 id="chain3admin_startRPC">chain3.admin.startRPC </h4>
+
+The startRPC administrative method starts an HTTP based JSON RPC API webserver to handle client requests. All the parameters are optional:
+
+- host: network interface to open the listener socket on (defaults to "localhost")
+- port: network port to open the listener socket on (defaults to 8545)
+- cors: cross-origin resource sharing header to use (defaults to "")
+- apis: API modules to offer over this interface (defaults to "mc,net,admin")
+
+The method returns a boolean flag specifying whether the HTTP RPC listener was opened or not. Please note, only one HTTP endpoint is allowed to be active at any time.
+
+Though this is a admin method in the console, it's not good to use it through HTTP RPC.
+Since this method cannot be used when RPC port is not open and it cannot be used to override existing port.
+
+```js
+console.log("admin startRPC", chain3.admin.startRPC("127.0.0.1", 8545));
+
+```
+
+***
+
+<h4 id="chain3txpool_content">chain3.txpool.content </h4>
+
+The content inspection property can be queried to list the exact details of all the transactions currently pending for inclusion in the next block(s), as well as the ones that are being scheduled for future execution only.
+
+The result is an object with two fields pending and queued. Each of these fields are associative arrays, in which each entry maps an origin-address to a batch of scheduled transactions. These batches themselves are maps associating nonces with actual transactions.
+
+Please note, there may be multiple transactions associated with the same account and nonce. This can happen if the user broadcast mutliple ones with varying gas allowances (or even complerely different transactions).
+
+```js
+console.log("txpool content", chain3.txpool.content);
+
+```
+
+***
+
+<h4 id="chain3txpool_status">chain3.txpool.status </h4>
+
+The status inspection property can be queried for the number of transactions currently pending for inclusion in the next block(s), as well as the ones that are being scheduled for future execution only.
+
+The result is an object with two fields pending and queued, each of which is a counter representing the number of transactions in that particular state.
+
+```js
+console.log("txpool status", chain3.txpool.status);
+
+// {
+//   pending: 10,
+//   queued: 7
+// }
+
+```
+
+***
+
+<h4 id="chain3txpool_inspect">chain3.txpool.inspect </h4>
+
+The inspect inspection property can be queried to list a textual summary of all the transactions currently pending for inclusion in the next block(s), as well as the ones that are being scheduled for future execution only. This is a method specifically tailored to developers to quickly see the transactions in the pool and find any potential issues.
+
+The result is an object with two fields pending and queued. Each of these fields are associative arrays, in which each entry maps an origin-address to a batch of scheduled transactions. These batches themselves are maps associating nonces with transactions summary strings.
+
+Please note, there may be multiple transactions associated with the same account and nonce. This can happen if the user broadcast mutliple ones with varying gas allowances (or even complerely different transactions).
+
+```js
+console.log("txpool inspect", chain3.txpool.inspect);
+
+{
+  pending: {
+    0x26588a9301b0428d95e6fc3a5024fce8bec12d51: {
+      31813: ["0x3375ee30428b2a71c428afa5e89e427905f95f7e: 0 sha + 500000 × 20000000000 gas"]
+    },......
+  },
+  queued: {
+    ......
+  }
+}
+
+
 ```
 
 ***
