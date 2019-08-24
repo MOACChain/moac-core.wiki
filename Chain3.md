@@ -3,8 +3,8 @@ name: Javascript API
 
 ---
 
-# Chain3 JavaScript library
-MOAC JavaScript library was built to communicate with MOAC chain through its JSON RPC APIs. It was developed based on the Ethereum web3.js API routines and made some methods compatiable with the web3.js methods so the users can easily move their Ðapp to MOAC chain. In
+# Chain3 JavaScript API
+MOAC JavaScript API was built for MOAC chain. It was developed based on the Ethereum web3.js API routines and made some methods compatiable with the web3.js methods so the users can easily move their Ðapp to MOAC chain. In
 Chain3 also supported additional methods for MOAC platform, such as VNODE and SCS methods.
 
 To make a Ðapp work on MOAC network, user should use the `chain3` object provided by the [chain3.js library](https://github.com/MOACChain/chain3). It communicates to a local MOAC  node through [JSON RPC](https://github.com/MOACChain/moac-core/wiki/JSON-RPC). chain3.js works with any MOAC VNODE and SCS, which exposes an RPC layer.
@@ -153,16 +153,29 @@ balance.plus(21).toString(10); // toString(10) converts it to a number string, b
   	  * [directCall](#scs_directcall)
   	  * [getBlock](#scs_getblock)
   	  * [getBlockNumber](#scs_getblocknumber)
-  	  * [getDappList](#scs_getdapplist)
-      * [getDappState](#scs_getdappstate)
+  	  * [getDappState](#scs_getdappstate)
   	  * [getMicroChainList](#scs_getmicrochainlist)
   	  * [getMicroChainInfo](#scs_getmicrochaininfo)
   	  * [getNonce](#scs_getnonce)
   	  * [getSCSId](#scs_getscsid)
-  	  * [getTransactionByHash](#scs_gettransactionreceiptbyhash)
-      * [getTransactionByNonce](#scs_gettransactionreceiptbynonce)
+  	  * [getTransactionByHash](#scs_gettransactionbyhash)
+      * [getTransactionByNonce](#scs_gettransactionbynonce)      
       * [getReceiptByHash](#scs_getreceiptbyhash)
-      * [getReceiptByNonce](#scs_getreceiptbynonce)
+      * [getReceiptByNonce](#scs_getreceiptbynonce)    
+      * [getExchangeByAddress](#scs_getexchangebyaddress)
+      * [getExchangeInfo](#scs_getexchangeinfo)    
+      * [getTxpool](#scs_gettxpool)   
+    * [admin](#chain3admin)
+      * [addPeer](#admin_addPeer)
+      * [datadir](#admin_datadir)
+      * [nodeInfo](#admin_nodeInfo)
+      * [peers](#admin_peers)
+      * [stopRPC](#admin_stopRPC)
+      * [startRPC](#admin_startRPC)
+    * [txpool](#chain3txpool)
+      * [content](#txpool_content)
+      * [status](#txpool_status)
+      * [inspect](#txpool_inspect)
 
 ### Usage
 ***
@@ -2145,10 +2158,284 @@ console.log("SCS ID:", chain3.scs.getScsid());
 
 ***
 
-<h4 id="scs_gettransactionreceipt">chain3.scs.getTransactionReceipt </h4>
+<h4 id="scs_getReceiptByHash">chain3.scs.getReceiptByHash </h4>
+
+Returns the receipt of a transaction by transaction hash. Note That the
+receipt is not available for pending transactions.
+
+##### Parameters
+
+1. ``String`` - The MicroChain address. 
+2. ``String`` - The transaction hash.
+
+##### Callback return
+
+
+``Object`` - A transaction receipt object, or ``null`` when no receipt
+was found:
+
+-  ``transactionHash``: ``DATA``, 32 Bytes - hash of the transaction.
+-  ``transactionIndex``: ``QUANTITY`` - integer of the transactions
+   index position in the block.
+-  ``blockHash``: ``DATA``, 32 Bytes - hash of the block where this
+   transaction was in.
+-  ``blockNumber``: ``QUANTITY`` - block number where this transaction
+   was in.
+
+-  ``contractAddress``: ``DATA``, 20 Bytes - The contract address
+   created, if the transaction was a contract creation, otherwise
+   ``null``.
+-  ``logs``: ``Array`` - Array of log objects, which this transaction
+   generated.
+-  ``logsBloom``: ``DATA``, 256 Bytes - Bloom filter for light clients
+   to quickly retrieve related logs.
+- ``failed``: ``Boolean`` - ``true`` if the filter was successfully uninstalled,
+otherwise ``false``.
+-  ``status``: ``QUANTITY`` either ``1`` (success) or ``0`` (failure)
+
+
+##### Example
 
 
 ```js
-txreceipt = chain3. scs.getTransactionReceipt('0xECd1e094Ee13d0B47b72F5c940C17bD0c7630326','0x38c9536cc53920017fb5edeea80d181f52e1d52c75b194c8a08485ebe0ed538e');
-console.log("MicroChain TX Info:", txreceipt);
+
+    // Request
+    var mclist = chain3.scs.getMicroChainList(); //find the MicroChain on the SCS
+    mcAddress = mclist[0]; //locate the 1st MicroChain
+    txhash1="0x688456221f7729f5c2c17006bbe4df163d09bea70c1a1ebb66b9b53ca10563df";
+    console.log("TX Receipt:", chain3.scs.getReceiptByHash(mcAddress, txhash1));
+
+    // Result
+    {
+      "id":101,
+      "jsonrpc": "2.0",
+      "result": {contractAddress: '0x0a674edac2ccd47ae2a3197ea3163aa81087fbd1',
+  failed: false,"logs":[{"address":"0x2328537bc943ab1a89fe94a4b562ee7a7b013634","topics":["0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef","0x000000000000000000000000a8863fc8ce3816411378685223c03daae9770ebb","0x0000000000000000000000007312f4b8a4457a36827f185325fd6b66a3f8bb8b"],"data":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGQ=","blockNumber":0,"transactionHash":"0x67bfaa5a704e77a31d5e7eb866f8c662fa8313a7882d13d0d23e377cd66d2a69","transactionIndex":0,"blockHash":"0x78f092ca81a891ad6c467caa2881d00d8e19c8925ddfd71d793294fbfc5f15fe","logIndex":0,"removed":false}],"logsBloom":"0x00000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000008000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000800000000000080000000000000000000000000002000000000000000000000000000000000000080100002000000000000000000000000000000000000000000000000000000000000000000000000000","status":"0x1","transactionHash":"0x67bfaa5a704e77a31d5e7eb866f8c662fa8313a7882d13d0d23e377cd66d2a69"}
+    }
 ```
+
+***
+
+<h4 id="scs_getReceiptByNonce">chain3.scs.getReceiptByNonce </h4>
+
+Returns the transaction result by address and nonce on the MicroChain. Note That the nonce is the nonce on the MicroChain. This nonce can be checked using scs_getNonce. 
+
+##### Parameters
+
+
+1. ``String`` - The MicroChain address. 
+1. ``String`` - The transaction nonce.
+1. ``QUANTITY`` - The nonce of the transaction.
+
+##### Returns
+
+``Object`` - A transaction receipt object, or null when no receipt was
+found:.
+
+##### Example
+
+```js
+    // Request
+    var mclist = chain3.scs.getMicroChainList(); //find the MicroChain on the SCS
+    mcAddress = mclist[0]; //locate the 1st MicroChain
+    tAddress="0xf6a36118751c50f8932d31d6d092b11cc28f2258";
+    console.log("SCS receipt:", chain3.scs.getReceiptByNonce(mcAddress, tAddress, 0));
+
+    // Result
+    SCS receipt: {contractAddress: '0x0a674edac2ccd47ae2a3197ea3163aa81087fbd1',
+  failed: false,"logs":[{"address":"0x2328537bc943ab1a89fe94a4b562ee7a7b013634","topics":["0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef","0x000000000000000000000000a8863fc8ce3816411378685223c03daae9770ebb","0x0000000000000000000000007312f4b8a4457a36827f185325fd6b66a3f8bb8b"],"data":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGQ=","blockNumber":0,"transactionHash":"0x67bfaa5a704e77a31d5e7eb866f8c662fa8313a7882d13d0d23e377cd66d2a69","transactionIndex":0,"blockHash":"0x78f092ca81a891ad6c467caa2881d00d8e19c8925ddfd71d793294fbfc5f15fe","logIndex":0,"removed":false}],"logsBloom":"0x00000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000008000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000800000000000080000000000000000000000000002000000000000000000000000000000000000080100002000000000000000000000000000000000000000000000000000000000000000000000000000","status":"0x1","transactionHash":"0x67bfaa5a704e77a31d5e7eb866f8c662fa8313a7882d13d0d23e377cd66d2a69"}
+```
+
+***
+
+<h4 id="scs_getReceiptByHash">chain3.scs.getReceiptByHash </h4>
+
+Returns the receipt of a transaction by transaction hash. Note That the
+receipt is not available for pending transactions.
+
+##### Parameters
+
+1. ``String`` - The AppChain/MicroChain address. 
+2. ``String`` - The transaction hash.
+
+##### Returns
+
+
+``Object`` - A transaction object, or null when no transaction was found.
+
+##### Example
+
+```js
+    // Request
+    var mclist = chain3.scs.getMicroChainList(); //find the MicroChain on the SCS
+    mcAddress = mclist[0]; //locate the 1st MicroChain
+    txhash1="0x67bfaa5a704e77a31d5e7eb866f8c662fa8313a7882d13d0d23e377cd66d2a69";
+    console.log("TX by hash:", chain3.scs.getTransactionByHash(mcAddress, txhash1));
+
+    // Result
+    TX by hash: {
+      "id":101,
+      "jsonrpc": "2.0",
+      "result": {contractAddress: '0x0a674edac2ccd47ae2a3197ea3163aa81087fbd1',
+  failed: false,"logs":[{"address":"0x2328537bc943ab1a89fe94a4b562ee7a7b013634","topics":["0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef","0x000000000000000000000000a8863fc8ce3816411378685223c03daae9770ebb","0x0000000000000000000000007312f4b8a4457a36827f185325fd6b66a3f8bb8b"],"data":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGQ=","blockNumber":0,"transactionHash":"0x67bfaa5a704e77a31d5e7eb866f8c662fa8313a7882d13d0d23e377cd66d2a69","transactionIndex":0,"blockHash":"0x78f092ca81a891ad6c467caa2881d00d8e19c8925ddfd71d793294fbfc5f15fe","logIndex":0,"removed":false}],"logsBloom":"0x00000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008000000000008000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000800000000000080000000000000000000000000002000000000000000000000000000000000000080100002000000000000000000000000000000000000000000000000000000000000000000000000000","status":"0x1","transactionHash":"0x67bfaa5a704e77a31d5e7eb866f8c662fa8313a7882d13d0d23e377cd66d2a69"}
+    }
+```
+
+***
+
+<h4 id="scs_getTransactionByNonce">chain3.scs.getTransactionByNonce </h4>
+
+Returns the receipt of a transaction by transaction hash. Note That the
+receipt is not available for pending transactions.
+
+##### Parameters
+
+1. ``String`` - The MicroChain address. 
+2. ``String`` - The transaction nonce.
+3. ``QUANTITY`` - The nonce of the transaction.
+
+##### Returns
+
+
+``Object`` - A transaction receipt object, or null when no receipt was
+found:.
+
+##### Example
+
+```js
+    // Request
+    var mclist = chain3.scs.getMicroChainList(); //find the MicroChain on the SCS
+    mcAddress = mclist[0]; //locate the 1st MicroChain
+    tAddress="0xf6a36118751c50f8932d31d6d092b11cc28f2258";
+    console.log("SCS TX:", chain3.scs.getTransactionByNonce(mcAddress, tAddress, 0));
+
+
+    // Result
+    SCS TX: { blockHash: '0x45ab47bde3a7caa62d80e8c38bef21ada499d52331e574f3a09d4d943aa133fa',
+  blockNumber: 66,
+  from: '0xf6a36118751c50f8932d31d6d092b11cc28f2258', input: '.....', nonce: 0,
+  r: 1.1336589614028917e+77,
+  s: 1.8585853533200337e+76,
+  shardingFlag: 3,
+  to: '0x25b0102b5826efa7ac469782f54f40ffa72154f5',
+  transactionHash: '0x6eb3d33fab53317007927368238aef5bc00d1d1d9bf082930c372e3dabca507c',
+  transactionIndex: 0,
+  v: 248,
+  value: BigNumber { s: 1, e: 21, c: [ 10000000 ] },
+  gas: 0,
+  gasPrice: BigNumber { s: 1, e: 0, c: [ 0 ] } }
+```
+
+***
+
+<h4 id="scs_getExchangeByAddress">chain3.scs.getExchangeByAddress </h4>
+
+Returns the Withdraw/Deposit exchange records between MicroChain and MotherChain for a certain address. This command returns both the ongoing exchanges and processed exchanges. To check all the ongoing exchanges, please use scs_getExchangeInfo. 
+
+##### Parameters
+
+1. `String` - The MicroChain address.
+1. `String` - The address to be checked.
+1. `Int` - Index of Deposit records >= 0.
+1. `Int` - Number of Deposit records extracted.
+1. `Int` - Index of Depositing records >= 0.
+1. `Int` - Number of Depositing records extracted.
+1. `Int` - Index of Withdraw records >= 0.
+1. `Int` - Number of Withdraw records extracted.
+1. `Int` - Index of Withdrawing records >= 0.
+1. `Int` - Number of Withdrawing records extracted.
+
+##### Returns
+
+
+``Object`` - A JSON format object contains the token exchange info.
+
+##### Example
+
+```js
+    // Request
+    var mclist = chain3.scs.getMicroChainList(); //find the MicroChain on the SCS
+    mcAddress = mclist[0]; //locate the 1st MicroChain
+    tAddress="0xf6a36118751c50f8932d31d6d092b11cc28f2258";
+    console.log("SCS token address exchange:", chain3.scs.getExchangeByAddress(mcAddress, tAddress));
+
+    // Result
+    SCS token address exchange: { DepositRecordCount: 0,
+    DepositRecords: null,
+    DepositingRecordCount: 0,
+    DepositingRecords: null,
+    WithdrawRecordCount: 0,
+    WithdrawRecords: null,
+    WithdrawingRecordCount: 0,
+    WithdrawingRecords: null,
+    microchain: '0x25b0102b5826efa7ac469782f54f40ffa72154f5',
+    sender: '0xf6a36118751c50f8932d31d6d092b11cc28f2258' }
+```
+
+***
+
+<h4 id="scs_getExchangeInfo">chain3.scs.getExchangeInfo </h4>
+
+Returns the Withdraw/Deposit exchange records between MicroChain and MotherChain for a certain address. This command returns both the ongoing exchanges and processed exchanges. To check all the ongoing exchanges, please use scs_getExchangeInfo. 
+
+##### Parameters
+
+1. `String` - The MicroChain address.
+1. `String` - The transaction hash.
+1. `Int` - Index of Depositing records >= 0.
+1. `Int` - Number of Depositing records extracted.
+1. `Int` - Index of Withdrawing records >= 0.
+1. `Int` - Number of Withdrawing records extracted.
+
+##### Returns
+
+
+``Object`` - A JSON object contains the token exchange info.
+
+##### Example
+
+```js
+    // Request
+    var mclist = chain3.scs.getMicroChainList(); //find the MicroChain on the SCS
+    mcAddress = mclist[0]; //locate the 1st MicroChain
+    console.log("SCS token exchanging info:", chain3.scs.getExchangeInfo(mcAddress));
+
+    // Result
+    SCS token exchanging info: { DepositingRecordCount: 0,
+      DepositingRecords: null,
+      WithdrawingRecordCount: 0,
+      WithdrawingRecords: null,
+      microchain: '0x25b0102b5826efa7ac469782f54f40ffa72154f5',
+      scsid: '0xecd1e094ee13d0b47b72f5c940c17bd0c7630326' }
+```
+
+***
+
+<h4 id="scs_getTxpool">chain3.scs.getTxpool </h4>
+
+Returns the ongoing transactions in the MicroChain. 
+
+##### Parameters
+
+1. `String` - The MicroChain address.
+
+##### Returns
+
+``Object`` - A JSON format object contains two fields pending and queued. Each of these fields are associative arrays, in which each entry maps an origin-address to a batch of scheduled transactions. These batches themselves are maps associating nonces with actual transactions.
+
+##### Example
+
+```js
+    // Request
+    var mclist = chain3.scs.getMicroChainList(); //find the MicroChain on the SCS
+    mcAddress = mclist[0]; //locate the 1st MicroChain
+    console.log("SCS TXpool:", chain3.scs.getTxpool(mcAddress));
+
+    // Result
+
+    SCS TXpool: {"pending":{},"queued":{}}
+```
+
+***
+
+<h4 id="scs_getReceiptByHash">chain3.scs.getReceiptByHash </h4>
